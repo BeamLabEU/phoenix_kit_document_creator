@@ -8,9 +8,10 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
   out of the core chain (`phoenix_kit_projects` is the reference
   implementation).
 
-  Core's V135 baseline still creates seven of the eight tables; V3 re-states
-  them (see below) so this chain builds all of them without core, and owns
-  their shape from now on.
+  Core 2.x's V135 baseline created seven of the eight tables; core 3.0
+  removed that DDL, so on a 3.x core V3 (which re-states them, see below) is
+  what builds them. This chain builds all of them without core and owns their
+  shape.
 
   Versions:
 
@@ -152,10 +153,11 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
     end
   end
 
-  # V3 — adoption of the seven tables core's V135 baseline creates for this
-  # module (everything but the taxonomy table). Statements are core's, as a
-  # fresh core install builds them today, with core's object names. On every
-  # existing install each one finds its target and does nothing.
+  # V3 — adoption of the seven tables core 2.x's V135 baseline created for
+  # this module (everything but the taxonomy table). Statements are core's, as
+  # a core 2.x install built them, with core's object names. On every install
+  # that came through core 2.x each one finds its target and does nothing; on a
+  # fresh core 3.x install (core 3.0 dropped that DDL) they create the tables.
   #
   # Emitted FIRST in up/1, ahead of V1's ALTER on `phoenix_kit_doc_documents`
   # and V2's FKs into templates/categories/types: those versions touch tables

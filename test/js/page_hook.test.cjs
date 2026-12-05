@@ -23,7 +23,18 @@ function load() {
   };
   let now = 1000000;
   const window = { document };
-  const ctx = vm.createContext({ window, document, Date: { now: () => now } });
+  const blobs = [];
+  const revoked = [];
+  const timers = [];
+  const URL = {
+    createObjectURL(blob) { blobs.push(blob); return "blob:pkdc/" + blobs.length; },
+    revokeObjectURL(url) { revoked.push(url); }
+  };
+  const setTimeout = (fn, ms) => { timers.push({ fn, ms }); };
+  const ctx = vm.createContext({
+    window, document, Date: { now: () => now },
+    atob, Blob, Uint8Array, URL, setTimeout
+  });
   const src = fs.readFileSync(path.join(__dirname, "../../priv/static/assets/phoenix_kit_document_creator.js"), "utf8");
   vm.runInContext(src, ctx);
 
@@ -34,7 +45,7 @@ function load() {
   hook.mounted();
 
   return {
-    hook, events, links, document, listeners,
+    hook, events, links, document, listeners, blobs, revoked, timers,
     advance(ms) { now += ms; },
     visibility(state) {
       document.visibilityState = state;
@@ -56,14 +67,33 @@ test("open-url opens the URL in a new tab through a link it removes again", () =
   assert.equal(a.removed, true);
 });
 
-test("download-pdf saves the base64 PDF under its file name", () => {
+test("download-pdf saves the PDF under its file name through a Blob URL, revoked later", async () => {
   const page = load();
   page.events["download-pdf"]({ base64: "QUJD", filename: "offer.pdf" });
   const a = page.links[0];
-  assert.equal(a.href, "data:application/pdf;base64,QUJD");
+  // A Blob URL, not a data: URL: Chrome refuses URLs over 2 MB.
+  assert.equal(a.href, "blob:pkdc/1");
   assert.equal(a.download, "offer.pdf");
   assert.equal(a.clicked, 1);
   assert.equal(a.removed, true);
+
+  const blob = page.blobs[0];
+  assert.equal(blob.type, "application/pdf");
+  assert.equal(Buffer.from(await blob.arrayBuffer()).toString("latin1"), "ABC");
+
+  // Not revoked at the click (Firefox would cancel the download), only later.
+  assert.deepEqual(page.revoked, []);
+  assert.equal(page.timers.length, 1);
+  assert.ok(page.timers[0].ms >= 10000);
+  page.timers[0].fn();
+  assert.deepEqual(page.revoked, ["blob:pkdc/1"]);
+});
+
+test("download-pdf keeps every byte of a binary payload", async () => {
+  const page = load();
+  const bytes = Buffer.from([0x25, 0x50, 0x44, 0x46, 0x00, 0x80, 0xff, 0x0a]);
+  page.events["download-pdf"]({ base64: bytes.toString("base64"), filename: "b.pdf" });
+  assert.deepEqual(Buffer.from(await page.blobs[0].arrayBuffer()), bytes);
 });
 
 test("a visible event with no preceding hidden does not click the refresh button", () => {

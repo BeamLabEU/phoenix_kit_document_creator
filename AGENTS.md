@@ -376,16 +376,17 @@ applies it in hosts; tests run it through
 `PhoenixKitDocumentCreator.Test.SchemaMigration`, keyed on
 `current_version/0`.
 
-Core's V135 squash baseline still creates seven of the eight `phoenix_kit_doc_*`
-tables; V3 re-states them, so this chain builds every table without core and
-owns their shape. A change to one is a new version here, never a core migration
+Core 2.x's V135 squash baseline created seven of the eight `phoenix_kit_doc_*`
+tables; core 3.0 removed that DDL, so on the 3.5.0 floor V3 (which re-states
+them) is what builds them on a fresh install. This chain builds every table
+without core and owns their shape. A change to one is a new version here, never a core migration
 (core refuses them since V223).
 
 | Version | Change |
 |---|---|
 | V1 | `phoenix_kit_doc_documents.project_uuid` — nullable `project_uuid` plus its index, and an FK to `phoenix_kit_projects(uuid)` (`ON DELETE SET NULL`) added only where that table exists; this package does not depend on projects. Purely additive. |
 | V2 | `phoenix_kit_doc_template_taxonomy` join table (template × category, optional group), its unique and lookup indexes, and a backfill of one row per template that had a `category_uuid`. Stamps the legacy `templates.category_uuid` / `type_uuid` columns with a deprecation `COMMENT`; they stay populated as a mirror of the primary membership. |
-| V3 | Adoption of the seven core-created tables (categories, types, templates, documents, document_sections, headers_footers, template_presets), exactly as a fresh core builds them. **Emitted first in `up/1`**, ahead of V1/V2, which alter and reference them. No-op on existing installs; `down/1` never drops. |
+| V3 | Adoption of the seven core-created tables (categories, types, templates, documents, document_sections, headers_footers, template_presets), exactly as core 2.x built them; on a fresh core 3.x install V3 creates them. **Emitted first in `up/1`**, ahead of V1/V2, which alter and reference them. No-op on existing installs; `down/1` never drops. |
 
 Rules for the chain:
 
@@ -412,8 +413,7 @@ Test database `phoenix_kit_document_creator_test`. Before anything connects,
 `_prod` — `PGDATABASE` is honoured, so a dev shell's export would otherwise
 point the migration run at a real database. It then makes one
 bounded connection attempt with the repo's own credentials through core's
-`PhoenixKit.TestSupport.PostgresPreflight` (falling back to a plain
-`start_link` attempt on a core that predates it) and, when the database is
+`PhoenixKit.TestSupport.PostgresPreflight` and, when the database is
 unreachable, prints the classified reason and excludes `:integration` so unit
 tests — schemas, changesets, `Variable`, `Errors`, `Paths`, the pin/prefix
 conformance guards — still run.
@@ -512,7 +512,7 @@ publish has succeeded.
 - **Serve PDF exports from a signed download endpoint, not the LiveView
   socket.** `DocumentsLive`'s `export_pdf` event calls `Documents.export_pdf/1`,
   base64-encodes the binary and pushes it as a `phx:download-pdf` event, which
-  the page hook (`PhoenixKitDocumentCreatorPage`) turns into a `data:` link. A 5 MB cap currently rejects
+  the page hook (`PhoenixKitDocumentCreatorPage`) saves through a Blob URL. A 5 MB cap currently rejects
   anything larger with a "export from Google Docs instead" message, so the
   socket no longer stalls — but the payload still inflates 33% via base64 and
   the PDF sits in LiveView assigns until the JS fires (`N concurrent admins ×

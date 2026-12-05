@@ -48,10 +48,10 @@ repo_available =
       {:ok, _} = TestRepo.start_link()
 
       # Build the schema directly from core's versioned migrations —
-      # same call the host app makes in production. Core's V135 squash
-      # baseline creates the extensions, `phoenix_kit_settings`,
-      # `phoenix_kit_activities` and this module's `phoenix_kit_doc_*`
-      # tables; only the module-owned chain below adds DDL on top.
+      # same call the host app makes in production. Core's chain creates
+      # the extensions, `phoenix_kit_settings` and `phoenix_kit_activities`;
+      # since core 3.0 it no longer creates this module's `phoenix_kit_doc_*`
+      # tables, so the module-owned chain below builds all of them.
       #
       # `ensure_current/2` (core 1.7.105+ / phoenix_kit#515) re-applies
       # any newly-shipped Vxxx migrations on every boot by passing a

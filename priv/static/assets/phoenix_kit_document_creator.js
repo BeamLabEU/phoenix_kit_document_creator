@@ -12,7 +12,10 @@
  * blocks and which never ran when the page was reached by live navigation.
  *
  *   - "open-url" (push_event): opens the URL in a new tab.
- *   - "download-pdf" (push_event): saves the base64 PDF under its file name.
+ *   - "download-pdf" (push_event): saves the base64 PDF under its file name,
+ *     through a Blob URL. A `data:` URL would carry the whole file in the
+ *     link, and Chrome refuses URLs over 2 MB, so any PDF past ~1.5 MB (base64
+ *     adds a third) failed to download there although the server allows 5 MB.
  *   - when the tab comes back after more than three seconds away (the user
  *     returns from Google Docs), clicks the button, whose `phx-click` asks the
  *     server for a silent refresh.
@@ -21,6 +24,9 @@
   "use strict";
 
   var AWAY_MS = 3000;
+  // How long a PDF's Blob URL outlives its click. Revoked straight away, some
+  // browsers (Firefox) cancel the download that has not started reading yet.
+  var REVOKE_MS = 60000;
 
   function clickLink(attrs) {
     var a = document.createElement("a");
@@ -28,6 +34,13 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
+  }
+
+  function pdfBlobUrl(base64) {
+    var binary = atob(base64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
   }
 
   var Page = {
@@ -43,10 +56,9 @@
       });
 
       this.handleEvent("download-pdf", function (payload) {
-        clickLink({
-          href: "data:application/pdf;base64," + payload.base64,
-          download: payload.filename
-        });
+        var url = pdfBlobUrl(payload.base64);
+        clickLink({ href: url, download: payload.filename });
+        setTimeout(function () { URL.revokeObjectURL(url); }, REVOKE_MS);
       });
 
       this.onVisibility = function () {

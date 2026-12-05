@@ -29,3 +29,22 @@
 
 Gate after the fixes: `mix precommit` exit 0 — 1147 tests, 0 failures,
 1 skipped; credo/dialyzer/hex.audit/format clean.
+
+## Claude review (release range `0.10.0..0d28d6b`), see `CLAUDE_REVIEW.md`
+
+- **BUG - MEDIUM: PDFs over ~1.5 MB failed in Chrome** (`data:` URL past
+  Chromium's 2 MB URL cap). Fixed: `download-pdf` now saves through a Blob URL
+  and revokes it 60 s later. Locked by two new cases in
+  `test/js/page_hook.test.cjs` (Blob URL, deferred revoke, binary round-trip).
+  CHANGELOG 0.11.0 has a "Fixed" entry for it.
+- **IMPROVEMENT - MEDIUM: "core still creates the tables" wording.** It was
+  wrong since core 3.0 and misleading on the 3.5.0 floor. Corrected in
+  `AGENTS.md`, the `Migrations.Schema` moduledoc and V3 comment, and the
+  `test_helper.exs` comment.
+- **NITPICK: stale PostgresPreflight fallback sentence** in `AGENTS.md`.
+  Removed.
+- **NITPICK: `open-url` popup blocking after slow Google calls.** Recorded and
+  not changed: it predates the range, and the fix changes the UX shape.
+
+Gate after the fixes: `mix precommit` exit 0, 1147 tests, 0 failures,
+1 skipped. Compile, format, credo, dialyzer and hex.audit are clean.
