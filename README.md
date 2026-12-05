@@ -17,8 +17,13 @@ A [PhoenixKit](https://hex.pm/packages/phoenix_kit) module for document template
 
 ```elixir
 # In parent app's mix.exs
-{:phoenix_kit_document_creator, "~> 0.2"}
+{:phoenix_kit_document_creator, "~> 0.11"}
 ```
+
+Run `mix deps.get`, then `mix phoenix_kit.update` to apply the module's
+migration chain. Recompile the host so core's `:phoenix_kit_js_sources`
+compiler picks up the module's hook bundle (see
+[JavaScript and Content-Security-Policy](#javascript-and-content-security-policy)).
 
 ### 2. Enable the module
 
@@ -28,15 +33,18 @@ Start your app, go to **Admin > Modules**, enable **Document Creator**.
 
 1. Create a Google Cloud project with **Docs API** and **Drive API** enabled
 2. Create an **OAuth 2.0 Client ID** (Web application type)
-3. Go to **Admin > Settings > Document Creator**
-4. Enter the Client ID and Client Secret
-5. Click **Connect** and authorize the Google account
-6. Create `/templates` and `/documents` folders in the connected Google Drive
+3. Go to **Admin > Settings > Integrations**, add a **Google** connection with
+   the Client ID and Client Secret, and authorize the Google account.
+   Credentials are stored encrypted by PhoenixKit Integrations; this module
+   never stores them itself.
+4. Go to **Admin > Settings > Document Creator**, pick that connection, and
+   optionally change the Drive folder names and paths. The templates,
+   documents and deleted folders are created in Drive on first use.
 
 ### Prerequisites
 
 - **Google Cloud project** — with Docs API and Drive API enabled
-- **PhoenixKit >= 1.7** — provides the Module behaviour, Settings API, and admin layout
+- **PhoenixKit >= 3.5.0, < 4.0.0** — provides the Module behaviour, Settings API, Integrations, and admin layout
 
 ## Architecture
 
@@ -245,7 +253,8 @@ Documents.broadcast_files_changed()
 
 Context and client functions return `{:error, :atom}` tuples — never raw
 strings. Translate at the UI / API boundary via `Errors.message/1`, which
-returns gettext-wrapped strings (translations live in core `phoenix_kit`):
+returns gettext-wrapped strings from the module's own backend,
+`PhoenixKitDocumentCreator.Gettext` (catalogues in `priv/gettext`: `en`, `et`, `ru`):
 
 ```elixir
 case Documents.create_template("Invoice", actor_uuid: uid) do
@@ -391,15 +400,38 @@ Paths.settings()               # /admin/settings/document-creator
 |---|---|
 | `module_key` | `"document_creator"` |
 | `module_name` | `"Document Creator"` |
-| `version` | `"0.1.2"` |
+| `version` | the package version from `mix.exs` |
 | `permission_metadata` | Key: `"document_creator"`, icon: `"hero-document-text"` |
 | `children` | `[]` |
-| `admin_tabs` | 3 tabs (parent + documents + templates) |
-| `settings_tabs` | 1 tab (Google OAuth settings) |
+| `admin_tabs` | 4 tabs (parent + documents + templates + categories) |
+| `settings_tabs` | 1 tab (Google connection and Drive folders) |
+| `css_sources` | `[:phoenix_kit_document_creator]` (Tailwind scan path) |
+| `js_sources` | the hook bundle, see below |
+| `route_module` | category / type / preset form sub-pages |
+| `migration_module` | the module's own migration chain |
+
+### JavaScript and Content-Security-Policy
+
+The documents page's browser behaviour (opening a document in a new tab, the
+PDF download, the silent refresh when you come back from Google Docs) is a
+LiveView hook, `PhoenixKitDocumentCreatorPage`, in
+`priv/static/assets/phoenix_kit_document_creator.js`. `js_sources/0` declares
+it, and core's `:phoenix_kit_js_sources` compiler vendors it into the host's
+JS when the host compiles; the host's root layout must load that JS, as
+`mix phoenix_kit.install` / `mix phoenix_kit.update` set up. On a core that
+supports `scope: :admin` the bundle rides the admin bundle instead of the
+script every public page loads.
+
+The module renders no inline `<script>`, `<style>` or `onclick=`-style handler,
+so it works under a host's nonce Content-Security-Policy
+(`script-src 'self' 'nonce-…'`).
 
 ### Permission
 
-The module registers `"document_creator"` as a permission key. Owner and Admin roles get access automatically. Custom roles must be granted access via Admin > Roles.
+The module registers `"document_creator"` as a permission key, plus the
+`"document_creator.settings"` sub-key for the settings page (Google connection,
+Drive browsing, folders). Owner and Admin roles get access automatically.
+Custom roles must be granted access via Admin > Roles.
 
 ## Project Structure
 
@@ -443,6 +475,12 @@ mix test --exclude integration
 # All tests (requires PostgreSQL)
 createdb phoenix_kit_document_creator_test
 mix test
+
+# The JS hook's own tests (also run from `mix test` when node is installed)
+node --test test/js/*.test.cjs
+
+# The whole gate: compile, format, credo, dialyzer, tests
+mix precommit
 ```
 
 ## License
