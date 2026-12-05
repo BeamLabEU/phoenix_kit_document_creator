@@ -1,8 +1,13 @@
-## Unreleased
+## 0.11.0 - 2026-12-05
 
 ### Changed
 
+- **Core floor raised to 3.5.0** (`>= 3.5.0 and < 4.0.0`), the ecosystem-wide minimum core. **A host on core 2.x or 3.0–3.4 must upgrade `phoenix_kit` first**; `mix deps.get` will not resolve this release against an older core. The guards and fallbacks that only existed for older cores (`Code.ensure_loaded?/1` around `Languages` and `PubSubHelper`, the test-suite exclusions for core APIs that 3.5.0 always ships) are gone; the runtime `rescue` / `catch` layers stay. No behaviour change on a supported core, and no migration.
 - **Works under a nonce Content-Security-Policy** (#66; core's `guides/content-security-policy.md`). The documents page's inline `<script>` (opening a document's URL in a new tab, the PDF download, the refresh on returning to the tab) is now a LiveView hook, `PhoenixKitDocumentCreatorPage`, in `priv/static/assets/phoenix_kit_document_creator.js`, declared by the new `js_sources/0` with `scope: :admin` (the bundle rides the admin bundle on a core that supports `:scope`, `phoenix_kit_modules.js` on an older one). It also works when the page is reached by live navigation, where the inline script never ran. **A host must recompile** so the `:phoenix_kit_js_sources` compiler rebuilds the vendored JS with this bundle, and its root layout must load it (as `mix phoenix_kit.install` / `update` set up); without it those three behaviours do nothing. `ProjectDocumentsLive` takes the page's nonce from its parent when the installed core supports it (`PhoenixKitDocumentCreator.Web.CSP`, feature-detected; no change on an older core).
+
+### Documentation
+
+- README setup brought up to date: Google credentials are added under **Admin > Settings > Integrations** (not on the module's settings page), the core prerequisite is 3.5.0, the module's own gettext backend, the `document_creator.settings` permission, and a new "JavaScript and Content-Security-Policy" section on the hook bundle.
 
 ## 0.10.0 - 2026-10-27
 
