@@ -1,12 +1,9 @@
 defmodule PhoenixKitDocumentCreator.Web.CSP do
   @moduledoc """
   The host's Content-Security-Policy nonce, read from core's
-  `PhoenixKitWeb.CSP` when the installed core has it.
-
-  Core gained `PhoenixKitWeb.CSP` after this module's core floor, so every
-  call here is feature-detected: on an older core `nonce/1` is `nil` (HEEx
-  renders no attribute), `attr/1` is `""` and the `on_mount` does nothing.
-  Nothing else in this module calls `PhoenixKitWeb.CSP` directly.
+  `PhoenixKitWeb.CSP` (every core the pin admits, floor 3.10.0, ships it).
+  This module is the one place that calls it, so a later core change to its
+  API is absorbed here.
 
   The module renders no inline `<script>` or `<style>` today (the documents
   page's JS is a hook, shipped through `js_sources/0`). One added later takes
@@ -14,6 +11,9 @@ defmodule PhoenixKitDocumentCreator.Web.CSP do
 
       <style nonce={PhoenixKitDocumentCreator.Web.CSP.nonce(:style)}>
       "<style\#{PhoenixKitDocumentCreator.Web.CSP.attr(:style)}>…</style>"
+
+  With no nonce on the page `nonce/1` is `nil` (HEEx renders no attribute)
+  and `attr/1` is `""`.
 
   `ProjectDocumentsLive` is rendered by the projects hub with `live_render/3`,
   a process of its own on bare `Phoenix.LiveView`: its
@@ -25,13 +25,13 @@ defmodule PhoenixKitDocumentCreator.Web.CSP do
   enforces both rules.
   """
 
-  @core PhoenixKitWeb.CSP
+  alias PhoenixKitWeb.CSP, as: CoreCSP
 
   @type kind :: :script | :style
 
-  @doc "The page's nonce for `kind`, or `nil` (none set, or a core without CSP support)."
+  @doc "The page's nonce for `kind`, or `nil` when none is set."
   @spec nonce(kind) :: String.t() | nil
-  def nonce(kind) when kind in [:script, :style], do: core(:nonce, [kind], nil)
+  def nonce(kind) when kind in [:script, :style], do: CoreCSP.nonce(kind)
 
   @doc ~S' nonce="…" (with the leading space) for a tag written as a string, or "".'
   @spec attr(kind) :: String.t()
@@ -43,17 +43,5 @@ defmodule PhoenixKitDocumentCreator.Web.CSP do
   end
 
   @doc false
-  def on_mount(_arg, params, session, socket) do
-    core(:on_mount, [:default, params, session, socket], {:cont, socket})
-  end
-
-  # The one call into core: `apply/3`, because the published core has no such
-  # module and a direct call would not pass the compiler or dialyzer there.
-  defp core(function, args, default) do
-    if Code.ensure_loaded?(@core) and function_exported?(@core, function, length(args)) do
-      apply(@core, function, args)
-    else
-      default
-    end
-  end
+  def on_mount(arg, params, session, socket), do: CoreCSP.on_mount(arg, params, session, socket)
 end

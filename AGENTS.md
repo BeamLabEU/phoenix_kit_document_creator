@@ -13,7 +13,7 @@ uses the Drive export endpoint. Templates are organised by a Category → Type
 taxonomy with per-category presets, and documents can be composed from several
 template sections.
 
-- **Depends on:** `phoenix_kit` `>= 3.5.0 and < 4.0.0` (Hex) — Module behaviour, Settings,
+- **Depends on:** `phoenix_kit` `>= 3.10.0 and < 4.0.0` (Hex) — Module behaviour, Settings,
   Integrations, Activity, PubSubHelper, `Utils.Routes`, `Utils.Slug`,
   `Utils.Multilang`, `SchemaPrefix`, `Modules.Storage`, `Modules.Languages`,
   core web components. Plus `phoenix_live_view ~> 1.2`, `req ~> 0.5`,
@@ -123,10 +123,9 @@ mix gettext.extract --merge priv/gettext
   (hand-written, no build step), declared by `js_sources/0` under the global
   `PhoenixKitDocumentCreatorHooks` with `scope: :admin` and
   `hooks: ["PhoenixKitDocumentCreatorPage"]` — the only page mounting it is the
-  admin documents page, so a core that supports `:scope` folds the bundle into
-  the host's admin bundle (loaded on the hook's first mount) instead of the
-  `phoenix_kit_modules.js` every page loads; a core older than that ignores the
-  two extra keys and loads it with the rest. Its one hook,
+  admin documents page, so core folds the bundle into the host's admin bundle
+  (loaded on the hook's first mount) instead of the `phoenix_kit_modules.js`
+  every page loads. Its one hook,
   `PhoenixKitDocumentCreatorPage`, sits on `DocumentsLive`'s hidden
   `#silent-refresh-btn`: it handles the `open-url` and `download-pdf` push
   events and clicks the button when the tab comes back after three seconds
@@ -137,12 +136,12 @@ mix gettext.extract --merge priv/gettext
 - **Content-Security-Policy.** The module works under a host's nonce policy
   (`script-src 'self' 'nonce-…'`; core's `guides/content-security-policy.md`):
   it renders no inline `<script>` / `<style>` and no inline event handler
-  (`onclick=` …; no nonce covers an attribute — use a `phx-` binding or a hook
-  in the bundle, not core's `data-pk-*`, which the published core does not
-  listen for). An inline tag added later takes the nonce from
+  (`onclick=` …; no nonce covers an attribute — use a `phx-` binding, a hook
+  in the bundle, or one of core's `data-pk-*` attributes from its CSP guide).
+  An inline tag added later takes the nonce from
   `PhoenixKitDocumentCreator.Web.CSP` (`nonce/1` in HEEx, `attr/1` in a
-  string), which feature-detects core's `PhoenixKitWeb.CSP` because the core
-  floor is older; `ProjectDocumentsLive` (nested, bare `Phoenix.LiveView`) has
+  string), the one caller of core's `PhoenixKitWeb.CSP`;
+  `ProjectDocumentsLive` (nested, bare `Phoenix.LiveView`) has
   `on_mount(PhoenixKitDocumentCreator.Web.CSP)`.
   `test/phoenix_kit_document_creator/web/csp_inline_tags_test.exs` enforces
   it. Inline `style="…"` attributes are not covered.
@@ -377,7 +376,7 @@ applies it in hosts; tests run it through
 `current_version/0`.
 
 Core 2.x's V135 squash baseline created seven of the eight `phoenix_kit_doc_*`
-tables; core 3.0 removed that DDL, so on the 3.5.0 floor V3 (which re-states
+tables; core 3.0 removed that DDL, so on the 3.10.0 floor V3 (which re-states
 them) is what builds them on a fresh install. This chain builds every table
 without core and owns their shape. A change to one is a new version here, never a core migration
 (core refuses them since V223).
@@ -450,8 +449,9 @@ rejected credentials up front instead of letting the pool time out later.
 
 Two conformance tests are load-bearing and should not be relaxed:
 `core_pin_conformance_test.exs` (the `:phoenix_kit` requirement keeps the
-compound `>= 3.5.0 and < 4.0.0` form — floor 3.5.0, the ecosystem-wide
-minimum, and a three-segment `~> 3.5.0` would pin a single minor and break
+compound `>= 3.10.0 and < 4.0.0` form — floor 3.10.0, the first core with
+`PhoenixKitWeb.CSP` (which `Web.CSP` calls directly), and a three-segment
+`~> 3.10.0` would pin a single minor and break
 consumers, never this repo) and
 `schema_prefix_conformance_test.exs` (every table-backed schema must
 `use PhoenixKit.SchemaPrefix`).

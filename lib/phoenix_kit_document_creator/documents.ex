@@ -744,7 +744,7 @@ defmodule PhoenixKitDocumentCreator.Documents do
   failure is swallowed, never crashes the caller.
   """
   @spec list_enabled_languages() :: [%{code: String.t(), name: String.t()}]
-  # `Languages` ships in every core the pin admits (floor 3.5.0), so it is
+  # `Languages` ships in every core the pin admits (floor 3.10.0), so it is
   # called directly; the rescue/catch covers a disabled module and an
   # unreachable settings table, not a missing one.
   def list_enabled_languages do
@@ -1577,7 +1577,7 @@ defmodule PhoenixKitDocumentCreator.Documents do
   """
   @spec broadcast_files_changed() :: :ok
   def broadcast_files_changed do
-    # `PubSubHelper` ships in every core the pin admits (floor 3.5.0); the
+    # `PubSubHelper` ships in every core the pin admits (floor 3.10.0); the
     # rescue covers a registry that isn't running, not a missing module.
     try do
       PhoenixKit.PubSubHelper.broadcast(@pubsub_topic, {:files_changed, self()})

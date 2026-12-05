@@ -153,9 +153,8 @@ defmodule PhoenixKitDocumentCreator do
 
   # The documents page's hook (`PhoenixKitDocumentCreatorPage`), an admin-only
   # page: `scope: :admin` keeps the bundle out of the `phoenix_kit_modules.js`
-  # every public page loads — a core that supports `:scope` folds it into the
-  # admin bundle (loaded on the hook's first mount), an older core ignores the
-  # extra keys and loads it with the rest. The hook name is namespaced because
+  # every public page loads; core folds it into the admin bundle (loaded on
+  # the hook's first mount). The hook name is namespaced because
   # the fold is last-write-wins across every module's bundle and core's own
   # hooks. All `push_event`s the hook handles are click-triggered, so none is
   # sent in the window before the admin bundle arrives.

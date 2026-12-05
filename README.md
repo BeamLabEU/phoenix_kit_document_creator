@@ -44,7 +44,7 @@ Start your app, go to **Admin > Modules**, enable **Document Creator**.
 ### Prerequisites
 
 - **Google Cloud project** — with Docs API and Drive API enabled
-- **PhoenixKit >= 3.5.0, < 4.0.0** — provides the Module behaviour, Settings API, Integrations, and admin layout
+- **PhoenixKit >= 3.10.0, < 4.0.0** — provides the Module behaviour, Settings API, Integrations, and admin layout
 
 ## Architecture
 
@@ -418,9 +418,9 @@ LiveView hook, `PhoenixKitDocumentCreatorPage`, in
 `priv/static/assets/phoenix_kit_document_creator.js`. `js_sources/0` declares
 it, and core's `:phoenix_kit_js_sources` compiler vendors it into the host's
 JS when the host compiles; the host's root layout must load that JS, as
-`mix phoenix_kit.install` / `mix phoenix_kit.update` set up. On a core that
-supports `scope: :admin` the bundle rides the admin bundle instead of the
-script every public page loads.
+`mix phoenix_kit.install` / `mix phoenix_kit.update` set up. The bundle is
+declared `scope: :admin`, so it rides the admin bundle instead of the script
+every public page loads.
 
 The module renders no inline `<script>`, `<style>` or `onclick=`-style handler,
 so it works under a host's nonce Content-Security-Policy

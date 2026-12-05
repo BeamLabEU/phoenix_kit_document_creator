@@ -43,7 +43,7 @@ defmodule PhoenixKitDocumentCreator.Taxonomy do
   # PubSub
   # ---------------------------------------------------------------------------
 
-  # `PubSubHelper` ships in every core the pin admits (floor 3.5.0), so both
+  # `PubSubHelper` ships in every core the pin admits (floor 3.10.0), so both
   # calls go to it directly — no `Code.ensure_loaded?/1` guard.
   @doc "Subscribes the caller to taxonomy change events."
   @spec subscribe() :: :ok | {:error, term()}

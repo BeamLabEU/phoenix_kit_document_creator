@@ -158,8 +158,7 @@ defmodule PhoenixKitDocumentCreator.Web.CSPInlineTagsTest do
   end
 
   describe "PhoenixKitDocumentCreator.Web.CSP" do
-    # Whatever core is installed (the published one has no `PhoenixKitWeb.CSP`),
-    # a page with no nonce renders as it always did.
+    # A page with no nonce renders as it always did.
     test "with no nonce on the page: no attribute" do
       assert CSP.nonce(:style) == nil
       assert CSP.nonce(:script) == nil
@@ -167,15 +166,13 @@ defmodule PhoenixKitDocumentCreator.Web.CSPInlineTagsTest do
       assert CSP.on_mount(:default, %{}, %{}, :socket) == {:cont, :socket}
     end
 
-    test "with core's CSP support: the nonce a parent handed over is restored" do
-      if Code.ensure_loaded?(PhoenixKitWeb.CSP) do
-        session = %{"phoenix_kit_csp_nonces" => %{"style" => "st-1", "script" => "sc-1"}}
-        assert CSP.on_mount(:default, %{}, session, :socket) == {:cont, :socket}
+    test "the nonce a parent handed over is restored" do
+      session = %{"phoenix_kit_csp_nonces" => %{"style" => "st-1", "script" => "sc-1"}}
+      assert CSP.on_mount(:default, %{}, session, :socket) == {:cont, :socket}
 
-        assert CSP.nonce(:style) == "st-1"
-        assert CSP.nonce(:script) == "sc-1"
-        assert CSP.attr(:style) == ~s( nonce="st-1")
-      end
+      assert CSP.nonce(:style) == "st-1"
+      assert CSP.nonce(:script) == "sc-1"
+      assert CSP.attr(:style) == ~s( nonce="st-1")
     end
   end
 
