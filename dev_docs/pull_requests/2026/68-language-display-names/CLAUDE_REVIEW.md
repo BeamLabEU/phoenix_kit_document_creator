@@ -10,7 +10,7 @@ of the diff is refreshed gettext source references.
 
 ## Verdict
 
-Good to merge. No bugs found.
+No bugs found. Merged to `main` with the two fixes below.
 
 ## What was verified
 
@@ -34,7 +34,7 @@ Good to merge. No bugs found.
 
 ## Findings
 
-### IMPROVEMENT - MEDIUM: the caller had no test (test written, lands with the merge)
+### IMPROVEMENT - MEDIUM: the caller had no test (fixed)
 
 The PR tests `LanguageNames` against stand-in modules only, so reverting the
 one-line change in `list_enabled_languages/0` would leave the suite green. The
@@ -46,9 +46,9 @@ enabled variants keep their regions on any core, and a lone variant shows
 The second case starts guarding the change once the locked core has the
 function; until then both versions of the line give the same name.
 
-### NITPICK: module missing from the AGENTS.md tree (fix written, lands with the merge)
+### NITPICK: module missing from the AGENTS.md tree (fixed)
 
-`language_names.ex` is added to the Architecture listing.
+`language_names.ex` is now in the Architecture listing.
 
 ### NITPICK: the `apply/3` comment is inaccurate (not changed)
 
