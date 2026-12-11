@@ -245,6 +245,7 @@ lib/
     attachments.ex                           # :attachments_parent_folder host hook → picker scope_folder
     errors.ex                                # single translation point for error atoms
     variable.ex                              # {{ variable }} extraction and type guessing
+    language_names.ex                        # display name of an enabled language (core's display_name/2 when it has one)
     paths.ex                                 # route path helpers
     gettext.ex                               # Gettext backend
     migrations/schema.ex                     # module-owned migration chain
