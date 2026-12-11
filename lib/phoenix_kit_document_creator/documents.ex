@@ -28,6 +28,7 @@ defmodule PhoenixKitDocumentCreator.Documents do
   alias PhoenixKitDocumentCreator.Documents.Composer
   alias PhoenixKitDocumentCreator.GoogleDocsClient
   alias PhoenixKitDocumentCreator.GoogleDocsClient.DriveWalker
+  alias PhoenixKitDocumentCreator.LanguageNames
   alias PhoenixKitDocumentCreator.Schemas.Document
   alias PhoenixKitDocumentCreator.Schemas.DocumentSection
   alias PhoenixKitDocumentCreator.Schemas.Template
@@ -738,7 +739,9 @@ defmodule PhoenixKitDocumentCreator.Documents do
   @doc """
   Lookup the project's enabled languages, sorted by configured position.
 
-  Returns `[%{code: "en-US", name: "English (United States)"}, ...]` or
+  Returns `[%{code: "en-US", name: "English"}, ...]` (the name from
+  `PhoenixKitDocumentCreator.LanguageNames`: without its region while it is
+  the only enabled variant of its language, on a core that supports it) or
   `[]` when core's `PhoenixKit.Modules.Languages` is disabled or the
   settings table isn't reachable. Safe to call from LiveView mount —
   failure is swallowed, never crashes the caller.
@@ -749,7 +752,7 @@ defmodule PhoenixKitDocumentCreator.Documents do
   # unreachable settings table, not a missing one.
   def list_enabled_languages do
     Languages.get_enabled_languages()
-    |> Enum.map(fn lang -> %{code: lang.code, name: lang.name} end)
+    |> Enum.map(fn lang -> %{code: lang.code, name: LanguageNames.display_name(lang)} end)
   rescue
     _ in [ArgumentError, KeyError, MatchError, BadMapError] -> []
     _ in [DBConnection.ConnectionError, Postgrex.Error] -> []
