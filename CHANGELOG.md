@@ -1,3 +1,15 @@
+## 0.12.0 - 2026-12-12
+
+### Changed
+
+- **Core floor raised to 3.12.0** (`>= 3.12.0 and < 4.0.0`), the first core with `PhoenixKit.Modules.Languages.display_name/2` and `PhoenixKitWeb.PageHeading`, which this release calls directly. **A host on core 3.10 or 3.11 must upgrade `phoenix_kit` first** (`mix deps.update phoenix_kit phoenix_kit_document_creator`, then `mix phoenix_kit.update` for core's own migrations); `mix deps.get` will not resolve this release against an older core. No migration in this module.
+- **Template language menus name a language the way core does** (#68). The language picker of a new template and the language menu of a template row show `English` while `en-US` is the only English enabled, `English (United States)` beside `en-GB`, and always the region when the site's "Always show the language region" setting is on (Settings → Languages). Only the shown name changes; the stored code is still the full BCP-47 one. `Documents.list_enabled_languages/0` returns that name in `:name`.
+- **Edit pages show the record's name in the admin header.** The category, type and preset edit pages read `Document Creator / Categories / Legal` in the header bar instead of `… / Legal / Edit`, and `Edit Legal` in the browser tab (core's `PhoenixKitWeb.PageHeading`). A category's name links to the Categories page with it selected; a type's and a preset's are plain text, since they have no page of their own. URLs are unchanged.
+
+### Added
+
+- **The settings page is described on core's Settings overview.** The settings tab carries `metadata` (`description`, `keywords`, `search`), so `/admin/settings` shows what the page changes and its search finds it by "Google Account", "Drive Folders", the four folder names and words such as `oauth` or `pdf`. Every label is an existing string of the module's catalogues, so it is translated (en, et, ru).
+
 ## 0.11.0 - 2026-12-05
 
 ### Changed

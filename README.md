@@ -17,7 +17,7 @@ A [PhoenixKit](https://hex.pm/packages/phoenix_kit) module for document template
 
 ```elixir
 # In parent app's mix.exs
-{:phoenix_kit_document_creator, "~> 0.11"}
+{:phoenix_kit_document_creator, "~> 0.12"}
 ```
 
 Run `mix deps.get`, then `mix phoenix_kit.update` to apply the module's
