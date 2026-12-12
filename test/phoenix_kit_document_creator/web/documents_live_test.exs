@@ -1607,7 +1607,81 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLiveTest do
     end
   end
 
-  describe "category/type filter — qualifies same-named types across categories" do
+  describe "file filters" do
+    test "templates match any membership, with both filters on the same membership", %{conn: conn} do
+      {:ok, first} = Taxonomy.create_category(%{name: "First", position: 1})
+      {:ok, second} = Taxonomy.create_category(%{name: "Second", position: 2})
+      {:ok, group} = Taxonomy.create_type(%{name: "Group", category_uuid: second.uuid})
+      template = insert_template("Shared template")
+      other = insert_template("Unrelated template")
+
+      {:ok, _} =
+        Taxonomy.set_template_memberships(template.uuid, [
+          %{category_uuid: first.uuid},
+          %{category_uuid: second.uuid, type_uuid: group.uuid}
+        ])
+
+      assert Repo.get!(Template, template.uuid).category_uuid == first.uuid
+      path = "/en/admin/document-creator/templates"
+      {:ok, view, _} = live(put_test_scope(conn, fake_scope()), path)
+      force_connected_render(view, templates: Documents.list_templates_from_db())
+
+      for query <- [
+            %{category: second.uuid},
+            %{type: group.uuid},
+            %{category: second.uuid, type: group.uuid}
+          ] do
+        html = render_patch(view, path <> "?" <> URI.encode_query(query))
+        assert html =~ template.name
+        refute html =~ other.name
+      end
+
+      refute render_patch(view, "#{path}?category=#{first.uuid}&type=#{group.uuid}") =~
+               template.name
+
+      refute render_patch(view, "#{path}?category=invalid") =~ template.name
+    end
+
+    test "a filtered trashed template shows all its categories and groups", %{conn: conn} do
+      {:ok, first} = Taxonomy.create_category(%{name: "Legal"})
+      {:ok, second} = Taxonomy.create_category(%{name: "Operations"})
+      {:ok, group} = Taxonomy.create_type(%{name: "Reports", category_uuid: second.uuid})
+      template = insert_template("Archived template")
+
+      {:ok, _} =
+        Taxonomy.set_template_memberships(template.uuid, [
+          %{category_uuid: first.uuid},
+          %{category_uuid: second.uuid, type_uuid: group.uuid}
+        ])
+
+      path = "/en/admin/document-creator/templates?status=trashed&type=#{group.uuid}"
+      {:ok, view, _} = live(put_test_scope(conn, fake_scope()), path)
+      file = Map.put(template_file(template), "status", "trashed")
+      force_connected_render(view, trashed_templates: [file])
+
+      assert has_element?(view, "span[title=Category]", first.name)
+      assert has_element?(view, "span[title=Category]", second.name)
+      assert has_element?(view, "span[title=Type]", group.name)
+    end
+
+    test "Trash ignores active-only statuses and keeps the document category filter", %{
+      conn: conn
+    } do
+      {:ok, cat} = Taxonomy.create_category(%{name: "Contracts"})
+      path = "/en/admin/document-creator/documents?category=#{cat.uuid}&sub_status=published"
+      {:ok, view, _} = live(put_test_scope(conn, fake_scope()), path)
+      matching = Map.put(stub_file("matching", category_uuid: cat.uuid), "status", "trashed")
+      other = Map.put(stub_file("other", []), "status", "trashed")
+      force_connected_render(view, trashed_documents: [matching, other])
+
+      assert has_element?(view, "select[name=sub_status]")
+      render_click(view, "switch_status", %{"mode" => "trashed"})
+      assert render(view) =~ matching["name"]
+      refute render(view) =~ other["name"]
+      refute has_element?(view, "select[name=sub_status]")
+      assert render_patch(view, path <> "&status=trashed") =~ matching["name"]
+    end
+
     # `render_category_picker`/the "All Types" filter both read live from
     # Taxonomy, so these need real category/type rows even though the file
     # list itself is faked via `:sys.replace_state` (like the sort-header
@@ -1701,6 +1775,47 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLiveTest do
   end
 
   describe "template edit modal — categories & groups" do
+    test "ignores an edit click after the template moves to Trash", %{conn: conn} do
+      {:ok, view, _} =
+        live(put_test_scope(conn, fake_scope()), "/en/admin/document-creator/templates")
+
+      file = Map.put(template_file(insert_template("Moved template")), "status", "trashed")
+
+      force_connected_render(view,
+        trashed_templates: [file],
+        known_file_ids: MapSet.new([file["id"]])
+      )
+
+      render_click(view, "open_template_modal", %{"id" => file["id"]})
+      refute :sys.get_state(view.pid).socket.assigns.template_modal_open
+    end
+
+    test "a disabled language remains visible and can be cleared", %{conn: conn} do
+      template = insert_template("Old language")
+      {:ok, _} = Documents.update_template_language(template.google_doc_id, "en-GB")
+
+      {:ok, view, _} =
+        live(put_test_scope(conn, fake_scope()), "/en/admin/document-creator/templates")
+
+      force_connected_render(view,
+        templates: Documents.list_templates_from_db(),
+        enabled_languages: [%{code: "en-US", name: "English"}],
+        known_file_ids: MapSet.new([template.google_doc_id])
+      )
+
+      render_click(view, "open_template_modal", %{"id" => template.google_doc_id})
+
+      assert has_element?(
+               view,
+               "#template-modal-language option[value=en-GB][selected][disabled]",
+               "en-GB"
+             )
+
+      view |> form("#template-modal-language", language: "") |> render_change()
+      render_click(view, "template_modal_save")
+      assert is_nil(Repo.get!(Template, template.uuid).language)
+    end
+
     # Templates (unlike documents) carry many-to-many category memberships.
     # They used to be edited through a per-row checkbox popover; the owner
     # reviewed the modal on the live site and asked to remove that popover

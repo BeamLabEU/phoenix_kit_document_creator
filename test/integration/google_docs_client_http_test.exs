@@ -903,14 +903,30 @@ defmodule PhoenixKitDocumentCreator.Integration.GoogleDocsClientHttpTest do
   end
 
   describe "replace_all_text/2" do
-    test "delegates to batch_update for non-empty variables" do
+    test "matches compact and spaced placeholders, keeping keys and replacement values literal" do
       StubIntegrations.stub_request(
         :post,
         ":batchUpdate",
         {:ok, %{status: 200, body: %{"replies" => []}}}
       )
 
-      assert {:ok, _} = GoogleDocsClient.replace_all_text("doc-1", %{"name" => "Acme"})
+      values = %{"name" => "Acme", "cost.usd" => "$10"}
+      assert {:ok, _} = GoogleDocsClient.replace_all_text("doc-1", values)
+      assert [{:post, _, opts}] = StubIntegrations.recorded_requests()
+
+      patterns =
+        Map.new(opts[:json].requests, fn %{replaceAllText: request} ->
+          assert %{text: pattern, matchCase: true, searchByRegex: true} = request.containsText
+          {request.replaceText, Regex.compile!(pattern)}
+        end)
+
+      assert "{{name}}" =~ patterns["Acme"]
+      assert "{{ name }}" =~ patterns["Acme"]
+      assert "{{\tname  }}" =~ patterns["Acme"]
+      refute "{{ Name }}" =~ patterns["Acme"]
+      refute "{{ image: name }}" =~ patterns["Acme"]
+      assert "{{ cost.usd }}" =~ patterns["$10"]
+      refute "{{ costXusd }}" =~ patterns["$10"]
     end
   end
 

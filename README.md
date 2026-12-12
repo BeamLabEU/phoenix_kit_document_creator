@@ -70,7 +70,7 @@ PDF
 ### Google Drive as source of truth
 
 All document content lives in Google Drive. The Phoenix app serves as a coordinator:
-- Manages OAuth credentials (stored in PhoenixKit Settings)
+- Uses the Google connection authorized in PhoenixKit Integrations
 - Lists files from Drive folders
 - Handles variable detection and substitution via API
 - Exports PDFs via Drive API
@@ -86,24 +86,21 @@ All document content lives in Google Drive. The Phoenix app serves as a coordina
 
 ## Admin Pages
 
-The module registers 3 admin tabs plus a settings tab:
+Document Creator has three subtabs and a separate settings page.
 
 | Page | Path | Description |
 |---|---|---|
 | **Document Creator** | `/admin/document-creator` | Landing page (redirects to first subtab) |
 | **Documents** | `/admin/document-creator/documents` | List documents from Drive with thumbnails |
-| **Templates** | `/admin/document-creator/templates` | List templates from Drive with thumbnails |
-
-**Settings:**
-
-| Page | Path | Description |
-|---|---|---|
-| **Google OAuth** | `/admin/settings/document-creator` | Connect/disconnect Google account, manage OAuth credentials |
+| **Templates** | `/admin/document-creator/templates` | Filter templates by category, type or language and edit their assignments |
+| **Categories** | `/admin/document-creator/categories` | Manage categories, types and presets |
+| **Document Creator settings** | `/admin/settings/document-creator` | Choose an authorized Google connection and configure Drive folders |
 
 ## Database Schema
 
-Tables are created by PhoenixKit core's migration system (V86 for the initial
-tables, V94 for the `google_doc_id` / `status` / `path` / `folder_id` columns):
+Run `mix phoenix_kit.update` to apply Document Creator’s migration chain.
+Version 3 creates the tables on fresh installations and adopts existing
+tables from PhoenixKit 2.x.
 
 ### `phoenix_kit_doc_templates`
 
@@ -118,6 +115,7 @@ tables, V94 for the `google_doc_id` / `status` / `path` / `folder_id` columns):
 | `path` | string | Human-readable Drive path (e.g. `"documents/order-1/sub-4"`) |
 | `folder_id` | string | Drive folder ID of the file's current parent |
 | `variables` | jsonb | Array of variable definitions detected in the template |
+| `language` | string | Optional BCP-47 code, such as `en-US`. Display names follow the site's language settings. |
 | `config` | jsonb | Configuration (e.g., paper_size) |
 | `thumbnail` | text | Base64 data URI for preview |
 | `category_uuid` | UUID (FK) | **Deprecated** — mirror of the primary membership (see below) |
@@ -232,7 +230,7 @@ Documents.move_to_documents(file_id, actor_uuid: uid)
 Documents.set_correct_location(file_id, actor_uuid: uid)
 
 # Variable detection on a template
-Documents.detect_variables(file_id)           # {:ok, ["client_name", "date"]}
+Documents.detect_variables(file_id)  # {:ok, %{text: ["client_name", "date"], image: []}}
 
 # PDF export
 Documents.export_pdf(file_id, name: "Acme Contract", actor_uuid: uid)
@@ -357,7 +355,8 @@ DriveWalker.walk_tree(root_folder_id,
 
 ## Variable System
 
-Templates support `{{ variable_name }}` placeholders.
+Both `{{ variable_name }}` and `{{variable_name}}` match the same text variable.
+For images, use `{{ image: logo }}` or `{{ images: photos }}` for a list.
 
 ### Auto-detection
 
@@ -365,7 +364,7 @@ Variables are extracted from Google Doc text content via regex:
 
 ```elixir
 PhoenixKitDocumentCreator.Variable.extract_variables("Dear {{ client_name }},")
-# => ["client_name"]
+# => %{text: ["client_name"], image: []}
 ```
 
 ### Type guessing
@@ -389,6 +388,7 @@ alias PhoenixKitDocumentCreator.Paths
 Paths.index()                  # /admin/document-creator
 Paths.templates()              # /admin/document-creator/templates
 Paths.documents()              # /admin/document-creator/documents
+Paths.categories()             # /admin/document-creator/categories
 Paths.settings()               # /admin/settings/document-creator
 ```
 

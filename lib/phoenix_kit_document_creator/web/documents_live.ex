@@ -99,11 +99,7 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
        # existed for language but not categories).
        template_modal_original_categories: [],
        template_modal_language: nil,
-       # Categories + their groups for the modal, fetched once on open —
-       # NOT recomputed on every render (code review: calling
-       # `template_modal_taxonomy/0` from inside the HEEx block re-ran it,
-       # and its N+1 category/type query, on every phx-change inside the
-       # open modal, not just on open).
+       # Categories and their groups for the modal, fetched once on open.
        template_modal_cat_options: [],
        template_modal_types_by_category: %{},
        # Mobile-only: filters/search are collapsed behind a "Filters" toggle on
@@ -146,8 +142,10 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
     filters = %{
       "category" => Map.get(params, "category", ""),
       "type" => Map.get(params, "type", ""),
-      "lang" => Map.get(params, "lang", ""),
-      "sub_status" => Map.get(params, "sub_status", ""),
+      "lang" =>
+        if(socket.assigns.live_action == :templates, do: Map.get(params, "lang", ""), else: ""),
+      "sub_status" =>
+        if(status_mode == "trashed", do: "", else: Map.get(params, "sub_status", "")),
       "q" => params |> Map.get("q", "") |> String.trim()
     }
 
@@ -470,7 +468,9 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
   def handle_event("switch_status", %{"mode" => mode}, socket)
       when mode in ["active", "trashed"] do
     {:noreply,
-     push_patch(socket, to: list_path_with_params(socket, %{"status" => mode, "page" => "1"}))}
+     push_patch(socket,
+       to: list_path_with_params(socket, %{"status" => mode, "page" => "1", "sub_status" => ""})
+     )}
   end
 
   def handle_event("filter", filter_params, socket) do
@@ -795,25 +795,26 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
   # used to write straight to the DB on every click; here they only update
   # the draft assign, and the DB write happens once, in "template_modal_save".
   def handle_event("open_template_modal", %{"id" => file_id}, socket) do
-    case verify_known_file(socket, file_id) do
-      :ok ->
-        file = Enum.find(socket.assigns.templates, &(&1["id"] == file_id))
-        categories = current_membership_maps(file["uuid"])
-        {cat_options, types_by_category} = template_modal_taxonomy()
+    # A sync can move the template to Trash before this click arrives.
+    # known_file_ids also contains trashed files and ordinary documents.
+    with :ok <- verify_known_file(socket, file_id),
+         %{"uuid" => uuid} = file when is_binary(uuid) <-
+           Enum.find(socket.assigns.templates, &(&1["id"] == file_id)) do
+      categories = current_membership_maps(uuid)
+      {cat_options, types_by_category} = taxonomy_options()
 
-        {:noreply,
-         assign(socket,
-           template_modal_open: true,
-           template_modal_file: file,
-           template_modal_categories: categories,
-           template_modal_original_categories: categories,
-           template_modal_language: file["language"],
-           template_modal_cat_options: cat_options,
-           template_modal_types_by_category: types_by_category
-         )}
-
-      _ ->
-        {:noreply, socket}
+      {:noreply,
+       assign(socket,
+         template_modal_open: true,
+         template_modal_file: file,
+         template_modal_categories: categories,
+         template_modal_original_categories: categories,
+         template_modal_language: file["language"],
+         template_modal_cat_options: cat_options,
+         template_modal_types_by_category: types_by_category
+       )}
+    else
+      _ -> {:noreply, socket}
     end
   end
 
@@ -1285,32 +1286,8 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
           end) %>
         <%!-- Status tabs + view toggle on one row --%>
         <% show_status_tabs = length(visible_status_tabs) > 1 %>
-        <% filter_locale = Gettext.get_locale(PhoenixKitDocumentCreator.Gettext) %>
-        <% filter_cats = Taxonomy.list_categories() %>
-        <% filter_types =
-          case @filters["category"] do
-            "" ->
-              # No category chosen — types from every category are flattened
-              # into one list, so same-named types under different categories
-              # (e.g. "Hooldusjuhend" under both "Klient document" and
-              # "Tootmine") would otherwise be indistinguishable. Prefix with
-              # the owning category's name only in this flattened state; the
-              # single-category branch below needs no prefix.
-              filter_cats
-              |> Enum.flat_map(fn cat ->
-                cat.uuid
-                |> Taxonomy.list_types_for_category()
-                |> Enum.map(
-                  &{&1.uuid,
-                   "#{Taxonomy.localized_name(cat, filter_locale)} / #{Taxonomy.localized_name(&1, filter_locale)}"}
-                )
-              end)
-
-            cat_uuid ->
-              cat_uuid
-              |> Taxonomy.list_types_for_category()
-              |> Enum.map(&{&1.uuid, Taxonomy.localized_name(&1, filter_locale)})
-          end %>
+        <% {cat_options, types_by_category} = taxonomy_options() %>
+        <% filter_types = filter_type_options(@filters["category"], cat_options, types_by_category) %>
         <%!-- Toolbar. Stacks on mobile: status tabs + view toggle share a compact
              top line, filters (search full-width, selects wrapping) sit below.
              On lg+ the filters move up onto the same line as the tabs/toggle. --%>
@@ -1389,10 +1366,8 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
             </label>
             <select name="category" class="select select-sm grow min-w-32 sm:grow-0">
               <option value="">{gettext("All Categories")}</option>
-              <%= for cat <- filter_cats do %>
-                <option value={cat.uuid} selected={@filters["category"] == cat.uuid}>
-                  {Taxonomy.localized_name(cat, filter_locale)}
-                </option>
+              <%= for {uuid, name} <- cat_options do %>
+                <option value={uuid} selected={@filters["category"] == uuid}>{name}</option>
               <% end %>
             </select>
             <select name="type" class="select select-sm grow min-w-32 sm:grow-0">
@@ -1411,7 +1386,11 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
                 <% end %>
               </select>
             <% end %>
-            <select name="sub_status" class="select select-sm grow min-w-32 sm:grow-0">
+            <select
+              :if={@status_mode != "trashed"}
+              name="sub_status"
+              class="select select-sm grow min-w-32 sm:grow-0"
+            >
               <option value="">{gettext("All Statuses")}</option>
               <option value="published" selected={@filters["sub_status"] == "published"}>
                 {gettext("Published")}
@@ -1499,7 +1478,7 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
               {_, "trashed"} -> @trashed_documents
               {_, _} -> @documents
             end %>
-          <% filtered_files = filter_files(files_for_mode, @filters) %>
+          <% filtered_files = filter_files(files_for_mode, @filters, @live_action) %>
           <% sorted_files = sort_files(filtered_files, @sort) %>
           <% total_count = length(sorted_files) %>
           <% total_pages = max(1, ceil(total_count / per_page())) %>
@@ -1519,7 +1498,7 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
             |> Map.put("sort_by", to_string(@sort.by))
             |> Map.put("sort_dir", to_string(@sort.dir))
             |> Map.filter(fn {_k, v} -> v != "" end) %>
-          {render_file_grid(assign_files(assigns, paged_files))}
+          {render_file_grid(assign_files(assigns, paged_files, cat_options, types_by_category))}
           <.pagination
             current_page={current_page}
             total_pages={total_pages}
@@ -1639,6 +1618,17 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
               <option value="" selected={is_nil(@template_modal_language)}>
                 {gettext("No language")}
               </option>
+              <option
+                :if={
+                  @template_modal_language &&
+                    not Enum.any?(@enabled_languages, &(&1.code == @template_modal_language))
+                }
+                value={@template_modal_language}
+                selected
+                disabled
+              >
+                {@template_modal_language}
+              </option>
               <%= for lang <- @enabled_languages do %>
                 <option value={lang.code} selected={@template_modal_language == lang.code}>
                   {lang.name} ({String.upcase(lang.code)})
@@ -1714,61 +1704,30 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
     """
   end
 
-  # Categories + their groups, for the template edit modal. Deliberately its
-  # own query rather than reusing `assign_files/2`'s `cat_options`/
-  # `types_by_category` (computed only for the currently rendered grid page
-  # and not carried in assigns) — same shape as `assign_files/2` produces.
-  # Called once from "open_template_modal" and cached into `template_modal_
-  # cat_options`/`template_modal_types_by_category` (code review: calling
-  # this from inside the modal's HEEx re-ran its N+1 category/type query on
-  # every phx-change while the modal was open, not only when it opened).
-  defp template_modal_taxonomy do
+  # Share the same two queries and localized labels across the toolbar and grid.
+  defp taxonomy_options do
     locale = Gettext.get_locale(PhoenixKitDocumentCreator.Gettext)
-    cats = Taxonomy.list_categories()
-
-    cat_options = Enum.map(cats, &{&1.uuid, Taxonomy.localized_name(&1, locale)})
-
-    types_by_category =
-      Map.new(cats, fn cat ->
-        options =
-          cat.uuid
-          |> Taxonomy.list_types_for_category()
-          |> Enum.map(&{&1.uuid, Taxonomy.localized_name(&1, locale)})
-
-        {cat.uuid, options}
-      end)
-
-    {cat_options, types_by_category}
+    tree = Taxonomy.list_category_tree()
+    option = fn record -> {record.uuid, Taxonomy.localized_name(record, locale)} end
+    categories = Enum.map(tree, fn {cat, _} -> option.(cat) end)
+    types = Map.new(tree, fn {cat, types} -> {cat.uuid, Enum.map(types, option)} end)
+    {categories, types}
   end
+
+  # Qualify same-named types when listing groups from multiple categories.
+  defp filter_type_options("", categories, types) do
+    for {category_uuid, category} <- categories,
+        {uuid, name} <- types[category_uuid],
+        do: {uuid, "#{category} / #{name}"}
+  end
+
+  defp filter_type_options(category_uuid, _categories, types),
+    do: Map.get(types, category_uuid, [])
 
   # ── File grid ──────────────────────────────────────────────────
 
-  defp assign_files(assigns, files) do
-    # Locale is read here (not in `mount/3`) so it runs after the parent
-    # app's telemetry hook has synced the process-global Gettext locale —
-    # see the comment on `page_title` in `mount/3`.
-    locale = Gettext.get_locale(PhoenixKitDocumentCreator.Gettext)
-    cats = Taxonomy.list_categories()
-    cat_names = Map.new(cats, &{&1.uuid, Taxonomy.localized_name(&1, locale)})
-
-    # category_options/0 includes the leading {nil, "No category"} entry;
-    # drop the nil entry here so the template only loops over real options.
-    cat_options =
-      cats
-      |> Enum.map(&{&1.uuid, Taxonomy.localized_name(&1, locale)})
-
-    # types_by_category: %{category_uuid => [{type_uuid, type_name}, ...]}
-    # Built once per grid render; each picker row reads from this map instead
-    # of issuing its own query.
-    types_by_category =
-      Map.new(cats, fn cat ->
-        options =
-          cat.uuid
-          |> Taxonomy.list_types_for_category()
-          |> Enum.map(&{&1.uuid, Taxonomy.localized_name(&1, locale)})
-
-        {cat.uuid, options}
-      end)
+  defp assign_files(assigns, files, cat_options, types_by_category) do
+    cat_names = Map.new(cat_options)
 
     type_names =
       types_by_category
@@ -2224,23 +2183,25 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
 
   defp render_category_picker(assigns) do
     # Resolve display names from the precomputed lookup maps (no DB call per row).
-    # `category_names` / `type_names` (built in `assign_files/2`) only cover
+    # `category_names` / `type_names` (built in `assign_files/4`) only cover
     # active categories/types, so a file whose stored category_uuid/type_uuid
     # points at a trashed (or otherwise missing) row resolves to a nil name
     # here — that's the "stale ref" signal used below to render a visible
     # placeholder instead of silently falling back to "No category"/"No type".
-    # Template memberships (many-to-many) for this file — folded into a
-    # compact read-only summary (below) instead of a per-category checkbox
-    # list. Documents have no memberships (empty list).
-    memberships = Map.get(assigns.memberships_by_template, assigns.file["uuid"], [])
+    memberships =
+      if assigns.is_template do
+        Map.get(assigns.memberships_by_template, assigns.file["uuid"], [])
+      else
+        [%{category_uuid: assigns.file["category_uuid"], type_uuid: assigns.file["type_uuid"]}]
+      end
+
     {summary_text, summary_title} = category_summary(memberships, assigns.category_names)
 
     assigns =
       Map.merge(assigns, %{
         # Resolve the layout variant once; the template branches on `@card?`.
         card?: assigns.layout == "card",
-        cat_name: assigns.category_names[assigns.file["category_uuid"]],
-        type_name: assigns.type_names[assigns.file["type_uuid"]],
+        memberships: memberships,
         # Types for the currently selected category (nil → empty list).
         type_options: Map.get(assigns.types_by_category, assigns.file["category_uuid"], []),
         cat_stale?: stale_taxonomy_ref?(assigns.file["category_uuid"], assigns.category_names),
@@ -2272,33 +2233,35 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
         <%!-- In trash view: read-only name badges. A stale ref (category/type
              itself trashed or gone) renders a placeholder badge instead of
              silently vanishing, so the file's former assignment stays visible. --%>
-        <span
-          :if={@cat_name}
-          class="badge badge-xs badge-secondary"
-          title={gettext("Category")}
-        >
-          {@cat_name}
-        </span>
-        <span
-          :if={@cat_stale?}
-          class="badge badge-xs badge-ghost italic"
-          title={gettext("This category was deleted")}
-        >
-          {gettext("deleted category")}
-        </span>
-        <span
-          :if={@type_name}
-          class="badge badge-xs badge-outline"
-          title={gettext("Type")}
-        >
-          {@type_name}
-        </span>
-        <span
-          :if={@type_stale?}
-          class="badge badge-xs badge-ghost italic"
-          title={gettext("This type was deleted")}
-        >
-          {gettext("deleted type")}
+        <span :for={m <- @memberships} class="inline-flex items-center gap-1">
+          <span
+            :if={@category_names[m.category_uuid]}
+            class="badge badge-xs badge-secondary"
+            title={gettext("Category")}
+          >
+            {@category_names[m.category_uuid]}
+          </span>
+          <span
+            :if={stale_taxonomy_ref?(m.category_uuid, @category_names)}
+            class="badge badge-xs badge-ghost italic"
+            title={gettext("This category was deleted")}
+          >
+            {gettext("deleted category")}
+          </span>
+          <span
+            :if={@type_names[m.type_uuid]}
+            class="badge badge-xs badge-outline"
+            title={gettext("Type")}
+          >
+            {@type_names[m.type_uuid]}
+          </span>
+          <span
+            :if={stale_taxonomy_ref?(m.type_uuid, @type_names)}
+            class="badge badge-xs badge-ghost italic"
+            title={gettext("This type was deleted")}
+          >
+            {gettext("deleted type")}
+          </span>
         </span>
       <% @is_template -> %>
         <%!--
@@ -2605,20 +2568,9 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
 
   defp parse_sort_time(_), do: nil
 
-  defp filter_files(files, filters) do
+  defp filter_files(files, filters, action) do
     files
-    |> then(fn f ->
-      case filters["category"] do
-        v when v in [nil, ""] -> f
-        cat_uuid -> Enum.filter(f, &(&1["category_uuid"] == cat_uuid))
-      end
-    end)
-    |> then(fn f ->
-      case filters["type"] do
-        v when v in [nil, ""] -> f
-        type_uuid -> Enum.filter(f, &(&1["type_uuid"] == type_uuid))
-      end
-    end)
+    |> filter_taxonomy(action, filters["category"], filters["type"])
     |> then(fn f ->
       case filters["lang"] do
         v when v in [nil, ""] -> f
@@ -2632,6 +2584,27 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
       end
     end)
     |> filter_by_name(filters["q"])
+  end
+
+  defp filter_taxonomy(files, _, "", ""), do: files
+
+  # Match all template memberships before pagination. The file map only
+  # carries the legacy primary pair and can be stale after a modal save.
+  defp filter_taxonomy(files, :templates, category, type) do
+    matching =
+      [category_uuid: category, type_uuid: type]
+      |> Enum.reject(fn {_, value} -> value == "" end)
+      |> Taxonomy.membership_template_uuids()
+      |> MapSet.new()
+
+    Enum.filter(files, &MapSet.member?(matching, &1["uuid"]))
+  end
+
+  defp filter_taxonomy(files, _, category, type) do
+    Enum.filter(files, fn file ->
+      (category == "" or file["category_uuid"] == category) and
+        (type == "" or file["type_uuid"] == type)
+    end)
   end
 
   defp filter_by_name(files, q) when q in [nil, ""], do: files
@@ -2795,7 +2768,7 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
   end
 
   # Persists the full membership set. On success the socket is returned as-is
-  # (wrapped `{:ok, _}`) — `assign_files/2` (which receives `assigns` wholesale
+  # (wrapped `{:ok, _}`) — `assign_files/4` (which receives `assigns` wholesale
   # and is therefore not change-tracked) re-reads memberships from the DB on
   # the next render, so the row/card summary reflects the write without a
   # manual assign patch. On `{:error, _}` the caller ("template_modal_save")

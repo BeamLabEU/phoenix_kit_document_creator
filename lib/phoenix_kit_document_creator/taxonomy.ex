@@ -921,20 +921,25 @@ defmodule PhoenixKitDocumentCreator.Taxonomy do
     )
   end
 
-  # Distinct template uuids that hold a membership matching the given filter
-  # (`category_uuid:` or `type_uuid:`). Used to find the templates whose mirror
-  # a taxonomy trash/restore may need to recompute.
-  defp membership_template_uuids(category_uuid: category_uuid) do
-    from(m in TemplateTaxonomy, where: m.category_uuid == ^category_uuid, select: m.template_uuid)
-    |> repo().all()
-    |> Enum.uniq()
+  @doc """
+  Returns distinct template UUIDs matching a category, a type, or both on
+  the same membership. Includes trashed templates for the Trash view and
+  mirror recomputation. Empty or invalid filters match nothing.
+  """
+  @spec membership_template_uuids(keyword()) :: [Ecto.UUID.t()]
+  def membership_template_uuids(filters) do
+    if filters != [] and Enum.all?(filters, &valid_membership_filter?/1) do
+      from(m in TemplateTaxonomy, where: ^filters, distinct: true, select: m.template_uuid)
+      |> repo().all()
+    else
+      []
+    end
   end
 
-  defp membership_template_uuids(type_uuid: type_uuid) do
-    from(m in TemplateTaxonomy, where: m.type_uuid == ^type_uuid, select: m.template_uuid)
-    |> repo().all()
-    |> Enum.uniq()
-  end
+  defp valid_membership_filter?({key, uuid}) when key in [:category_uuid, :type_uuid],
+    do: match?({:ok, _}, Ecto.UUID.dump(uuid))
+
+  defp valid_membership_filter?(_), do: false
 
   # Recomputes the legacy mirror of each template from its memberships in
   # ACTIVE categories only (references to a soft-deleted group are cleared).

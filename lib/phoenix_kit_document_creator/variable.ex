@@ -168,12 +168,10 @@ defmodule PhoenixKitDocumentCreator.Variable do
   For `:image`: `%{default_width_px: 400, opacity: 1.0, z_index: 0, annotated: true}`
   For `:image_list`: adds `separator: :newline, max_count: nil, columns: 1, fit: "width"`.
 
-  `:fit` — `"width"` (default) sizes the image to the slot's column width,
-  same as always. `"page"` scales it to fill as much of its section's page
-  as fits (width or height, whichever runs out first) — see
-  `PhoenixKitDocumentCreator.GoogleDocsClient.apply_image_fills/3`'s doc for
-  the scope this is limited to (columns = 1, not inside a table cell, one
-  `fit: "page"` slot per section).
+  For image lists, `fit: "width"` (default) sizes images to the column width.
+  `fit: "page"` fits an image within the available width and height of its
+  section. Only the first eligible page-fit slot per section uses this mode.
+  Slots with multiple columns or inside table cells use width fitting.
 
   `:annotated` — when `true` (default), the host app should flatten drawn
   annotations into the image before inserting it into the document. Set to

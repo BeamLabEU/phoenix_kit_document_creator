@@ -855,8 +855,8 @@ defmodule PhoenixKitDocumentCreator.GoogleDocsClient do
   end
 
   @doc """
-  Replace all `{{variable}}` placeholders in a Google Doc.
-  Keys are wrapped in `{{ }}` automatically.
+  Replaces text placeholders in a Google Doc. Pass the bare variable name
+  as the key. Both `{{variable}}` and `{{ variable }}` match, case sensitively.
   """
   @spec replace_all_text(String.t(), map()) :: {:ok, map()} | {:error, term()}
   def replace_all_text(doc_id, variables) when is_map(variables) do
@@ -864,7 +864,11 @@ defmodule PhoenixKitDocumentCreator.GoogleDocsClient do
       Enum.map(variables, fn {key, value} ->
         %{
           replaceAllText: %{
-            containsText: %{text: "{{#{key}}}", matchCase: true},
+            containsText: %{
+              text: ~S(\{\{\s*) <> Regex.escape(to_string(key)) <> ~S(\s*\}\}),
+              matchCase: true,
+              searchByRegex: true
+            },
             replaceText: to_string(value)
           }
         }

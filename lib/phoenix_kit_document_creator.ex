@@ -1,28 +1,27 @@
 defmodule PhoenixKitDocumentCreator do
   @moduledoc """
-  Document Creator module for PhoenixKit.
+  Manage Google Docs templates and generate PDFs in PhoenixKit.
 
-  Document template design and PDF generation via Google Docs API.
-
-  Templates, documents, and headers/footers are created and edited as
-  Google Docs, embedded in the admin UI via iframe. Variables use
-  `{{ placeholder }}` syntax and are substituted via the Google Docs
-  `replaceAllText` API. PDF export uses the Google Drive export endpoint.
+  Edit templates, including headers and footers, directly in Google Docs.
+  Document Creator copies a template in Drive, fills `{{ placeholder }}`
+  variables through the Docs API and exports PDFs through the Drive API.
 
   ## Installation
 
-  Add to your parent app's `mix.exs`:
+  Add the Hex dependency to a host running PhoenixKit 3.12.0 or later
+  in the 3.x series.
 
-      {:phoenix_kit_document_creator, path: "../phoenix_kit_document_creator"}
+      {:phoenix_kit_document_creator, "~> 0.12"}
 
-  Then `mix deps.get`. The module auto-discovers via beam scanning.
-  Enable it in Admin > Modules.
+  Run `mix deps.get` and `mix phoenix_kit.update`, then recompile the host
+  and enable Document Creator in **Admin > Modules**.
 
-  ## Google Docs Setup
+  ## Google Docs setup
 
-  Configure the Google Docs integration in Admin > Settings > Document Creator.
-  You need a Google Cloud project with Docs API and Drive API enabled,
-  and an OAuth 2.0 Client ID (Web application type).
+  Enable the Docs and Drive APIs in Google Cloud and create an OAuth 2.0
+  client for a web application. Add and authorize a Google connection in
+  **Admin > Settings > Integrations**. Select that connection and configure
+  the Drive folders in **Admin > Settings > Document Creator**.
   """
 
   use PhoenixKit.Module
@@ -83,15 +82,11 @@ defmodule PhoenixKitDocumentCreator do
   def version, do: @version
 
   @impl PhoenixKit.Module
-  # Module-owned migration chain adopted (the decentralization protocol;
-  # projects is the reference impl). Core still CREATES the doc tables
-  # (V86 + V94); this chain only iterates on them — V1 adds
-  # `project_uuid` for the projects hub's Documents tab.
   def migration_module, do: PhoenixKitDocumentCreator.Migrations.Schema
 
   @doc """
-  The manifest of this module's tables, for `mix phoenix_kit.repair` and
-  `mix phoenix_kit.doctor`; see `PhoenixKitDocumentCreator.ExpectedSchema`.
+  Returns the table manifest module used by `mix phoenix_kit.repair` and
+  `mix phoenix_kit.doctor`.
   """
   @impl PhoenixKit.Module
   def expected_schema, do: PhoenixKitDocumentCreator.ExpectedSchema
