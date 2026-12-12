@@ -854,25 +854,33 @@ defmodule PhoenixKitDocumentCreator.GoogleDocsClient do
     end
   end
 
+  # The spellings of a placeholder that are filled: no space or one space on
+  # either side of the name.
+  @placeholder_padding [{"", ""}, {" ", " "}, {"", " "}, {" ", ""}]
+
   @doc """
   Replaces text placeholders in a Google Doc. Pass the bare variable name
-  as the key. Both `{{variable}}` and `{{ variable }}` match, case sensitively.
+  as the key. `{{variable}}` and `{{ variable }}` both match (as do
+  `{{variable }}` and `{{ variable}}`), case sensitively. A placeholder
+  written with more than one space, or a tab, around the name is left as it
+  is.
+
+  Each spelling is a literal `replaceAllText` request, not a regular
+  expression (`searchByRegex`): Google does not document how a regex
+  replacement treats `$` or a backslash in the new text, and a value such as
+  `"$100"` must reach the document as written.
   """
   @spec replace_all_text(String.t(), map()) :: {:ok, map()} | {:error, term()}
   def replace_all_text(doc_id, variables) when is_map(variables) do
     requests =
-      Enum.map(variables, fn {key, value} ->
+      for {key, value} <- variables, {left, right} <- @placeholder_padding do
         %{
           replaceAllText: %{
-            containsText: %{
-              text: ~S(\{\{\s*) <> Regex.escape(to_string(key)) <> ~S(\s*\}\}),
-              matchCase: true,
-              searchByRegex: true
-            },
+            containsText: %{text: "{{#{left}#{key}#{right}}}", matchCase: true},
             replaceText: to_string(value)
           }
         }
-      end)
+      end
 
     if requests == [], do: {:ok, %{}}, else: batch_update(doc_id, requests)
   end

@@ -12,7 +12,7 @@
 
 ### Fixed
 
-- Creating a document from a template now fills both `{{ name }}` and `{{name}}`. Previously the detector recognized both forms but the Google Docs request only matched the compact form.
+- Creating a document from a template now fills both `{{ name }}` and `{{name}}` (no space or one space on either side of the name). Previously the detector recognized both forms but the Google Docs request only matched the compact form. Values are still inserted as written, `$` and backslashes included.
 - Category and type filters find templates under every assigned category. A combined filter matches both fields on the same membership. Trash shows all assigned categories and groups.
 - Switching to Trash clears the active status filter so published, lost or unfiled selections cannot hide trashed files.
 - The template editor ignores an Edit click that arrives after the template moves to Trash. Its language picker shows the saved code if that language has since been disabled, so it can be cleared or changed.

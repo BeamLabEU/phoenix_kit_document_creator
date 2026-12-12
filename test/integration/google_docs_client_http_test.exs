@@ -903,7 +903,7 @@ defmodule PhoenixKitDocumentCreator.Integration.GoogleDocsClientHttpTest do
   end
 
   describe "replace_all_text/2" do
-    test "matches compact and spaced placeholders, keeping keys and replacement values literal" do
+    test "asks for the compact and the spaced spellings, each as a literal match" do
       StubIntegrations.stub_request(
         :post,
         ":batchUpdate",
@@ -914,19 +914,20 @@ defmodule PhoenixKitDocumentCreator.Integration.GoogleDocsClientHttpTest do
       assert {:ok, _} = GoogleDocsClient.replace_all_text("doc-1", values)
       assert [{:post, _, opts}] = StubIntegrations.recorded_requests()
 
-      patterns =
-        Map.new(opts[:json].requests, fn %{replaceAllText: request} ->
-          assert %{text: pattern, matchCase: true, searchByRegex: true} = request.containsText
-          {request.replaceText, Regex.compile!(pattern)}
+      # Literal matches only: a regex replacement's handling of "$" in the
+      # new text is undocumented, so no request may ask for one.
+      searched =
+        Enum.group_by(opts[:json].requests, & &1.replaceAllText.replaceText, fn request ->
+          assert request.replaceAllText.containsText.matchCase == true
+          refute Map.has_key?(request.replaceAllText.containsText, :searchByRegex)
+          request.replaceAllText.containsText.text
         end)
 
-      assert "{{name}}" =~ patterns["Acme"]
-      assert "{{ name }}" =~ patterns["Acme"]
-      assert "{{\tname  }}" =~ patterns["Acme"]
-      refute "{{ Name }}" =~ patterns["Acme"]
-      refute "{{ image: name }}" =~ patterns["Acme"]
-      assert "{{ cost.usd }}" =~ patterns["$10"]
-      refute "{{ costXusd }}" =~ patterns["$10"]
+      assert Enum.sort(searched["Acme"]) ==
+               Enum.sort(["{{name}}", "{{ name }}", "{{name }}", "{{ name}}"])
+
+      assert Enum.sort(searched["$10"]) ==
+               Enum.sort(["{{cost.usd}}", "{{ cost.usd }}", "{{cost.usd }}", "{{ cost.usd}}"])
     end
   end
 
