@@ -9,6 +9,7 @@ defmodule PhoenixKitDocumentCreator.Web.Helpers do
 
   alias PhoenixKitDocumentCreator.Paths
   alias PhoenixKitDocumentCreator.Taxonomy
+  alias PhoenixKitWeb.PageHeading
 
   @doc """
   Sets the admin header's trail for a page under the module: the section
@@ -28,16 +29,32 @@ defmodule PhoenixKitDocumentCreator.Web.Helpers do
     )
   end
 
+  @doc """
+  The trail of an edit page. The section is the module's, as in
+  `assign_trail/3`; `crumbs` lead up to the list the record is on, with no
+  crumb for the record itself; and the record's `name` stands for the page
+  through core's `PhoenixKitWeb.PageHeading.assign_edit/3`: the browser tab
+  reads "Edit <name>", the header bar the name alone ("Untitled" for a blank
+  one).
+
+  Pass `path:` when the record has a page of its own; its name in the bar
+  then links there.
+  """
+  @spec assign_edit_trail(Phoenix.LiveView.Socket.t(), String.t() | nil, [map()], keyword()) ::
+          Phoenix.LiveView.Socket.t()
+  def assign_edit_trail(socket, name, crumbs, opts \\ []) do
+    socket
+    |> assign(
+      page_section: gettext("Document Creator"),
+      page_section_path: Paths.index(),
+      page_crumbs: crumbs
+    )
+    |> PageHeading.assign_edit(name, opts)
+  end
+
   @doc "The crumb for the Categories list page."
   @spec categories_crumb() :: map()
   def categories_crumb, do: %{label: gettext("Categories"), path: Paths.categories()}
-
-  @doc """
-  A text crumb for a type, named in `locale` the way the list page names
-  it. Text, not a link: a type has no page of its own.
-  """
-  @spec record_crumb(struct(), String.t() | nil) :: map()
-  def record_crumb(record, locale), do: %{label: Taxonomy.localized_name(record, locale)}
 
   @doc """
   The crumb for a category, named in `locale` the way the list page names

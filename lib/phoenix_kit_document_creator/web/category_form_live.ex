@@ -60,10 +60,13 @@ defmodule PhoenixKitDocumentCreator.Web.CategoryFormLive do
             form: to_form(changeset, as: :category),
             url_path: url_path
           )
-          |> Helpers.assign_trail(gettext("Edit"), [
-            Helpers.categories_crumb(),
-            Helpers.category_crumb(category, locale)
-          ])
+          # The category's name stands for the page and links to the list
+          # with it selected, the nearest thing it has to a page of its own.
+          |> Helpers.assign_edit_trail(
+            Taxonomy.localized_name(category, locale),
+            [Helpers.categories_crumb()],
+            path: Paths.category(category.uuid)
+          )
 
         _ ->
           changeset = Category.changeset(%Category{}, %{})

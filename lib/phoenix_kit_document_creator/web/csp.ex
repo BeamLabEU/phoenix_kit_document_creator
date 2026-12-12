@@ -1,7 +1,7 @@
 defmodule PhoenixKitDocumentCreator.Web.CSP do
   @moduledoc """
   The host's Content-Security-Policy nonce, read from core's
-  `PhoenixKitWeb.CSP` (every core the pin admits, floor 3.10.0, ships it).
+  `PhoenixKitWeb.CSP` (every core the pin admits ships it).
   This module is the one place that calls it, so a later core change to its
   API is absorbed here.
 

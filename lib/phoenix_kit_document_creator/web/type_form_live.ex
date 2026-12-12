@@ -65,10 +65,11 @@ defmodule PhoenixKitDocumentCreator.Web.TypeFormLive do
             url_path: url_path,
             categories: categories
           )
-          |> Helpers.assign_trail(
-            gettext("Edit"),
-            trail_crumbs(categories, type.category_uuid, locale) ++
-              [Helpers.record_crumb(type, locale)]
+          # The type's name stands for the page: text, since a type has no
+          # page of its own.
+          |> Helpers.assign_edit_trail(
+            Taxonomy.localized_name(type, locale),
+            trail_crumbs(categories, type.category_uuid, locale)
           )
 
         %{"category_uuid" => category_uuid} ->

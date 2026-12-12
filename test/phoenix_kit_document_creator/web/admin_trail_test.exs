@@ -1,9 +1,10 @@
 defmodule PhoenixKitDocumentCreator.Web.AdminTrailTest do
   @moduledoc """
-  The admin header trail of every Document Creator page — the four assigns
-  core's header bar draws: `page_section` (+ `_path`), `page_crumbs` and
-  `page_title`. The test layout has no bar, so the assigns are read off
-  the LiveView process.
+  The admin header trail of every Document Creator page — the assigns
+  core's header bar draws: `page_section` (+ `_path`), `page_crumbs`,
+  `page_title` and, on an edit page, `page_heading` (+ `_path`): the record's
+  name the bar shows while the browser tab says "Edit <name>". The test
+  layout has no bar, so the assigns are read off the LiveView process.
   """
 
   # Mounts the Documents and Settings pages, whose connected mount reads
@@ -23,6 +24,12 @@ defmodule PhoenixKitDocumentCreator.Web.AdminTrailTest do
 
     {assigns[:page_section], assigns[:page_section_path],
      Enum.map(assigns[:page_crumbs] || [], &{&1.label, &1[:path]}), assigns[:page_title]}
+  end
+
+  # {the name the bar shows in place of the title, the page it links to}
+  defp heading(view) do
+    assigns = :sys.get_state(view.pid).socket.assigns
+    {assigns[:page_heading], assigns[:page_heading_path]}
   end
 
   defp taxonomy(_) do
@@ -69,38 +76,48 @@ defmodule PhoenixKitDocumentCreator.Web.AdminTrailTest do
   describe "forms" do
     setup :taxonomy
 
-    test "category: Categories / New category, Categories / <category> / Edit",
+    test "category: Categories / New category; an edit is Categories / <category>, linked",
          %{conn: conn, cat: cat} do
       {section, section_path} = @section
 
-      assert trail(mount(conn, "/en/admin/document-creator/categories/new")) ==
-               {section, section_path, [@categories], "New category"}
+      new = mount(conn, "/en/admin/document-creator/categories/new")
+      assert trail(new) == {section, section_path, [@categories], "New category"}
+      assert heading(new) == {nil, nil}
 
-      assert trail(mount(conn, "/en/admin/document-creator/categories/#{cat.uuid}/edit")) ==
-               {section, section_path, [@categories, legal(cat)], "Edit"}
+      edit = mount(conn, "/en/admin/document-creator/categories/#{cat.uuid}/edit")
+      assert trail(edit) == {section, section_path, [@categories], "Edit Legal"}
+      # The name links where the category crumb leads on the pages under it.
+      assert heading(edit) == legal(cat)
     end
 
-    test "type: the category links to its selection, the type on top for an edit",
+    test "type: the category links to its selection, an edit is titled by the type",
          %{conn: conn, cat: cat, type: type} do
       {section, section_path} = @section
 
-      assert trail(mount(conn, "/en/admin/document-creator/categories/#{cat.uuid}/types/new")) ==
-               {section, section_path, [@categories, legal(cat)], "New type"}
+      new = mount(conn, "/en/admin/document-creator/categories/#{cat.uuid}/types/new")
+      assert trail(new) == {section, section_path, [@categories, legal(cat)], "New type"}
+      assert heading(new) == {nil, nil}
 
-      assert trail(mount(conn, "/en/admin/document-creator/types/#{type.uuid}/edit")) ==
-               {section, section_path, [@categories, legal(cat), {"Contract", nil}], "Edit"}
+      edit = mount(conn, "/en/admin/document-creator/types/#{type.uuid}/edit")
+      assert trail(edit) == {section, section_path, [@categories, legal(cat)], "Edit Contract"}
+      # Text: a type has no page of its own.
+      assert heading(edit) == {"Contract", nil}
     end
 
-    test "preset: the category links to its selection, the preset on top for an edit",
+    test "preset: the category links to its selection, an edit is titled by the preset",
          %{conn: conn, cat: cat, preset: preset} do
       {section, section_path} = @section
 
-      assert trail(mount(conn, "/en/admin/document-creator/categories/#{cat.uuid}/presets/new")) ==
-               {section, section_path, [@categories, legal(cat)], "New preset"}
+      new = mount(conn, "/en/admin/document-creator/categories/#{cat.uuid}/presets/new")
+      assert trail(new) == {section, section_path, [@categories, legal(cat)], "New preset"}
+      assert heading(new) == {nil, nil}
 
-      assert trail(mount(conn, "/en/admin/document-creator/presets/#{preset.uuid}/edit")) ==
-               {section, section_path, [@categories, legal(cat), {"Standard bundle", nil}],
-                "Edit"}
+      edit = mount(conn, "/en/admin/document-creator/presets/#{preset.uuid}/edit")
+
+      assert trail(edit) ==
+               {section, section_path, [@categories, legal(cat)], "Edit Standard bundle"}
+
+      assert heading(edit) == {"Standard bundle", nil}
     end
   end
 

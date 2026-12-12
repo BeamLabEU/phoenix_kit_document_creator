@@ -44,7 +44,7 @@ Start your app, go to **Admin > Modules**, enable **Document Creator**.
 ### Prerequisites
 
 - **Google Cloud project** — with Docs API and Drive API enabled
-- **PhoenixKit >= 3.10.0, < 4.0.0** — provides the Module behaviour, Settings API, Integrations, and admin layout
+- **PhoenixKit >= 3.12.0, < 4.0.0** — provides the Module behaviour, Settings API, Integrations, and admin layout
 
 ## Architecture
 

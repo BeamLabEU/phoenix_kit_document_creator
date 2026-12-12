@@ -147,6 +147,67 @@ defmodule PhoenixKitDocumentCreator.GettextTest do
     Gettext.put_locale(PhoenixKitDocumentCreator.Gettext, "en")
   end
 
+  # What core's Settings overview shows and searches for the settings page:
+  # read through core's own reader, so a shape core no longer understands or
+  # a label that left the catalogues fails here.
+  describe "the settings tab on core's Settings overview" do
+    alias PhoenixKitWeb.Live.Settings.Sections
+
+    defp overview_section(locale) do
+      tabs = PhoenixKitDocumentCreator.settings_tabs()
+
+      Gettext.with_locale(PhoenixKitDocumentCreator.Gettext, locale, fn ->
+        [section] =
+          Sections.from_tabs(tabs,
+            module_tab_ids: Enum.map(tabs, & &1.id),
+            module_descriptions: %{}
+          )
+
+        section
+      end)
+    end
+
+    test "is listed as a module's section with its own description and groups" do
+      section = overview_section("en")
+
+      assert section.module?
+      assert section.label == "Document Creator"
+      assert section.description == "Configure Google Drive folders for templates and documents."
+      assert section.keywords =~ "oauth"
+
+      assert [
+               %{label: "Google Account", items: []},
+               %{
+                 label: "Drive Folders",
+                 items: [
+                   %{label: "Root folder"},
+                   %{label: "Templates"},
+                   %{label: "Documents"},
+                   %{label: "Deleted"}
+                 ]
+               }
+             ] = section.groups
+    end
+
+    test "every string it shows is translated (et, ru)" do
+      for locale <- ["et", "ru"] do
+        section = overview_section(locale)
+
+        shown =
+          [{section.msgid, section.label}, {"description", section.description}] ++
+            Enum.flat_map(section.groups, fn group ->
+              [{group.msgid, group.label} | Enum.map(group.items, &{&1.msgid, &1.label})]
+            end)
+
+        for {msgid, text} <- shown do
+          assert is_binary(text) and text != "" and text != msgid and
+                   text != "Configure Google Drive folders for templates and documents.",
+                 "#{inspect(msgid)} of the settings tab's metadata is not translated in #{locale}"
+        end
+      end
+    end
+  end
+
   test "every admin/settings tab carries the module's gettext_backend" do
     tabs = PhoenixKitDocumentCreator.admin_tabs() ++ PhoenixKitDocumentCreator.settings_tabs()
 

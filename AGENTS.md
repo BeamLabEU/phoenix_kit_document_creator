@@ -13,7 +13,7 @@ uses the Drive export endpoint. Templates are organised by a Category → Type
 taxonomy with per-category presets, and documents can be composed from several
 template sections.
 
-- **Depends on:** `phoenix_kit` `>= 3.10.0 and < 4.0.0` (Hex) — Module behaviour, Settings,
+- **Depends on:** `phoenix_kit` `>= 3.12.0 and < 4.0.0` (Hex) — Module behaviour, Settings,
   Integrations, Activity, PubSubHelper, `Utils.Routes`, `Utils.Slug`,
   `Utils.Multilang`, `SchemaPrefix`, `Modules.Storage`, `Modules.Languages`,
   core web components. Plus `phoenix_live_view ~> 1.2`, `req ~> 0.5`,
@@ -161,6 +161,22 @@ mix gettext.extract --merge priv/gettext
   route new logging through one of the two helpers. Mutating functions take
   `opts` with `:actor_uuid` for attribution; LiveViews thread it via
   `Web.Helpers.actor_opts/1` (core's `PhoenixKitWeb.Actor`).
+- **Admin header trail.** A page names where it is through
+  `Web.Helpers.assign_trail/3` (section `Document Creator`, crumbs, title);
+  an edit page through `Web.Helpers.assign_edit_trail/4`, which hands the
+  record's name to core's `PhoenixKitWeb.PageHeading.assign_edit/3`: the
+  browser tab reads "Edit <name>", the header bar the name alone, and the
+  crumbs stop at the list (no crumb for the record). Only a category passes
+  `path:` (the Categories page with it selected); a type and a preset have
+  no page of their own. Set it in `handle_params/3`. The settings page uses
+  `Settings` → `/admin/settings` as its section. `admin_trail_test.exs`
+  pins every page's trail.
+- **The settings tab describes itself to core's Settings overview.** Its
+  `metadata` (`description`, `keywords`, `search`) is what `/admin/settings`
+  shows and searches (`PhoenixKit.Dashboard.SettingsCatalog`). Labels are
+  wrapped in `gettext_noop/1` and are the strings the settings page shows,
+  so they are already in the catalogues; `keywords` are never translated. A
+  section added to the settings page gets a group or an item there.
 - **Edit forms open on the viewing language.** The category and type forms
   pass `open_on: :viewing_language` to `mount_multilang/2` for an edit (a
   `"uuid"` param) and the main language for a new record, whose required
@@ -245,7 +261,6 @@ lib/
     attachments.ex                           # :attachments_parent_folder host hook → picker scope_folder
     errors.ex                                # single translation point for error atoms
     variable.ex                              # {{ variable }} extraction and type guessing
-    language_names.ex                        # display name of an enabled language (core's display_name/2 when it has one)
     paths.ex                                 # route path helpers
     gettext.ex                               # Gettext backend
     migrations/schema.ex                     # module-owned migration chain
@@ -258,7 +273,7 @@ lib/
       category_form_live.ex / type_form_live.ex / preset_form_live.ex
       project_documents_live.ex              # projects-hub Documents tab
       google_oauth_settings_live.ex          # folder config + connection picker
-      helpers.ex                             # actor_opts/1, actor_uuid/1
+      helpers.ex                             # assign_trail/3, assign_edit_trail/4, crumbs, actor_opts/1, actor_uuid/1
       components/                            # create_document_modal, image_picker, variable_config_form
 ```
 
@@ -377,7 +392,7 @@ applies it in hosts; tests run it through
 `current_version/0`.
 
 Core 2.x's V135 squash baseline created seven of the eight `phoenix_kit_doc_*`
-tables; core 3.0 removed that DDL, so on the 3.10.0 floor V3 (which re-states
+tables; core 3.0 removed that DDL, so on every core the pin admits V3 (which re-states
 them) is what builds them on a fresh install. This chain builds every table
 without core and owns their shape. A change to one is a new version here, never a core migration
 (core refuses them since V223).
@@ -450,9 +465,9 @@ rejected credentials up front instead of letting the pool time out later.
 
 Two conformance tests are load-bearing and should not be relaxed:
 `core_pin_conformance_test.exs` (the `:phoenix_kit` requirement keeps the
-compound `>= 3.10.0 and < 4.0.0` form — floor 3.10.0, the first core with
-`PhoenixKitWeb.CSP` (which `Web.CSP` calls directly), and a three-segment
-`~> 3.10.0` would pin a single minor and break
+compound `>= 3.12.0 and < 4.0.0` form — floor 3.12.0, the first core with
+`Languages.display_name/2` and `PhoenixKitWeb.PageHeading`, both called
+directly, and a three-segment `~> 3.12.0` would pin a single minor and break
 consumers, never this repo) and
 `schema_prefix_conformance_test.exs` (every table-backed schema must
 `use PhoenixKit.SchemaPrefix`).

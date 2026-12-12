@@ -7,17 +7,20 @@ msgstr ""
 ## Tab labels
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:130
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:91
-#: lib/phoenix_kit_document_creator/web/helpers.ex:24
+#: lib/phoenix_kit_document_creator/web/helpers.ex:25
+#: lib/phoenix_kit_document_creator/web/helpers.ex:48
 #, elixir-autogen
 msgid "Document Creator"
 msgstr "Создание документов"
 
+#: lib/phoenix_kit_document_creator.ex:219
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1207
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:492
 #, elixir-autogen
 msgid "Documents"
 msgstr "Документы"
 
+#: lib/phoenix_kit_document_creator.ex:218
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:123
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1207
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:467
@@ -36,11 +39,13 @@ msgstr "Настройки создания документов"
 msgid "Google Account Not Connected"
 msgstr "Аккаунт Google не подключён"
 
+#: lib/phoenix_kit_document_creator.ex:212
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:407
 #, elixir-autogen
 msgid "Google Account"
 msgstr "Аккаунт Google"
 
+#: lib/phoenix_kit_document_creator.ex:214
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:429
 #, elixir-autogen
 msgid "Drive Folders"
@@ -72,6 +77,7 @@ msgstr "Заполнить переменные шаблона"
 msgid "Start blank or choose a template."
 msgstr "Начните с пустого документа или выберите шаблон."
 
+#: lib/phoenix_kit_document_creator.ex:209
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:371
 #, elixir-autogen
 msgid "Configure Google Drive folders for templates and documents."
@@ -175,14 +181,14 @@ msgstr "или из шаблона"
 msgid "Document Name"
 msgstr "Название документа"
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:201
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:204
 #: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:88
 #: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:152
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1577
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1702
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:612
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:362
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:253
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:361
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:254
 #, elixir-autogen
 msgid "Cancel"
 msgstr "Отмена"
@@ -196,12 +202,9 @@ msgstr "Просмотр"
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:578
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:613
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:653
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:63
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:2007
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:2153
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:2344
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:83
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:69
 #, elixir-autogen
 msgid "Edit"
 msgstr "Редактировать"
@@ -290,9 +293,9 @@ msgstr "Выполняется…"
 msgid "Loading…"
 msgstr "Загрузка…"
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:206
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:209
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:548
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:258
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:259
 #, elixir-autogen
 msgid "Saving…"
 msgstr "Сохранение…"
@@ -316,11 +319,11 @@ msgid "Deleting…"
 msgstr "Удаление…"
 
 ## Table headers / form labels
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:179
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:182
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1471
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:2051
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:252
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:215
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:251
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:216
 #, elixir-autogen
 msgid "Name"
 msgstr "Название"
@@ -344,6 +347,7 @@ msgstr "Действия"
 msgid "Status"
 msgstr "Статус"
 
+#: lib/phoenix_kit_document_creator.ex:220
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:2057
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:517
 #, elixir-autogen
@@ -676,8 +680,8 @@ msgstr "Не удалось получить ссылку на эскиз из D
 msgid "All folders will be created inside this directory."
 msgstr "Все папки будут созданы внутри этого каталога."
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:230
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:282
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:233
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:283
 #, elixir-autogen, elixir-format
 msgid "Are you sure? This cannot be undone."
 msgstr "Вы уверены? Это действие нельзя отменить."
@@ -685,21 +689,21 @@ msgstr "Вы уверены? Это действие нельзя отменит
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:57
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:315
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:323
-#: lib/phoenix_kit_document_creator/web/helpers.ex:33
+#: lib/phoenix_kit_document_creator/web/helpers.ex:57
 #, elixir-autogen, elixir-format
 msgid "Categories"
 msgstr "Категории"
 
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:2278
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:2366
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:244
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:238
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:243
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:239
 #, elixir-autogen, elixir-format
 msgid "Category"
 msgstr "Категория"
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:146
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:134
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:137
 #, elixir-autogen, elixir-format
 msgid "Category permanently deleted."
 msgstr "Категория удалена окончательно."
@@ -709,7 +713,7 @@ msgstr "Категория удалена окончательно."
 msgid "Category restored."
 msgstr "Категория восстановлена."
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:119
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:122
 #, elixir-autogen, elixir-format
 msgid "Category saved."
 msgstr "Категория сохранена."
@@ -735,13 +739,13 @@ msgid "Could not create root folder \"%{name}\""
 msgstr "Не удалось создать корневую папку \"%{name}\""
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:151
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:139
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:142
 #, elixir-autogen, elixir-format
 msgid "Could not delete category."
 msgstr "Не удалось удалить категорию."
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:219
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:175
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:176
 #, elixir-autogen, elixir-format
 msgid "Could not delete type."
 msgstr "Не удалось удалить тип."
@@ -771,8 +775,8 @@ msgstr "Не удалось переместить тип в корзину."
 msgid "Could not update category"
 msgstr "Не удалось обновить категорию"
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:219
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:271
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:222
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "Danger Zone"
 msgstr "Опасная зона"
@@ -785,25 +789,25 @@ msgstr "Ширина по умолчанию (px)"
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:594
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:629
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:232
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:284
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:235
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:285
 #, elixir-autogen, elixir-format
 msgid "Delete Forever"
 msgstr "Удалить навсегда"
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:193
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:259
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:229
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:196
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:258
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:230
 #, elixir-autogen, elixir-format
 msgid "Description"
 msgstr "Описание"
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:152
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:155
 #, elixir-autogen, elixir-format
 msgid "Edit Category"
 msgstr "Редактировать категорию"
 
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:188
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:189
 #, elixir-autogen, elixir-format
 msgid "Edit Type"
 msgstr "Редактировать тип"
@@ -879,13 +883,13 @@ msgstr "Перемещение…"
 msgid "New"
 msgstr "Новый"
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:152
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:155
 #, elixir-autogen, elixir-format
 msgid "New Category"
 msgstr "Новая категория"
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:410
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:188
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:189
 #, elixir-autogen, elixir-format
 msgid "New Type"
 msgstr "Новый тип"
@@ -938,12 +942,12 @@ msgstr "Нет"
 msgid "PDF is too large to download directly. Please export from Google Docs instead."
 msgstr "PDF слишком большой для прямой загрузки. Пожалуйста, экспортируйте из Google Docs."
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:221
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:224
 #, elixir-autogen, elixir-format
 msgid "Permanently deleting a category also deletes all its types. Templates and documents will lose their category assignment."
 msgstr "Окончательное удаление категории также удаляет все её типы. Шаблоны и документы потеряют привязку к категории."
 
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:273
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:274
 #, elixir-autogen, elixir-format
 msgid "Permanently deleting a type removes it from all templates and documents (FK set to NULL)."
 msgstr "Окончательное удаление типа удаляет его из всех шаблонов и документов (FK устанавливается в NULL)."
@@ -953,20 +957,21 @@ msgstr "Окончательное удаление типа удаляет ег
 msgid "Remember to grant access."
 msgstr "Не забудьте предоставить доступ."
 
+#: lib/phoenix_kit_document_creator.ex:217
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:436
 #, elixir-autogen, elixir-format
 msgid "Root folder"
 msgstr "Корневая папка"
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:208
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:211
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1710
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:360
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:260
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:359
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:261
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "Сохранить"
 
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:246
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:247
 #, elixir-autogen, elixir-format
 msgid "Select a category"
 msgstr "Выберите категорию"
@@ -1008,7 +1013,7 @@ msgid "Type"
 msgstr "Тип"
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:214
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:170
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:171
 #, elixir-autogen, elixir-format
 msgid "Type permanently deleted."
 msgstr "Тип удалён окончательно."
@@ -1018,7 +1023,7 @@ msgstr "Тип удалён окончательно."
 msgid "Type restored."
 msgstr "Тип восстановлен."
 
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:155
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:156
 #, elixir-autogen, elixir-format
 msgid "Type saved."
 msgstr "Тип сохранён."
@@ -1093,7 +1098,7 @@ msgstr[0] "%{count} раздел"
 msgstr[1] "%{count} раздела"
 msgstr[2] "%{count} разделов"
 
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:277
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:276
 #, elixir-autogen, elixir-format
 msgid "Add section"
 msgstr "Добавить раздел"
@@ -1108,7 +1113,7 @@ msgstr "Назад"
 msgid "Could not delete preset."
 msgstr "Не удалось удалить пресет."
 
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:132
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:131
 #, elixir-autogen, elixir-format
 msgid "Could not save preset."
 msgstr "Не удалось сохранить пресет."
@@ -1118,17 +1123,17 @@ msgstr "Не удалось сохранить пресет."
 msgid "Delete this preset permanently?"
 msgstr "Удалить этот пресет безвозвратно?"
 
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:267
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:266
 #, elixir-autogen, elixir-format
 msgid "Document type"
 msgstr "Тип документа"
 
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:241
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:240
 #, elixir-autogen, elixir-format
 msgid "Edit Preset"
 msgstr "Редактировать пресет"
 
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:241
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:240
 #, elixir-autogen, elixir-format
 msgid "New Preset"
 msgstr "Новый пресет"
@@ -1159,7 +1164,7 @@ msgstr "Для этой категории пока нет пресетов."
 msgid "Preset deleted."
 msgstr "Пресет удалён."
 
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:126
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:125
 #, elixir-autogen, elixir-format
 msgid "Preset saved."
 msgstr "Пресет сохранён."
@@ -1185,7 +1190,7 @@ msgstr "Сбросить"
 msgid "Search by name…"
 msgstr "Поиск по имени…"
 
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:275
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:274
 #, elixir-autogen, elixir-format
 msgid "Sections"
 msgstr "Разделы"
@@ -1195,7 +1200,7 @@ msgstr "Разделы"
 msgid "Sections reference missing or trashed templates"
 msgstr "Разделы ссылаются на отсутствующие или удалённые шаблоны"
 
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:327
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:326
 #, elixir-autogen, elixir-format
 msgid "Template missing or trashed"
 msgstr "Шаблон отсутствует или удалён"
@@ -1211,12 +1216,12 @@ msgid "Unknown type"
 msgstr "Неизвестный тип"
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:819
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:269
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:268
 #, elixir-autogen, elixir-format
 msgid "Untyped"
 msgstr "Без типа"
 
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:304
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:303
 #, elixir-autogen, elixir-format
 msgid "— pick a template —"
 msgstr "— выберите шаблон —"
@@ -1234,7 +1239,7 @@ msgstr[2] "%{count} файлов"
 msgid "(deleted type)"
 msgstr "(удалённый тип)"
 
-#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:318
+#: lib/phoenix_kit_document_creator/web/preset_form_live.ex:317
 #, elixir-autogen, elixir-format
 msgid "(missing or trashed template)"
 msgstr ""
@@ -1463,13 +1468,13 @@ msgstr "Не удалось скопировать колонтитул шабл
 msgid "Google Docs did not create the section's header or footer"
 msgstr "Google Docs не создал колонтитул раздела"
 
-#: lib/phoenix_kit_document_creator/web/category_form_live.ex:79
+#: lib/phoenix_kit_document_creator/web/category_form_live.ex:82
 #, elixir-autogen, elixir-format
 msgid "New category"
 msgstr "Новая категория"
 
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:88
-#: lib/phoenix_kit_document_creator/web/type_form_live.ex:105
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:89
+#: lib/phoenix_kit_document_creator/web/type_form_live.ex:106
 #, elixir-autogen, elixir-format
 msgid "New type"
 msgstr "Новый тип"

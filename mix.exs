@@ -88,10 +88,11 @@ defmodule PhoenixKitDocumentCreator.MixProject do
     [
       # PhoenixKit provides the Module behaviour and Settings API — and, since
       # the `put_slug/3` adoption, the slug changeset glue as well.
-      # Floor 3.10.0: the first core with `PhoenixKitWeb.CSP`, which `Web.CSP`
-      # calls directly. Ceiling open through every core 3.x (see
-      # test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.10.0 and < 4.0.0"),
+      # Floor 3.12.0: the first core with `Languages.display_name/2` (the
+      # template language menus) and `PhoenixKitWeb.PageHeading` (the edit
+      # pages' header), both called directly. Ceiling open through every core
+      # 3.x (see test/core_pin_conformance_test.exs).
+      pk_dep(:phoenix_kit, ">= 3.12.0 and < 4.0.0"),
 
       # Test-only: the project link's foreign key and the tests that link a
       # document to a project need Projects' tables, which its own chain

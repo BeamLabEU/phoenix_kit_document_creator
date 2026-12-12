@@ -69,9 +69,9 @@ defmodule PhoenixKitDocumentCreator.Web.PresetFormLive do
     |> assign_trail(mode, preset, category, locale)
   end
 
-  # `Categories / <category>` for a new preset, `/ <preset>` on top for an
-  # edit; the category links to the list with it selected, the preset is
-  # text because that list is its only page.
+  # `Categories / <category>` for both; the category links to the list with
+  # it selected. An edit is titled by the preset's name: text, because that
+  # list is its only page.
   defp assign_trail(socket, :new, _preset, category, locale) do
     Helpers.assign_trail(socket, gettext("New preset"), [
       Helpers.categories_crumb(),
@@ -80,10 +80,9 @@ defmodule PhoenixKitDocumentCreator.Web.PresetFormLive do
   end
 
   defp assign_trail(socket, :edit, preset, category, locale) do
-    Helpers.assign_trail(socket, gettext("Edit"), [
+    Helpers.assign_edit_trail(socket, preset.name, [
       Helpers.categories_crumb(),
-      Helpers.category_crumb(category, locale),
-      %{label: preset.name}
+      Helpers.category_crumb(category, locale)
     ])
   end
 

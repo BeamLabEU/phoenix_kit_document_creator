@@ -26,6 +26,9 @@ defmodule PhoenixKitDocumentCreator do
   """
 
   use PhoenixKit.Module
+  # For `gettext_noop/1` only: it marks the settings tab's `metadata` strings
+  # for `mix gettext.extract`. Core translates them when it renders.
+  use Gettext, backend: PhoenixKitDocumentCreator.Gettext
 
   require Logger
 
@@ -195,7 +198,30 @@ defmodule PhoenixKitDocumentCreator do
         match: :exact,
         live_view: {PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive, :index},
         gettext_backend: PhoenixKitDocumentCreator.Gettext,
-        gettext_domain: "default"
+        gettext_domain: "default",
+        # What core's Settings overview (`/admin/settings`) says about the
+        # page and what its search finds
+        # (`PhoenixKit.Dashboard.SettingsCatalog`). The labels are the ones
+        # the page shows; the page has no tabs, so each group opens it.
+        # Keywords are matched, never shown, and not translated.
+        metadata: %{
+          description:
+            gettext_noop("Configure Google Drive folders for templates and documents."),
+          keywords: "google drive docs oauth pdf",
+          search: [
+            %{label: gettext_noop("Google Account"), keywords: "connection integration oauth"},
+            %{
+              label: gettext_noop("Drive Folders"),
+              keywords: "directory path",
+              items: [
+                gettext_noop("Root folder"),
+                gettext_noop("Templates"),
+                gettext_noop("Documents"),
+                gettext_noop("Deleted")
+              ]
+            }
+          ]
+        }
       }
     ]
   end

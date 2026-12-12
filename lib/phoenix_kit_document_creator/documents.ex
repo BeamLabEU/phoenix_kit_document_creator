@@ -28,7 +28,6 @@ defmodule PhoenixKitDocumentCreator.Documents do
   alias PhoenixKitDocumentCreator.Documents.Composer
   alias PhoenixKitDocumentCreator.GoogleDocsClient
   alias PhoenixKitDocumentCreator.GoogleDocsClient.DriveWalker
-  alias PhoenixKitDocumentCreator.LanguageNames
   alias PhoenixKitDocumentCreator.Schemas.Document
   alias PhoenixKitDocumentCreator.Schemas.DocumentSection
   alias PhoenixKitDocumentCreator.Schemas.Template
@@ -739,20 +738,26 @@ defmodule PhoenixKitDocumentCreator.Documents do
   @doc """
   Lookup the project's enabled languages, sorted by configured position.
 
-  Returns `[%{code: "en-US", name: "English"}, ...]` (the name from
-  `PhoenixKitDocumentCreator.LanguageNames`: without its region while it is
-  the only enabled variant of its language, on a core that supports it) or
-  `[]` when core's `PhoenixKit.Modules.Languages` is disabled or the
-  settings table isn't reachable. Safe to call from LiveView mount —
-  failure is swallowed, never crashes the caller.
+  Returns `[%{code: "en-US", name: "English"}, ...]` or `[]` when core's
+  `PhoenixKit.Modules.Languages` is disabled or the settings table isn't
+  reachable. Safe to call from LiveView mount — failure is swallowed, never
+  crashes the caller.
+
+  The name is core's `PhoenixKit.Modules.Languages.display_name/2`:
+  `"English"` while `en-US` is the only English enabled,
+  `"English (United States)"` beside `en-GB`, and always with its region when
+  the site's "Always show the language region" setting is on. Only the shown
+  name changes; `:code` is always the full code.
   """
   @spec list_enabled_languages() :: [%{code: String.t(), name: String.t()}]
-  # `Languages` ships in every core the pin admits (floor 3.10.0), so it is
-  # called directly; the rescue/catch covers a disabled module and an
-  # unreachable settings table, not a missing one.
+  # `Languages` and its `display_name/2` ship in every core the pin admits,
+  # so they are called directly; the rescue/catch covers a disabled module and
+  # an unreachable settings table, not a missing function.
   def list_enabled_languages do
     Languages.get_enabled_languages()
-    |> Enum.map(fn lang -> %{code: lang.code, name: LanguageNames.display_name(lang)} end)
+    |> Enum.map(fn lang ->
+      %{code: lang.code, name: Languages.display_name(lang) || lang.code}
+    end)
   rescue
     _ in [ArgumentError, KeyError, MatchError, BadMapError] -> []
     _ in [DBConnection.ConnectionError, Postgrex.Error] -> []
@@ -1580,7 +1585,7 @@ defmodule PhoenixKitDocumentCreator.Documents do
   """
   @spec broadcast_files_changed() :: :ok
   def broadcast_files_changed do
-    # `PubSubHelper` ships in every core the pin admits (floor 3.10.0); the
+    # `PubSubHelper` ships in every core the pin admits; the
     # rescue covers a registry that isn't running, not a missing module.
     try do
       PhoenixKit.PubSubHelper.broadcast(@pubsub_topic, {:files_changed, self()})
