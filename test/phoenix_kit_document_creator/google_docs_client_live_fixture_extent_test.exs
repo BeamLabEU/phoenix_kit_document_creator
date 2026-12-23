@@ -39,7 +39,7 @@ defmodule PhoenixKitDocumentCreator.GoogleDocsClientLiveFixtureExtentTest do
   @fixture_path Path.join(__DIR__, "../fixtures/joonised_preview_headers_footers.json")
 
   setup_all do
-    doc = @fixture_path |> File.read!() |> Jason.decode!()
+    doc = @fixture_path |> File.read!() |> JSON.decode!()
     [doc: doc]
   end
 
