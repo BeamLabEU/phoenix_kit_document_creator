@@ -13,7 +13,7 @@ uses the Drive export endpoint. Templates are organised by a Category → Type
 taxonomy with per-category presets, and documents can be composed from several
 template sections.
 
-- **Depends on:** `phoenix_kit` `>= 3.12.0 and < 4.0.0` (Hex) — Module behaviour, Settings,
+- **Depends on:** `phoenix_kit` `>= 3.13.0 and < 4.0.0` (Hex) — Module behaviour, Settings,
   Integrations, Activity, PubSubHelper, `Utils.Routes`, `Utils.Slug`,
   `Utils.Multilang`, `SchemaPrefix`, `Modules.Storage`, `Modules.Languages`,
   core web components. Plus `phoenix_live_view ~> 1.2`, `req ~> 0.5`,
@@ -465,9 +465,10 @@ rejected credentials up front instead of letting the pool time out later.
 
 Two conformance tests are load-bearing and should not be relaxed:
 `core_pin_conformance_test.exs` (the `:phoenix_kit` requirement keeps the
-compound `>= 3.12.0 and < 4.0.0` form — floor 3.12.0, the first core with
-`Languages.display_name/2` and `PhoenixKitWeb.PageHeading`, both called
-directly, and a three-segment `~> 3.12.0` would pin a single minor and break
+compound `>= 3.13.0 and < 4.0.0` form — floor 3.13.0, the core this module
+is built and tested against; `Languages.display_name/2` and
+`PhoenixKitWeb.PageHeading`, both called directly, are there since 3.12.0. A
+three-segment `~> 3.13.0` would pin a single minor and break
 consumers, never this repo) and
 `schema_prefix_conformance_test.exs` (every table-backed schema must
 `use PhoenixKit.SchemaPrefix`).
