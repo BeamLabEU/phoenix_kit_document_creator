@@ -1488,3 +1488,52 @@ msgstr "Настройки"
 #, elixir-autogen, elixir-format
 msgid "You do not have permission to change Document Creator settings."
 msgstr "У вас нет прав на изменение настроек создания документов."
+
+#: lib/phoenix_kit_document_creator.ex:224
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:602
+#, elixir-autogen, elixir-format
+msgid "Temporary files"
+msgstr "Временные файлы"
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:604
+#, elixir-autogen, elixir-format
+msgid "Images uploaded to Drive for a document go to the folder \"%{folder}\", where anyone with the link can open them. Once the document is made, these files are not needed."
+msgstr "Изображения, загруженные в Drive для документа, попадают в папку «%{folder}», где их может открыть любой, у кого есть ссылка. Когда документ готов, эти файлы больше не нужны."
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:612
+#, elixir-autogen, elixir-format
+msgid "Delete after, days"
+msgstr "Удалять через, дней"
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:615
+#, elixir-autogen, elixir-format
+msgid "A nightly job deletes older files for good. Leave the field empty to keep them."
+msgstr "Ночное задание удаляет более старые файлы безвозвратно. Чтобы хранить их, оставьте поле пустым."
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:616
+#, elixir-autogen, elixir-format
+msgid "Never"
+msgstr "Никогда"
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:784
+#, elixir-autogen, elixir-format
+msgid "Temporary files are kept."
+msgstr "Временные файлы не удаляются."
+
+#: lib/phoenix_kit_document_creator/errors.ex:111
+#, elixir-autogen, elixir-format
+msgid "Enter a whole number of days from 1 to %{max}, or leave the field empty."
+msgstr "Введите целое число дней от 1 до %{max} или оставьте поле пустым."
+
+#: lib/phoenix_kit_document_creator/errors.ex:120
+#, elixir-autogen, elixir-format
+msgid "Failed to mark the Drive file as temporary"
+msgstr "Не удалось пометить файл Drive как временный"
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:787
+#, elixir-autogen, elixir-format
+msgid "Temporary files are deleted after %{count} day."
+msgid_plural "Temporary files are deleted after %{count} days."
+msgstr[0] "Временные файлы удаляются через %{count} день."
+msgstr[1] "Временные файлы удаляются через %{count} дня."
+msgstr[2] "Временные файлы удаляются через %{count} дней."

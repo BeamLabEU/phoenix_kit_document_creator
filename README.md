@@ -41,6 +41,32 @@ Start your app, go to **Admin > Modules**, enable **Document Creator**.
    optionally change the Drive folder names and paths. The templates,
    documents and deleted folders are created in Drive on first use.
 
+### Temporary files
+
+Google Docs takes an image by URL. `GoogleDocsClient.upload_image_for_embedding/3`
+gives it one: it uploads the image to Drive, into the folder `temp` beside the
+templates and documents folders, readable by anyone with the link. Docs keeps
+its own copy; the upload is not needed again.
+
+**Admin > Settings > Document Creator > Temporary files** sets after how many
+days these files are deleted for good. It is empty by default, and then nothing
+is deleted. The nightly job runs on the host's Oban: `mix phoenix_kit.update`
+adds it to the crontab (`oban_crons/0`), and until then nothing is deleted
+either. It deletes only files marked as temporary that still lie in that folder.
+If two installations use one Google account and the same root folder, the
+shorter period counts for both. After the root folder is changed, the `temp` of
+the old one is not cleaned any more: move or delete it by hand.
+
+A host can have its own throw-away files cleaned the same way:
+
+```elixir
+alias PhoenixKitDocumentCreator.TemporaryFiles
+
+{:ok, folder_id} = TemporaryFiles.folder_id()
+# create the file in folder_id, then:
+:ok = TemporaryFiles.mark(file_id)
+```
+
 ### Prerequisites
 
 - **Google Cloud project** — with Docs API and Drive API enabled
@@ -404,7 +430,8 @@ Paths.settings()               # /admin/settings/document-creator
 | `permission_metadata` | Key: `"document_creator"`, icon: `"hero-document-text"` |
 | `children` | `[]` |
 | `admin_tabs` | 4 tabs (parent + documents + templates + categories) |
-| `settings_tabs` | 1 tab (Google connection and Drive folders) |
+| `settings_tabs` | 1 tab (Google connection, Drive folders, temporary files) |
+| `oban_crons` | the nightly clean-up of temporary files, off until a period is set |
 | `css_sources` | `[:phoenix_kit_document_creator]` (Tailwind scan path) |
 | `js_sources` | the hook bundle, see below |
 | `route_module` | category / type / preset form sub-pages |
@@ -443,6 +470,7 @@ lib/
     google_docs_client.ex                      # Google Docs + Drive API client (OAuth via Integrations)
     google_docs_client/
       drive_walker.ex                          # Paginated + recursive Drive traversal
+    temporary_files.ex                         # Temporary Drive files and their clean-up
     variable.ex                                # Extract {{ variables }} and guess types
     paths.ex                                   # Centralized URL path helpers
     schemas/

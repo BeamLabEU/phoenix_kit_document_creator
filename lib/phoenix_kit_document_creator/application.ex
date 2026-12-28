@@ -15,8 +15,8 @@ defmodule PhoenixKitDocumentCreator.Application do
   end
 
   # Oban supervision is conditional on test-env / parent-app providing the
-  # config under `:phoenix_kit_document_creator, Oban`. The orphan-doc
-  # sweeper worker (Task 5d) hasn't shipped yet, so config is typically
+  # config under `:phoenix_kit_document_creator, Oban`. The package's worker
+  # runs on the host's own Oban (`oban_crons/0`), so config is typically
   # absent; in that case we skip the Oban child entirely instead of
   # crashing the supervisor with `Keyword.get(nil, ...)`.
   defp oban_children do

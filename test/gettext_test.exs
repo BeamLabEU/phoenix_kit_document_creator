@@ -185,7 +185,8 @@ defmodule PhoenixKitDocumentCreator.GettextTest do
                    %{label: "Documents"},
                    %{label: "Deleted"}
                  ]
-               }
+               },
+               %{label: "Temporary files", items: []}
              ] = section.groups
     end
 

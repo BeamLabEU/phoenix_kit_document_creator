@@ -352,6 +352,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
       assert state.root_path == "workspace"
       assert state.root_name == "my-project"
       assert state.success =~ "saved"
+      assert has_element?(view, "#temporary-files", ~s("workspace/my-project/temp"))
     end
 
     test "browse_folder with root_path field opens the browser modal", %{conn: conn} do
@@ -454,6 +455,62 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
     end
   end
 
+  describe "temporary files" do
+    alias PhoenixKitDocumentCreator.TemporaryFiles
+
+    @temporary_path "/en/admin/settings/document-creator"
+
+    defp save_days(view, days),
+      do: view |> element("#temporary-files-form") |> render_submit(%{"days" => days})
+
+    test "the field is empty while nothing is deleted, and names the folder", %{conn: conn} do
+      {:ok, view, _html} = conn |> put_test_scope(settings_scope()) |> live(@temporary_path)
+
+      assert has_element?(view, "#temporary-files", ~s("temp"))
+      assert has_element?(view, "#temporary-files-days:not([value])")
+    end
+
+    test "saves a period, shows it on the next visit and clears it again", %{conn: conn} do
+      conn = put_test_scope(conn, settings_scope())
+      {:ok, view, _html} = live(conn, @temporary_path)
+
+      save_days(view, "30")
+      assert TemporaryFiles.days() == 30
+
+      assert_activity_logged("settings.temporary_files_changed",
+        metadata_has: %{"days" => 30}
+      )
+
+      {:ok, view, _html} = live(conn, @temporary_path)
+      assert has_element?(view, "#temporary-files-days[value='30']")
+
+      save_days(view, "")
+      assert TemporaryFiles.days() == nil
+    end
+
+    test "saving the same period again is not logged", %{conn: conn} do
+      {:ok, 7} = TemporaryFiles.put_days(7)
+      {:ok, view, _html} = conn |> put_test_scope(settings_scope()) |> live(@temporary_path)
+
+      save_days(view, "7")
+
+      assert TemporaryFiles.days() == 7
+      refute_activity_logged("settings.temporary_files_changed")
+    end
+
+    test "a wrong period is refused beside the field, with what was typed kept", %{conn: conn} do
+      {:ok, 7} = TemporaryFiles.put_days(7)
+      {:ok, view, _html} = conn |> put_test_scope(settings_scope()) |> live(@temporary_path)
+
+      save_days(view, "0")
+
+      assert has_element?(view, "#temporary-files", "from 1 to 3650")
+      assert has_element?(view, "#temporary-files-days[value='0']")
+      assert TemporaryFiles.days() == 7
+      refute_activity_logged("settings.temporary_files_changed")
+    end
+  end
+
   describe "document_creator.settings permission" do
     @settings_path "/en/admin/settings/document-creator"
 
@@ -487,6 +544,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
              "deleted_path" => "",
              "deleted_name" => "x"
            }},
+          {"save_temporary_files", %{"days" => "1"}},
           {"migrate_folders", %{}},
           {"browse_folder", %{"field" => "root_path"}},
           {"browser_navigate", %{"id" => "some-folder", "name" => "Some"}},
@@ -507,6 +565,8 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
 
         assert PhoenixKit.Settings.get_json_setting("document_creator_folders", %{}) ==
                  before_folders
+
+        assert PhoenixKitDocumentCreator.TemporaryFiles.days() == nil
       end
     end
 

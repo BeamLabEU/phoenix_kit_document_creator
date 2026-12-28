@@ -73,6 +73,26 @@ defmodule PhoenixKitDocumentCreator.GoogleDocsClient.DriveWalker do
   def list_folders(_), do: {:ok, []}
 
   @doc """
+  List the files directly in a folder that carry the `appProperties` entry
+  `{key, value}` and were last modified before `cutoff`, fully paginated.
+
+  Files of any type, unlike `list_files/1`, but never a folder. Each entry has
+  `"id"` and `"name"`.
+  """
+  @spec list_marked_files(String.t(), {String.t(), String.t()}, DateTime.t()) ::
+          {:ok, [map()]} | {:error, term()}
+  def list_marked_files(folder_id, {key, value}, %DateTime{} = cutoff)
+      when is_binary(folder_id) and folder_id != "" do
+    q =
+      "'#{escape(folder_id)}' in parents and " <>
+        "appProperties has { key='#{escape(key)}' and value='#{escape(value)}' } and " <>
+        "modifiedTime < '#{DateTime.to_iso8601(cutoff)}' and " <>
+        "mimeType != 'application/vnd.google-apps.folder' and trashed = false"
+
+    paginate(q, "files(id,name)")
+  end
+
+  @doc """
   Walk a folder tree starting at `root_folder_id`.
 
   ## Options

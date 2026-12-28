@@ -11,6 +11,8 @@ defmodule PhoenixKitDocumentCreator.Integration.GoogleDocsClientHttpTest do
 
   use PhoenixKitDocumentCreator.DataCase, async: false
 
+  import ExUnit.CaptureLog, only: [capture_log: 1]
+
   alias PhoenixKitDocumentCreator.GoogleDocsClient
   alias PhoenixKitDocumentCreator.Test.StubIntegrations
 
@@ -1219,8 +1221,98 @@ defmodule PhoenixKitDocumentCreator.Integration.GoogleDocsClientHttpTest do
         {:ok, %{status: 200, body: %{}}}
       )
 
+      StubIntegrations.stub_request(:get, "/drive/v3/files", temporary_folder("temp-1"))
+
       assert {:ok, "https://lh3.googleusercontent.com/d/img-1=s4096"} =
                GoogleDocsClient.upload_image_for_embedding("PNGDATA", "image/png")
+    end
+
+    @mark %{"phoenix_kit_document_creator" => "temporary"}
+
+    test "uploads into the temporary folder, marked as temporary" do
+      stub_image_upload()
+      StubIntegrations.stub_request(:get, "/drive/v3/files", temporary_folder("temp-1"))
+
+      assert {:ok, _} = GoogleDocsClient.upload_image_for_embedding("PNGDATA", "image/png")
+
+      assert uploaded_metadata() == %{
+               "name" => "embed-image",
+               "parents" => ["temp-1"],
+               "appProperties" => @mark
+             }
+    end
+
+    test "with :folder_id does not look the folder up" do
+      stub_image_upload()
+
+      assert {:ok, _} =
+               GoogleDocsClient.upload_image_for_embedding("PNGDATA", "image/png",
+                 name: "photo",
+                 folder_id: "given"
+               )
+
+      assert uploaded_metadata() == %{
+               "name" => "photo",
+               "parents" => ["given"],
+               "appProperties" => @mark
+             }
+
+      refute Enum.any?(StubIntegrations.recorded_requests(), &(elem(&1, 0) == :get))
+    end
+
+    test "a blank :folder_id is none" do
+      stub_image_upload()
+      StubIntegrations.stub_request(:get, "/drive/v3/files", temporary_folder("temp-1"))
+
+      assert {:ok, _} =
+               GoogleDocsClient.upload_image_for_embedding("PNGDATA", "image/png", folder_id: "")
+
+      assert uploaded_metadata()["parents"] == ["temp-1"]
+    end
+
+    test "uploads all the same when the temporary folder cannot be resolved" do
+      stub_image_upload()
+
+      StubIntegrations.stub_request(
+        :get,
+        "/drive/v3/files",
+        {:ok, %{status: 500, body: %{"error" => "boom"}}}
+      )
+
+      log =
+        capture_log(fn ->
+          assert {:ok, _} = GoogleDocsClient.upload_image_for_embedding("PNGDATA", "image/png")
+        end)
+
+      assert log =~ "no temporary folder"
+      assert uploaded_metadata() == %{"name" => "embed-image", "appProperties" => @mark}
+    end
+
+    defp stub_image_upload do
+      StubIntegrations.stub_request(
+        :post,
+        "/upload/drive/v3/files",
+        {:ok, %{status: 200, body: %{"id" => "img-1"}}}
+      )
+
+      StubIntegrations.stub_request(
+        :post,
+        "/drive/v3/files/img-1/permissions",
+        {:ok, %{status: 200, body: %{}}}
+      )
+    end
+
+    defp temporary_folder(id), do: {:ok, %{status: 200, body: %{"files" => [%{"id" => id}]}}}
+
+    # The first part of the multipart/related body: the file's metadata.
+    defp uploaded_metadata do
+      [opts] =
+        for {:post, url, opts} <- StubIntegrations.recorded_requests(),
+            url =~ "/upload/drive/v3/files",
+            do: opts
+
+      [_, json] = Regex.run(~r/charset=UTF-8\r\n\r\n(.+?)\r\n--/s, opts[:body])
+      JSON.decode!(json)
     end
   end
 

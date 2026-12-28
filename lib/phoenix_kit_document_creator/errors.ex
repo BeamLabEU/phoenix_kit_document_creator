@@ -25,6 +25,8 @@ defmodule PhoenixKitDocumentCreator.Errors do
 
   use Gettext, backend: PhoenixKitDocumentCreator.Gettext
 
+  alias PhoenixKitDocumentCreator.TemporaryFiles
+
   @type error_atom ::
           :copy_failed
           | :create_document_failed
@@ -41,11 +43,13 @@ defmodule PhoenixKitDocumentCreator.Errors do
           | :get_document_failed
           | :get_file_parents_failed
           | :invalid_action
+          | :invalid_days
           | :invalid_file_id
           | :invalid_google_doc_id
           | :invalid_parent_folder_id
           | :list_files_failed
           | :live_folder_not_found
+          | :mark_failed
           | :max_depth_exceeded
           | :missing_google_doc_id
           | :missing_name
@@ -101,11 +105,19 @@ defmodule PhoenixKitDocumentCreator.Errors do
   def message(:get_document_failed), do: gettext("Failed to read the Google Doc")
   def message(:get_file_parents_failed), do: gettext("Failed to read file parents from Drive")
   def message(:invalid_action), do: gettext("Invalid action")
+
+  def message(:invalid_days),
+    do:
+      gettext("Enter a whole number of days from 1 to %{max}, or leave the field empty.",
+        max: TemporaryFiles.max_days()
+      )
+
   def message(:invalid_file_id), do: gettext("Invalid file ID")
   def message(:invalid_google_doc_id), do: gettext("Invalid Google Doc ID")
   def message(:invalid_parent_folder_id), do: gettext("Invalid parent folder ID")
   def message(:list_files_failed), do: gettext("Failed to list Drive files")
   def message(:live_folder_not_found), do: gettext("Live folder not found")
+  def message(:mark_failed), do: gettext("Failed to mark the Drive file as temporary")
   def message(:max_depth_exceeded), do: gettext("Maximum folder depth exceeded")
   def message(:missing_google_doc_id), do: gettext("Missing Google Doc ID")
   def message(:missing_name), do: gettext("Missing name")

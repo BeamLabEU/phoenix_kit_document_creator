@@ -113,6 +113,7 @@ defmodule PhoenixKitDocumentCreator.GoogleDocsClient do
   alias PhoenixKit.Settings
   alias PhoenixKitDocumentCreator.GoogleDocsClient.DriveWalker
   alias PhoenixKitDocumentCreator.GoogleDocsClient.SegmentReplay
+  alias PhoenixKitDocumentCreator.TemporaryFiles
 
   @folder_settings_key "document_creator_folders"
   @settings_key "document_creator_settings"
@@ -1757,19 +1758,29 @@ defmodule PhoenixKitDocumentCreator.GoogleDocsClient do
 
     - `data` — raw image bytes
     - `mime_type` — MIME type string, e.g. `"image/jpeg"`
-    - `opts` — optional keyword list; supports `:name` (file name, defaults to
-      `"embed-image"`)
+    - `opts` — optional keyword list:
+      - `:name` — file name, defaults to `"embed-image"`
+      - `:folder_id` — the temporary folder (`TemporaryFiles.folder_id/0`),
+        looked up on every call without it: pass it when uploading several
+        images, above all in parallel, where each call could create a `temp`
+        of its own and only one of them is cleaned
+
+  Docs copies the image into the document and never reads the file again, so
+  it is a temporary file: it goes into the temporary folder with the mark of
+  `PhoenixKitDocumentCreator.TemporaryFiles`, whose clean-up, when switched on,
+  deletes it. When that folder cannot be resolved, the file goes to the Drive
+  root, and no clean-up finds it there.
   """
   @spec upload_image_for_embedding(binary(), String.t(), keyword()) ::
           {:ok, String.t()} | {:error, term()}
   def upload_image_for_embedding(data, mime_type, opts \\ [])
       when is_binary(data) and is_binary(mime_type) do
-    name = Keyword.get(opts, :name, "embed-image")
+    metadata = embed_image_metadata(Keyword.get(opts, :name, "embed-image"), opts[:folder_id])
 
     # Step 1: upload the binary via the Drive simple-upload endpoint.
     # The metadata and the file body are sent in a multipart/related request.
     boundary = "---pkdc_boundary_#{:erlang.unique_integer([:positive])}"
-    meta_json = JSON.encode!(%{"name" => name})
+    meta_json = JSON.encode!(metadata)
 
     body =
       "--#{boundary}\r\n" <>
@@ -1806,6 +1817,30 @@ defmodule PhoenixKitDocumentCreator.GoogleDocsClient do
 
       {:error, _} = err ->
         err
+    end
+  end
+
+  defp embed_image_metadata(name, folder_id) do
+    metadata = %{"name" => name, "appProperties" => TemporaryFiles.app_properties()}
+
+    case if(folder_id in [nil, ""], do: temporary_folder_id(), else: folder_id) do
+      nil -> metadata
+      id -> Map.put(metadata, "parents", [id])
+    end
+  end
+
+  defp temporary_folder_id do
+    case TemporaryFiles.folder_id() do
+      {:ok, id} ->
+        id
+
+      {:error, reason} ->
+        Logger.warning(
+          "[DocumentCreator] no temporary folder, the image goes to the Drive root | " <>
+            "reason=#{inspect(reason)}"
+        )
+
+        nil
     end
   end
 
