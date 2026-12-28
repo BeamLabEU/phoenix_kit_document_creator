@@ -85,16 +85,20 @@ defmodule PhoenixKitDocumentCreator.Integration.TemporaryFilesTest do
   end
 
   describe "mark/1" do
-    test "sets the mark and nothing else" do
+    test "sets the mark and starts the period, nothing else" do
       StubIntegrations.stub_request(:patch, "/files/doc-1", {:ok, %{status: 200, body: %{}}})
 
       assert TemporaryFiles.mark("doc-1") == :ok
       assert [{url, opts}] = requests(:patch)
       assert String.ends_with?(url, "/drive/v3/files/doc-1")
 
-      assert opts == [
-               json: %{appProperties: %{"phoenix_kit_document_creator" => "temporary"}}
-             ]
+      assert [json: %{modifiedTime: modified} = json] = opts
+      assert json.appProperties == %{"phoenix_kit_document_creator" => "temporary"}
+      assert map_size(json) == 2
+
+      # The period starts at the mark, however old the file is.
+      assert {:ok, modified, 0} = DateTime.from_iso8601(modified)
+      assert DateTime.diff(DateTime.utc_now(), modified) in 0..60
     end
 
     test "says when Drive refuses, and asks nothing for a bad id" do

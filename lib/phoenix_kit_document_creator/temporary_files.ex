@@ -75,15 +75,20 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
 
   @doc """
   Marks an existing file as temporary. It does not move the file: the
-  clean-up only looks into `folder_id/0`. Drive takes the mark for a
-  modification, so the period starts here.
+  clean-up only looks into `folder_id/0`. The file's `modifiedTime` is set to
+  now, so the period starts here however old the file is.
   """
   @spec mark(String.t()) :: :ok | {:error, term()}
   def mark(file_id) do
     with {:ok, id} <- GoogleDocsClient.validate_file_id(file_id),
          {:ok, %{status: status}} when status in 200..299 <-
            GoogleDocsClient.authenticated_request(:patch, "#{@files_url}/#{id}",
-             json: %{appProperties: app_properties()}
+             json: %{
+               appProperties: app_properties(),
+               # Drive does not document that a change of `appProperties` alone moves
+               # it, and an old file would then be deleted the same night.
+               modifiedTime: DateTime.to_iso8601(DateTime.utc_now())
+             }
            ) do
       :ok
     else
