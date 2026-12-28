@@ -1,3 +1,19 @@
+## 0.13.0 - 2026-12-28
+
+### Changed
+
+- **Core floor raised to 3.14.1** (`>= 3.14.1 and < 4.0.0`). **A host on an older core must upgrade `phoenix_kit` first** (`mix deps.update phoenix_kit phoenix_kit_document_creator`, then `mix phoenix_kit.update`); `mix deps.get` will not resolve this release against an older core. No migration in this module.
+- **Images uploaded for embedding go into a `temp` folder in Drive** (#69), beside the templates and documents folders, instead of the Drive root, whether or not the clean-up below is on. The folder is created at the first upload. `GoogleDocsClient.upload_image_for_embedding/3` takes `:folder_id`; without it every call looks the folder up, so pass `TemporaryFiles.folder_id/0`'s answer when uploading several images, above all in parallel. If the folder cannot be resolved, the image goes to the Drive root as before.
+
+### Added
+
+- **Optional clean-up of temporary Drive files** (#69). Settings → Document Creator → Temporary files sets after how many days (1 to 3650) they are deleted, **for good, not into Drive's trash**. It is empty by default, and then nothing is deleted. Only files that lie directly in `temp` and carry this module's mark are deleted: a person's own files, folders, and images uploaded before this release stay. **A host must run `mix phoenix_kit.update`** to add the nightly job (`oban_crons/0`) to its Oban crontab; without it a saved period deletes nothing.
+- `PhoenixKitDocumentCreator.TemporaryFiles`: `folder_id/0` and `mark/1` put a host's own throw-away Drive files under the same clean-up. The period starts when the file is marked, however old it is.
+
+### Fixed
+
+- `upload_image_for_embedding/3` encodes the file name with the built-in `JSON` module, so a name with a line break or another control character no longer makes the request's metadata invalid JSON.
+
 ## 0.12.0 - 2026-12-12
 
 ### Changed
