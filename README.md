@@ -54,7 +54,8 @@ is deleted. The nightly job runs on the host's Oban: `mix phoenix_kit.update`
 adds it to the crontab (`oban_crons/0`), and until then nothing is deleted
 either. It deletes only files marked as temporary that still lie in that folder.
 If two installations use one Google account and the same root folder, the
-shorter period counts for both.
+shorter period counts for both. After the root folder is changed, the `temp` of
+the old one is not cleaned any more: move or delete it by hand.
 
 A host can have its own throw-away files cleaned the same way:
 

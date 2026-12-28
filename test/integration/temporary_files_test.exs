@@ -287,6 +287,14 @@ defmodule PhoenixKitDocumentCreator.Integration.TemporaryFilesTest do
       assert TemporaryFilesCleanup.perform(%Oban.Job{}) == :ok
     end
 
+    test "is not retried when the connection was deleted" do
+      {:ok, _} = TemporaryFiles.put_days(1)
+      StubIntegrations.stub_request(:get, "/drive/v3/files", {:error, :deleted})
+
+      assert TemporaryFiles.cleanup() == {:error, :deleted}
+      assert TemporaryFilesCleanup.perform(%Oban.Job{}) == :ok
+    end
+
     test "cleans, and a run that could not read Drive is retried" do
       {:ok, _} = TemporaryFiles.put_days(1)
       stub_lists([page([%{"id" => "temp-1"}]), page([%{"id" => "a"}]), %{status: 500, body: %{}}])

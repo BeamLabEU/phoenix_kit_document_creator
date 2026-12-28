@@ -3,10 +3,10 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
   Drive files nobody needs once a document is made, and their optional
   nightly clean-up.
 
-  Google Docs takes an image by URL. An image without a public URL of its own
-  is uploaded to Drive for that and opened to anyone with the link
-  (`GoogleDocsClient.upload_image_for_embedding/3`). Docs then keeps its own
-  copy and never reads the file again. These uploads go into one folder,
+  Google Docs takes an image by URL. For an image without a public URL of its
+  own a host calls `GoogleDocsClient.upload_image_for_embedding/3`, which
+  uploads it to Drive and opens it to anyone with the link. Docs then keeps its
+  own copy and never reads the file again. These uploads go into one folder,
   `temp`, beside the templates and documents folders (`folder_id/0`), and
   each carries a mark: a Drive `appProperties` entry, which people do not see
   and which a copy of the file does not get.
@@ -75,7 +75,8 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
 
   @doc """
   Marks an existing file as temporary. It does not move the file: the
-  clean-up only looks into `folder_id/0`.
+  clean-up only looks into `folder_id/0`. Drive takes the mark for a
+  modification, so the period starts here.
   """
   @spec mark(String.t()) :: :ok | {:error, term()}
   def mark(file_id) do
