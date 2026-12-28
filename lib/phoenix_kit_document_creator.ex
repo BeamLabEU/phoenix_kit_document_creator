@@ -175,6 +175,11 @@ defmodule PhoenixKitDocumentCreator do
   @impl PhoenixKit.Module
   def required_integrations, do: ["google"]
 
+  # Deletes nothing until a period is set on the settings page
+  # (`PhoenixKitDocumentCreator.TemporaryFiles`).
+  @impl PhoenixKit.Module
+  def oban_crons, do: [{"25 3 * * *", PhoenixKitDocumentCreator.Workers.TemporaryFilesCleanup}]
+
   @impl PhoenixKit.Module
   def children, do: []
 
@@ -214,6 +219,10 @@ defmodule PhoenixKitDocumentCreator do
                 gettext_noop("Documents"),
                 gettext_noop("Deleted")
               ]
+            },
+            %{
+              label: gettext_noop("Temporary files"),
+              keywords: "temp images cleanup retention days"
             }
           ]
         }

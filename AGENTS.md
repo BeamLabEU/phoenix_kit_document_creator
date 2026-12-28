@@ -45,10 +45,12 @@ Deliberate non-features. Don't reintroduce them without checking first.
   deprecated storage scheme; headers and footers live in the Google Doc.
 - **No own Ecto repo.** Uses the host app's repo via
   `PhoenixKit.RepoHelper.repo()`.
-- **No periodic sync scheduler and no Oban worker.** Sync runs on demand from
-  the LiveView and via PubSub fan-out. `Application.start/2` starts an Oban
-  child only when the host configures `:phoenix_kit_document_creator, Oban`,
-  and no worker ships in the package; scheduled refresh is a host concern.
+- **No periodic sync scheduler.** Sync runs on demand from the LiveView and via
+  PubSub fan-out; scheduled refresh is a host concern. The package's one Oban
+  worker, `Workers.TemporaryFilesCleanup`, does not sync: it deletes temporary
+  Drive files, runs on the host's Oban through `oban_crons/0`, and does nothing
+  until an admin sets a period. `Application.start/2` starts an Oban child only
+  when the host configures `:phoenix_kit_document_creator, Oban`.
 - **No retry/backoff layer over the Drive client.**
   `PhoenixKit.Integrations.authenticated_request/4` handles 401 token refresh;
   everything else surfaces as `{:error, _}` to the caller.
@@ -245,6 +247,12 @@ mix gettext.extract --merge priv/gettext
   run. Adding DDL to the chain without bumping `@current_version` leaves every
   local database stale and the failure looks like a missing column.
 
+- **A Drive `DELETE` is permanent and takes a folder's content with it.** The
+  one automatic deletion, `TemporaryFiles.cleanup/1`, therefore asks Drive only
+  for files that lie in the temporary folder **and** carry the module's
+  `appProperties` mark, never for folders. Keep all three conditions: the
+  folder is found by name, so it may be one a person made and uses.
+
 ## Architecture
 
 ```
@@ -258,6 +266,8 @@ lib/
     google_docs_client.ex                    # Docs + Drive API client over Integrations
     google_docs_client/drive_walker.ex       # paginated + recursive Drive traversal
     media.ex                                 # façade over PhoenixKit.Modules.Storage for image substitution
+    temporary_files.ex                       # temporary Drive files: folder, mark, period, clean-up
+    workers/temporary_files_cleanup.ex       # nightly job of the above (oban_crons/0)
     attachments.ex                           # :attachments_parent_folder host hook → picker scope_folder
     errors.ex                                # single translation point for error atoms
     variable.ex                              # {{ variable }} extraction and type guessing
@@ -313,6 +323,7 @@ Every table is `phoenix_kit_doc_*`, UUIDv7 keys, schema-prefix aware.
 | Setting | `"document_creator_enabled"` | boolean, drives `enabled?/0` |
 | Setting | `"document_creator_settings"` | json; `"google_connection"` holds the integration uuid |
 | Setting | `"document_creator_folders"` | json; folder paths plus cached `*_folder_id` values, dropped whenever the folder config changes |
+| Setting | `"document_creator_temporary_files_days"` | string; whole days `1..3650` after which temporary Drive files are deleted for good; missing or anything else deletes nothing. Read and written through `TemporaryFiles` |
 | Setting | `"document_creator_google_oauth"` | legacy, reset to `%{}` after `migrate_legacy/0` runs |
 | Permission | `"document_creator"` | the everyday key, the `permission:` on every module tab |
 | Permission | `"document_creator.settings"` | sub-key for the settings page (Google connection, Drive browsing, folders); the settings tab's `permission:`, and `GoogleOAuthSettingsLive` checks it with `Scope.can?/2` at mount and on every event. `migrate_legacy/0` grants it once to roles holding the base key, flagged by `document_creator_settings_backfilled`; grants are read with a raising query (`roles_lacking/2`), never core's `get_permissions_for_role/1`, which rescues to `[]` and would set the flag after a failed lookup |

@@ -4,7 +4,8 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
 
   Google account connection is now managed centrally in
   Settings → Integrations. This page picks which connection the module
-  uses and configures its Drive folders.
+  uses, configures its Drive folders and sets how long the temporary files
+  are kept (`PhoenixKitDocumentCreator.TemporaryFiles`).
 
   Gated on `document_creator.settings` (`PhoenixKitDocumentCreator.settings_permission/0`),
   not the everyday `document_creator` key: a viewer without it is sent back
@@ -16,6 +17,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
 
   require Logger
 
+  import PhoenixKitWeb.Components.Core.Input, only: [input: 1]
   import PhoenixKitWeb.Components.Core.IntegrationPicker
 
   alias PhoenixKit.Integrations
@@ -24,6 +26,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
   alias PhoenixKitDocumentCreator.Documents
   alias PhoenixKitDocumentCreator.GoogleDocsClient
   alias PhoenixKitDocumentCreator.Paths
+  alias PhoenixKitDocumentCreator.TemporaryFiles
   alias PhoenixKitDocumentCreator.Web.Helpers
 
   @impl true
@@ -67,6 +70,10 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
        deleted_path: nil,
        deleted_name: nil,
        migration_needed: false,
+       # Temporary files — populated by `:load_settings`
+       temporary_folder: nil,
+       temporary_days: nil,
+       temporary_error: nil,
        # Folder browser modal
        browser_open: false,
        browser_field: nil,
@@ -124,7 +131,9 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
       documents_path: fc.documents_path,
       documents_name: fc.documents_name,
       deleted_path: fc.deleted_path,
-      deleted_name: fc.deleted_name
+      deleted_name: fc.deleted_name,
+      temporary_folder: TemporaryFiles.folder_path(),
+      temporary_days: TemporaryFiles.days()
     )
   end
 
@@ -220,6 +229,28 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
 
     root_changed = changed and root_name_changed?(new, socket)
     {:noreply, assign_folder_settings(socket, new, root_changed)}
+  end
+
+  defp settings_event("save_temporary_files", %{"days" => typed}, socket) do
+    previous = TemporaryFiles.days()
+
+    case TemporaryFiles.put_days(typed, actor_uuid: actor_uuid(socket), source: "settings") do
+      {:ok, days} ->
+        if days != previous do
+          Documents.log_manual_action("settings.temporary_files_changed", [
+            {:actor_uuid, actor_uuid(socket)},
+            {:metadata, %{"days" => days}}
+          ])
+        end
+
+        {:noreply,
+         socket
+         |> assign(temporary_days: days, temporary_error: nil)
+         |> put_flash(:info, temporary_files_saved(days))}
+
+      {:error, reason} ->
+        {:noreply, assign(socket, temporary_days: typed, temporary_error: days_error(reason))}
+    end
   end
 
   defp settings_event("skip_migration", _params, socket) do
@@ -563,6 +594,41 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
           </div>
         </div>
       </div>
+
+      <%!-- Temporary files --%>
+      <div :if={@loaded} id="temporary-files" class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title text-lg">{gettext("Temporary files")}</h2>
+          <p class="text-sm text-base-content/60">
+            {gettext("Google Docs takes images by link, so each image is first uploaded to the Drive folder \"%{folder}\", where anyone with the link can open it. Once the document is made, these files are not needed.", folder: @temporary_folder)}
+          </p>
+
+          <form id="temporary-files-form" phx-submit="save_temporary_files" class="space-y-4 mt-2">
+            <.input
+              id="temporary-files-days"
+              type="number"
+              name="days"
+              label={gettext("Delete after, days")}
+              value={@temporary_days}
+              errors={List.wrap(@temporary_error)}
+              hint={gettext("A nightly job deletes older files for good. Leave the field empty to keep them.")}
+              placeholder={gettext("Never")}
+              min="1"
+              max={TemporaryFiles.max_days()}
+              step="1"
+              inputmode="numeric"
+            />
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              phx-disable-with={gettext("Saving…")}
+            >
+              {gettext("Save")}
+            </button>
+          </form>
+        </div>
+      </div>
     </div>
 
     <%!-- Folder browser modal --%>
@@ -679,6 +745,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
       documents_name: new["folder_name_documents"],
       deleted_path: new["folder_path_deleted"],
       deleted_name: new["folder_name_deleted"],
+      temporary_folder: TemporaryFiles.folder_path(),
       migration_needed: root_changed,
       success: gettext("Folder settings saved"),
       error: nil
@@ -710,6 +777,26 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
          )}
     end
   end
+
+  # ── save_temporary_files helpers ─────────────────────────────────────────
+
+  defp temporary_files_saved(nil), do: gettext("Temporary files are kept.")
+
+  defp temporary_files_saved(days) do
+    ngettext(
+      "Temporary files are deleted after %{count} day.",
+      "Temporary files are deleted after %{count} days.",
+      days
+    )
+  end
+
+  defp days_error(:invalid_days) do
+    gettext("Enter a whole number of days from 1 to %{max}, or leave the field empty.",
+      max: TemporaryFiles.max_days()
+    )
+  end
+
+  defp days_error(_), do: gettext("Could not save the setting.")
 
   defp actor_uuid(socket), do: Helpers.actor_uuid(socket)
 end

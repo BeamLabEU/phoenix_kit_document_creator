@@ -1484,3 +1484,50 @@ msgstr "Settings"
 #, elixir-autogen, elixir-format
 msgid "You do not have permission to change Document Creator settings."
 msgstr ""
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:601
+#, elixir-autogen, elixir-format
+msgid "Temporary files"
+msgstr "Temporary files"
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:603
+#, elixir-autogen, elixir-format
+msgid "Google Docs takes images by link, so each image is first uploaded to the Drive folder \"%{folder}\", where anyone with the link can open it. Once the document is made, these files are not needed."
+msgstr "Google Docs takes images by link, so each image is first uploaded to the Drive folder \"%{folder}\", where anyone with the link can open it. Once the document is made, these files are not needed."
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:611
+#, elixir-autogen, elixir-format
+msgid "Delete after, days"
+msgstr "Delete after, days"
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:614
+#, elixir-autogen, elixir-format
+msgid "A nightly job deletes older files for good. Leave the field empty to keep them."
+msgstr "A nightly job deletes older files for good. Leave the field empty to keep them."
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:615
+#, elixir-autogen, elixir-format
+msgid "Never"
+msgstr "Never"
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:783
+#, elixir-autogen, elixir-format
+msgid "Temporary files are kept."
+msgstr "Temporary files are kept."
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:794
+#, elixir-autogen, elixir-format
+msgid "Enter a whole number of days from 1 to %{max}, or leave the field empty."
+msgstr "Enter a whole number of days from 1 to %{max}, or leave the field empty."
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:799
+#, elixir-autogen, elixir-format
+msgid "Could not save the setting."
+msgstr "Could not save the setting."
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:786
+#, elixir-autogen, elixir-format
+msgid "Temporary files are deleted after %{count} day."
+msgid_plural "Temporary files are deleted after %{count} days."
+msgstr[0] "Temporary files are deleted after %{count} day."
+msgstr[1] "Temporary files are deleted after %{count} days."
