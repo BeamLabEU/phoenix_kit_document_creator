@@ -100,7 +100,7 @@ defmodule PhoenixKitDocumentCreator.Integration.TemporaryFilesTest do
     test "says when Drive refuses, and asks nothing for a bad id" do
       StubIntegrations.stub_request(:patch, "/files/doc-1", {:ok, %{status: 403, body: %{}}})
 
-      assert TemporaryFiles.mark("doc-1") == {:error, {:mark_failed, 403}}
+      capture_log(fn -> assert TemporaryFiles.mark("doc-1") == {:error, :mark_failed} end)
       assert TemporaryFiles.mark("") == {:error, :invalid_file_id}
       assert length(requests(:patch)) == 1
     end
@@ -130,6 +130,21 @@ defmodule PhoenixKitDocumentCreator.Integration.TemporaryFilesTest do
       assert TemporaryFiles.days() == nil
     end
 
+    test "is read past the settings cache" do
+      start_supervised!(%{id: :registry, start: {PhoenixKit.Cache.Registry, :start_link, []}})
+      start_supervised!({PhoenixKit.Cache, name: :settings})
+      {:ok, 7} = TemporaryFiles.put_days(7)
+      assert Settings.get_setting_cached(@days_key) == "7"
+
+      # As another node would do it: the cache of this one is not told.
+      Repo.update_all(from(s in "phoenix_kit_settings", where: s.key == @days_key),
+        set: [value: "off"]
+      )
+
+      assert Settings.get_setting_cached(@days_key) == "7"
+      assert TemporaryFiles.days() == nil
+    end
+
     test "refuses anything else and keeps what was stored" do
       {:ok, 7} = TemporaryFiles.put_days(7)
 
@@ -149,7 +164,7 @@ defmodule PhoenixKitDocumentCreator.Integration.TemporaryFilesTest do
   end
 
   describe "cleanup/1" do
-    @now ~U[2026-06-15 03:25:00Z]
+    @now ~U[2026-06-15 03:25:00.123456Z]
 
     test "without a period asks Drive nothing" do
       assert TemporaryFiles.cleanup(@now) == {:skipped, :off}
@@ -193,6 +208,29 @@ defmodule PhoenixKitDocumentCreator.Integration.TemporaryFilesTest do
       end)
     end
 
+    test "looks for the folder along the path and creates none" do
+      {:ok, _} = TemporaryFiles.put_days(1)
+      set_folders(%{"folder_name_root" => "Site"})
+      stub_lists([page([%{"id" => "site-1"}]), page([])])
+
+      assert TemporaryFiles.cleanup(@now) == {:ok, %{deleted: 0, failed: 0}}
+
+      assert [{_, root}, {_, temp}] = requests(:get)
+      assert root[:params][:q] =~ "name = 'Site'"
+      assert temp[:params][:q] =~ "name = 'temp'"
+      assert temp[:params][:q] =~ "'site-1' in parents"
+      assert requests(:post) == []
+    end
+
+    test "leaves what is over the limit of a run for the next night" do
+      {:ok, _} = TemporaryFiles.put_days(1)
+      files = for n <- 1..1001, do: %{"id" => "f#{n}"}
+      stub_lists([page([%{"id" => "temp-1"}]), page(files)])
+      StubIntegrations.stub_request(:delete, "/files/", {:ok, %{status: 204, body: ""}})
+
+      assert TemporaryFiles.cleanup(@now) == {:ok, %{deleted: 1000, failed: 0}}
+    end
+
     test "deletes nothing when the folder or its files cannot be read" do
       {:ok, _} = TemporaryFiles.put_days(1)
 
@@ -217,6 +255,11 @@ defmodule PhoenixKitDocumentCreator.Integration.TemporaryFilesTest do
   end
 
   describe "the nightly job" do
+    setup do
+      {:ok, _} = PhoenixKitDocumentCreator.enable_system()
+      :ok
+    end
+
     test "is declared by the module, on a queue core has" do
       assert [{cron, TemporaryFilesCleanup}] = PhoenixKitDocumentCreator.oban_crons()
       assert {:ok, _} = Expression.parse(cron)
@@ -226,6 +269,22 @@ defmodule PhoenixKitDocumentCreator.Integration.TemporaryFilesTest do
     test "does nothing while no period is set" do
       assert TemporaryFilesCleanup.perform(%Oban.Job{}) == :ok
       assert StubIntegrations.recorded_requests() == []
+    end
+
+    test "does nothing while the module is switched off" do
+      {:ok, _} = TemporaryFiles.put_days(1)
+      {:ok, _} = PhoenixKitDocumentCreator.disable_system()
+
+      assert TemporaryFilesCleanup.perform(%Oban.Job{}) == :ok
+      assert StubIntegrations.recorded_requests() == []
+    end
+
+    test "is not retried without a Google account" do
+      {:ok, _} = TemporaryFiles.put_days(1)
+      {:ok, _} = Settings.update_json_setting("document_creator_settings", %{})
+
+      assert TemporaryFiles.cleanup() == {:error, :not_configured}
+      assert TemporaryFilesCleanup.perform(%Oban.Job{}) == :ok
     end
 
     test "cleans, and a run that could not read Drive is retried" do

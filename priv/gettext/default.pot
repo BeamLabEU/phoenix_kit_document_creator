@@ -1501,7 +1501,7 @@ msgstr ""
 
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:603
 #, elixir-autogen, elixir-format
-msgid "Google Docs takes images by link, so each image is first uploaded to the Drive folder \"%{folder}\", where anyone with the link can open it. Once the document is made, these files are not needed."
+msgid "Images uploaded to Drive for a document go to the folder \"%{folder}\", where anyone with the link can open them. Once the document is made, these files are not needed."
 msgstr ""
 
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:611
@@ -1529,9 +1529,9 @@ msgstr ""
 msgid "Enter a whole number of days from 1 to %{max}, or leave the field empty."
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:799
+#: lib/phoenix_kit_document_creator/errors.ex:120
 #, elixir-autogen, elixir-format
-msgid "Could not save the setting."
+msgid "Failed to mark the Drive file as temporary"
 msgstr ""
 
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:786

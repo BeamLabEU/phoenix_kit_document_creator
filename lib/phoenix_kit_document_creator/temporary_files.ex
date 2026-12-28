@@ -3,12 +3,13 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
   Drive files nobody needs once a document is made, and their optional
   nightly clean-up.
 
-  Google Docs takes an image by URL, so every image going into a document is
-  uploaded to Drive first and opened to anyone with the link
+  Google Docs takes an image by URL. An image without a public URL of its own
+  is uploaded to Drive for that and opened to anyone with the link
   (`GoogleDocsClient.upload_image_for_embedding/3`). Docs then keeps its own
   copy and never reads the file again. These uploads go into one folder,
   `temp`, beside the templates and documents folders (`folder_id/0`), and
-  each carries a mark: a Drive `appProperties` entry, which people do not see.
+  each carries a mark: a Drive `appProperties` entry, which people do not see
+  and which a copy of the file does not get.
 
   A host with throw-away files of its own (previews, say) creates them in
   `folder_id/0` and marks them with `mark/1`.
@@ -29,6 +30,9 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
   the mark existed. The least is one day because a younger image may belong to
   a document being made right now. A stored value that is not such a number
   reads as unset.
+
+  The folder is found by its path. After the root folder is changed, the
+  `temp` of the old path is not cleaned any more; move or delete it by hand.
   """
 
   require Logger
@@ -39,6 +43,8 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
 
   @days_key "document_creator_temporary_files_days"
   @max_days 3650
+  # Drive deletes one file per request; what is left goes the next night.
+  @max_per_run 1000
   @folder_name "temp"
   @mark {"phoenix_kit_document_creator", "temporary"}
   @files_url "https://www.googleapis.com/drive/v3/files"
@@ -80,8 +86,12 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
            ) do
       :ok
     else
-      {:ok, %{status: status}} -> {:error, {:mark_failed, status}}
-      {:error, _} = err -> err
+      {:ok, %{status: status}} ->
+        Logger.warning("[DocumentCreator] mark as temporary failed | status=#{status}")
+        {:error, :mark_failed}
+
+      {:error, _} = err ->
+        err
     end
   end
 
@@ -138,9 +148,9 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
   @doc """
   Deletes the temporary files that are past the period, see the module doc.
 
-  A file Drive refuses to delete is counted in `failed` and met again at the
-  next run. `{:error, reason}` when the folder cannot be resolved or listed:
-  nothing is deleted then.
+  At most #{@max_per_run} files a run. A file Drive refuses to delete is counted
+  in `failed` and met again at the next run. `{:error, reason}` when Drive
+  cannot be read: nothing is deleted then.
   """
   @spec cleanup(DateTime.t()) ::
           {:ok, %{deleted: non_neg_integer(), failed: non_neg_integer()}}
@@ -149,15 +159,17 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
   def cleanup(now \\ DateTime.utc_now()) do
     case days() do
       nil -> {:skipped, :off}
-      days -> delete_before(DateTime.add(now, -days, :day))
+      days -> now |> DateTime.add(-days, :day) |> DateTime.truncate(:second) |> delete_before()
     end
   end
 
   defp delete_before(cutoff) do
-    with {:ok, folder_id} <- folder_id(),
+    with {:ok, folder_id} <- find_folder(),
          {:ok, files} <- DriveWalker.list_marked_files(folder_id, @mark, cutoff) do
       {deleted, failed} =
-        Enum.split_with(files, &(GoogleDocsClient.delete_document(&1["id"]) == :ok))
+        files
+        |> Enum.take(@max_per_run)
+        |> Enum.split_with(&(GoogleDocsClient.delete_document(&1["id"]) == :ok))
 
       summary = %{deleted: length(deleted), failed: length(failed)}
 
@@ -166,6 +178,21 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
       )
 
       {:ok, summary}
+    else
+      {:error, :not_found} -> {:ok, %{deleted: 0, failed: 0}}
+      {:error, _} = err -> err
     end
+  end
+
+  # Unlike `folder_id/0` it creates nothing: a clean-up has no use for an empty folder.
+  defp find_folder do
+    folder_path()
+    |> String.split("/", trim: true)
+    |> Enum.reduce_while({:ok, "root"}, fn name, {:ok, parent} ->
+      case GoogleDocsClient.find_folder_by_name(name, parent: parent) do
+        {:ok, id} -> {:cont, {:ok, id}}
+        {:error, _} = err -> {:halt, err}
+      end
+    end)
   end
 end

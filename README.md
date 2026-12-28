@@ -43,16 +43,18 @@ Start your app, go to **Admin > Modules**, enable **Document Creator**.
 
 ### Temporary files
 
-Google Docs takes an image by URL, so every image that goes into a document is
-first uploaded to Drive, into the folder `temp` beside the templates and
-documents folders, readable by anyone with the link. Docs keeps its own copy;
-the upload is not needed again.
+Google Docs takes an image by URL. `GoogleDocsClient.upload_image_for_embedding/3`
+gives it one: it uploads the image to Drive, into the folder `temp` beside the
+templates and documents folders, readable by anyone with the link. Docs keeps
+its own copy; the upload is not needed again.
 
 **Admin > Settings > Document Creator > Temporary files** sets after how many
 days these files are deleted for good. It is empty by default, and then nothing
 is deleted. The nightly job runs on the host's Oban: `mix phoenix_kit.update`
-adds it to the crontab (`oban_crons/0`). It deletes only files this module
-marked itself and that still lie in that folder.
+adds it to the crontab (`oban_crons/0`), and until then nothing is deleted
+either. It deletes only files marked as temporary that still lie in that folder.
+If two installations use one Google account and the same root folder, the
+shorter period counts for both.
 
 A host can have its own throw-away files cleaned the same way:
 

@@ -1492,8 +1492,8 @@ msgstr "Ajutised failid"
 
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:603
 #, elixir-autogen, elixir-format
-msgid "Google Docs takes images by link, so each image is first uploaded to the Drive folder \"%{folder}\", where anyone with the link can open it. Once the document is made, these files are not needed."
-msgstr "Google Docs võtab pildid lingi kaudu, seepärast laaditakse iga pilt kõigepealt Drive'i kausta „%{folder}“, kus selle saab avada igaüks, kellel on link. Kui dokument on valmis, pole neid faile enam vaja."
+msgid "Images uploaded to Drive for a document go to the folder \"%{folder}\", where anyone with the link can open them. Once the document is made, these files are not needed."
+msgstr "Dokumendi jaoks Drive'i laaditud pildid lähevad kausta „%{folder}“, kus need saab avada igaüks, kellel on link. Kui dokument on valmis, pole neid faile enam vaja."
 
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:611
 #, elixir-autogen, elixir-format
@@ -1503,7 +1503,7 @@ msgstr "Kustuta pärast, päevades"
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:614
 #, elixir-autogen, elixir-format
 msgid "A nightly job deletes older files for good. Leave the field empty to keep them."
-msgstr "Öine töö kustutab vanemad failid jäädavalt. Et need alles jääksid, jäta väli tühjaks."
+msgstr "Öine taustatöö kustutab vanemad failid jäädavalt. Et need alles jääksid, jäta väli tühjaks."
 
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:615
 #, elixir-autogen, elixir-format
@@ -1520,10 +1520,10 @@ msgstr "Ajutised failid jäävad alles."
 msgid "Enter a whole number of days from 1 to %{max}, or leave the field empty."
 msgstr "Sisesta täisarv päevi vahemikus 1 kuni %{max} või jäta väli tühjaks."
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:799
+#: lib/phoenix_kit_document_creator/errors.ex:120
 #, elixir-autogen, elixir-format
-msgid "Could not save the setting."
-msgstr "Seadistust ei õnnestunud salvestada."
+msgid "Failed to mark the Drive file as temporary"
+msgstr "Drive'i faili ajutiseks märkimine ebaõnnestus"
 
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:786
 #, elixir-autogen, elixir-format

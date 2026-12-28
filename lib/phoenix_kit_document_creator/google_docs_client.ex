@@ -1762,7 +1762,8 @@ defmodule PhoenixKitDocumentCreator.GoogleDocsClient do
       - `:name` — file name, defaults to `"embed-image"`
       - `:folder_id` — the temporary folder (`TemporaryFiles.folder_id/0`),
         looked up on every call without it: pass it when uploading several
-        images
+        images, above all in parallel, where each call could create a `temp`
+        of its own and only one of them is cleaned
 
   Docs copies the image into the document and never reads the file again, so
   it is a temporary file: it goes into the temporary folder with the mark of
@@ -1822,7 +1823,7 @@ defmodule PhoenixKitDocumentCreator.GoogleDocsClient do
   defp embed_image_metadata(name, folder_id) do
     metadata = %{"name" => name, "appProperties" => TemporaryFiles.app_properties()}
 
-    case folder_id || temporary_folder_id() do
+    case if(folder_id in [nil, ""], do: temporary_folder_id(), else: folder_id) do
       nil -> metadata
       id -> Map.put(metadata, "parents", [id])
     end

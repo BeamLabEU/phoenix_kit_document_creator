@@ -352,6 +352,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
       assert state.root_path == "workspace"
       assert state.root_name == "my-project"
       assert state.success =~ "saved"
+      assert has_element?(view, "#temporary-files", ~s("workspace/my-project/temp"))
     end
 
     test "browse_folder with root_path field opens the browser modal", %{conn: conn} do
@@ -485,6 +486,16 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
 
       save_days(view, "")
       assert TemporaryFiles.days() == nil
+    end
+
+    test "saving the same period again is not logged", %{conn: conn} do
+      {:ok, 7} = TemporaryFiles.put_days(7)
+      {:ok, view, _html} = conn |> put_test_scope(settings_scope()) |> live(@temporary_path)
+
+      save_days(view, "7")
+
+      assert TemporaryFiles.days() == 7
+      refute_activity_logged("settings.temporary_files_changed")
     end
 
     test "a wrong period is refused beside the field, with what was typed kept", %{conn: conn} do

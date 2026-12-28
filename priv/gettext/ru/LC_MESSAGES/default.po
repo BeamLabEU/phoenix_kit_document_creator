@@ -1496,8 +1496,8 @@ msgstr "Временные файлы"
 
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:603
 #, elixir-autogen, elixir-format
-msgid "Google Docs takes images by link, so each image is first uploaded to the Drive folder \"%{folder}\", where anyone with the link can open it. Once the document is made, these files are not needed."
-msgstr "Google Docs берёт изображения по ссылке, поэтому каждое сначала загружается в папку Drive «%{folder}», где его может открыть любой, у кого есть ссылка. Когда документ готов, эти файлы больше не нужны."
+msgid "Images uploaded to Drive for a document go to the folder \"%{folder}\", where anyone with the link can open them. Once the document is made, these files are not needed."
+msgstr "Изображения, загруженные в Drive для документа, попадают в папку «%{folder}», где их может открыть любой, у кого есть ссылка. Когда документ готов, эти файлы больше не нужны."
 
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:611
 #, elixir-autogen, elixir-format
@@ -1524,10 +1524,10 @@ msgstr "Временные файлы не удаляются."
 msgid "Enter a whole number of days from 1 to %{max}, or leave the field empty."
 msgstr "Введите целое число дней от 1 до %{max} или оставьте поле пустым."
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:799
+#: lib/phoenix_kit_document_creator/errors.ex:120
 #, elixir-autogen, elixir-format
-msgid "Could not save the setting."
-msgstr "Не удалось сохранить настройку."
+msgid "Failed to mark the Drive file as temporary"
+msgstr "Не удалось пометить файл Drive как временный"
 
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:786
 #, elixir-autogen, elixir-format

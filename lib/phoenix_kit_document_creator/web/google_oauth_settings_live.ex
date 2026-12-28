@@ -24,6 +24,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
   alias PhoenixKit.Settings
   alias PhoenixKit.Users.Auth.Scope
   alias PhoenixKitDocumentCreator.Documents
+  alias PhoenixKitDocumentCreator.Errors
   alias PhoenixKitDocumentCreator.GoogleDocsClient
   alias PhoenixKitDocumentCreator.Paths
   alias PhoenixKitDocumentCreator.TemporaryFiles
@@ -249,7 +250,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
          |> put_flash(:info, temporary_files_saved(days))}
 
       {:error, reason} ->
-        {:noreply, assign(socket, temporary_days: typed, temporary_error: days_error(reason))}
+        {:noreply, assign(socket, temporary_days: typed, temporary_error: Errors.message(reason))}
     end
   end
 
@@ -600,7 +601,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
         <div class="card-body">
           <h2 class="card-title text-lg">{gettext("Temporary files")}</h2>
           <p class="text-sm text-base-content/60">
-            {gettext("Google Docs takes images by link, so each image is first uploaded to the Drive folder \"%{folder}\", where anyone with the link can open it. Once the document is made, these files are not needed.", folder: @temporary_folder)}
+            {gettext("Images uploaded to Drive for a document go to the folder \"%{folder}\", where anyone with the link can open them. Once the document is made, these files are not needed.", folder: @temporary_folder)}
           </p>
 
           <form id="temporary-files-form" phx-submit="save_temporary_files" class="space-y-4 mt-2">
@@ -789,14 +790,6 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
       days
     )
   end
-
-  defp days_error(:invalid_days) do
-    gettext("Enter a whole number of days from 1 to %{max}, or leave the field empty.",
-      max: TemporaryFiles.max_days()
-    )
-  end
-
-  defp days_error(_), do: gettext("Could not save the setting.")
 
   defp actor_uuid(socket), do: Helpers.actor_uuid(socket)
 end

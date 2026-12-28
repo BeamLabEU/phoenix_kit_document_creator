@@ -1260,6 +1260,16 @@ defmodule PhoenixKitDocumentCreator.Integration.GoogleDocsClientHttpTest do
       refute Enum.any?(StubIntegrations.recorded_requests(), &(elem(&1, 0) == :get))
     end
 
+    test "a blank :folder_id is none" do
+      stub_image_upload()
+      StubIntegrations.stub_request(:get, "/drive/v3/files", temporary_folder("temp-1"))
+
+      assert {:ok, _} =
+               GoogleDocsClient.upload_image_for_embedding("PNGDATA", "image/png", folder_id: "")
+
+      assert uploaded_metadata()["parents"] == ["temp-1"]
+    end
+
     test "uploads all the same when the temporary folder cannot be resolved" do
       stub_image_upload()
 
