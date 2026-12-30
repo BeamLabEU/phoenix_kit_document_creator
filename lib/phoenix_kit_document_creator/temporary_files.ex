@@ -48,6 +48,7 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
   @folder_name "temp"
   @mark {"phoenix_kit_document_creator", "temporary"}
   @files_url "https://www.googleapis.com/drive/v3/files"
+  @cleanup_worker PhoenixKitDocumentCreator.Workers.TemporaryFilesCleanup
 
   @doc "The most days that can be set."
   @spec max_days() :: pos_integer()
@@ -102,6 +103,45 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
   end
 
   # ── The setting ────────────────────────────────────────────────────
+
+  @doc """
+  Whether the nightly clean-up is in the crontab of the running Oban (`oban`,
+  default `Oban`): `:scheduled`, `:missing`, or `:unknown` when that cannot be
+  told (Oban not running, or in a testing mode, which runs no plugins).
+
+  `mix phoenix_kit.update` writes the entry (`PhoenixKitDocumentCreator.oban_crons/0`);
+  a host that never ran it, or took the entry out, deletes nothing whatever the
+  period, and the settings page says so.
+  """
+  @spec cleanup_schedule(Oban.name() | Oban.Config.t()) :: :scheduled | :missing | :unknown
+  def cleanup_schedule(oban \\ Oban)
+
+  def cleanup_schedule(%Oban.Config{testing: :disabled, plugins: plugins}) do
+    if Enum.any?(plugins, &cleanup_in_crontab?/1), do: :scheduled, else: :missing
+  end
+
+  def cleanup_schedule(%Oban.Config{}), do: :unknown
+
+  def cleanup_schedule(oban) do
+    if is_pid(Oban.whereis(oban)), do: cleanup_schedule(Oban.config(oban)), else: :unknown
+  rescue
+    _ -> :unknown
+  catch
+    :exit, _ -> :unknown
+  end
+
+  defp cleanup_in_crontab?({_plugin, opts}) when is_list(opts) do
+    opts
+    |> Keyword.get(:crontab, [])
+    |> List.wrap()
+    |> Enum.any?(fn
+      {_expression, worker} -> worker == @cleanup_worker
+      {_expression, worker, _job_opts} -> worker == @cleanup_worker
+      _ -> false
+    end)
+  end
+
+  defp cleanup_in_crontab?(_plugin), do: false
 
   @doc """
   After how many days a temporary file is deleted, `nil` for never. Reads the

@@ -75,6 +75,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
        temporary_folder: nil,
        temporary_days: nil,
        temporary_error: nil,
+       cleanup_schedule: :unknown,
        # Folder browser modal
        browser_open: false,
        browser_field: nil,
@@ -134,7 +135,8 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
       deleted_path: fc.deleted_path,
       deleted_name: fc.deleted_name,
       temporary_folder: TemporaryFiles.folder_path(),
-      temporary_days: TemporaryFiles.days()
+      temporary_days: TemporaryFiles.days(),
+      cleanup_schedule: TemporaryFiles.cleanup_schedule()
     )
   end
 
@@ -596,13 +598,21 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
         </div>
       </div>
 
-      <%!-- Temporary files --%>
-      <div :if={@loaded} id="temporary-files" class="card bg-base-100 shadow-sm">
+      <%!-- Temporary files: the nightly job skips a site with no connected
+           account, so a period saved there would do nothing. --%>
+      <div :if={@loaded and @connected} id="temporary-files" class="card bg-base-100 shadow-sm">
         <div class="card-body">
           <h2 class="card-title text-lg">{gettext("Temporary files")}</h2>
           <p class="text-sm text-base-content/60">
-            {gettext("Images uploaded to Drive for a document go to the folder \"%{folder}\", where anyone with the link can open them. Once the document is made, these files are not needed.", folder: @temporary_folder)}
+            {gettext("Images that this site's own code uploads to Drive for a document go to the folder \"%{folder}\", where anyone with the link can open them. Once the document is made, these files are not needed. Documents made in Document Creator take images by their web address and put nothing in this folder.", folder: @temporary_folder)}
           </p>
+
+          <div :if={@cleanup_schedule == :missing} id="temporary-files-not-scheduled" class="alert alert-warning text-sm">
+            <span class="hero-exclamation-triangle w-5 h-5" />
+            <span>
+              {gettext("The nightly clean-up is not in this site's Oban crontab, so nothing is deleted whatever the period. Run mix phoenix_kit.update to add it.")}
+            </span>
+          </div>
 
           <form id="temporary-files-form" phx-submit="save_temporary_files" class="space-y-4 mt-2">
             <.input

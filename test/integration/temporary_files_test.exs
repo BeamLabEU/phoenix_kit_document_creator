@@ -312,4 +312,38 @@ defmodule PhoenixKitDocumentCreator.Integration.TemporaryFilesTest do
       end)
     end
   end
+
+  describe "cleanup_schedule/1" do
+    defp oban_config(opts),
+      do: Oban.Config.new([repo: PhoenixKitDocumentCreator.Test.Repo] ++ opts)
+
+    test "scheduled when a crontab names the worker, in either plugin name" do
+      for plugin <- [Oban.Plugins.Cron, Oban.Cron] do
+        config =
+          oban_config(plugins: [{plugin, crontab: [{"25 3 * * *", TemporaryFilesCleanup}]}])
+
+        assert TemporaryFiles.cleanup_schedule(config) == :scheduled
+      end
+
+      config = oban_config(crontab: [{"25 3 * * *", TemporaryFilesCleanup, max_attempts: 1}])
+      assert TemporaryFiles.cleanup_schedule(config) == :scheduled
+    end
+
+    test "missing when the crontab does not name it, or there is none" do
+      other =
+        oban_config(
+          plugins: [
+            {Oban.Plugins.Cron, crontab: [{"0 * * * *", PhoenixKit.Activity.PruneWorker}]}
+          ]
+        )
+
+      assert TemporaryFiles.cleanup_schedule(other) == :missing
+      assert TemporaryFiles.cleanup_schedule(oban_config(plugins: [])) == :missing
+    end
+
+    test "unknown in a testing mode, or with no Oban running" do
+      assert TemporaryFiles.cleanup_schedule(oban_config(testing: :manual)) == :unknown
+      assert TemporaryFiles.cleanup_schedule(:no_such_oban) == :unknown
+    end
+  end
 end

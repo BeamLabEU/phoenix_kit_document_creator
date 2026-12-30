@@ -6,7 +6,7 @@ msgstr ""
 
 ## Tab labels
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:126
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:99
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:100
 #: lib/phoenix_kit_document_creator/web/helpers.ex:25
 #: lib/phoenix_kit_document_creator/web/helpers.ex:48
 #, elixir-autogen
@@ -15,7 +15,7 @@ msgstr "Создание документов"
 
 #: lib/phoenix_kit_document_creator.ex:219
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1208
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:524
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:526
 #, elixir-autogen
 msgid "Documents"
 msgstr "Документы"
@@ -23,12 +23,12 @@ msgstr "Документы"
 #: lib/phoenix_kit_document_creator.ex:218
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:119
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1208
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:499
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:501
 #, elixir-autogen
 msgid "Templates"
 msgstr "Шаблоны"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:401
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:403
 #, elixir-autogen
 msgid "Document Creator Settings"
 msgstr "Настройки создания документов"
@@ -40,18 +40,18 @@ msgid "Google Account Not Connected"
 msgstr "Аккаунт Google не подключён"
 
 #: lib/phoenix_kit_document_creator.ex:212
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:439
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:441
 #, elixir-autogen
 msgid "Google Account"
 msgstr "Аккаунт Google"
 
 #: lib/phoenix_kit_document_creator.ex:214
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:461
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:463
 #, elixir-autogen
 msgid "Drive Folders"
 msgstr "Папки Drive"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:638
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:648
 #, elixir-autogen
 msgid "Select Folder"
 msgstr "Выбрать папку"
@@ -78,53 +78,53 @@ msgid "Start blank or choose a template."
 msgstr "Начните с пустого документа или выберите шаблон."
 
 #: lib/phoenix_kit_document_creator.ex:209
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:403
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:405
 #, elixir-autogen
 msgid "Configure Google Drive folders for templates and documents."
 msgstr "Настройте папки Google Drive для шаблонов и документов."
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:463
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:465
 #, elixir-autogen
 msgid "Customize the Google Drive folder names used for storage. Folders are created automatically if they don't exist."
 msgstr "Настройте имена папок Google Drive для хранения. Папки создаются автоматически, если их нет."
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:574
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:576
 #, elixir-autogen
 msgid "Click the path button to browse your Google Drive. Deleted items go to subfolders inside the deleted folder. Folders are created automatically if they don't exist."
 msgstr "Нажмите на кнопку пути, чтобы просмотреть Google Drive. Удалённые элементы помещаются в подпапки внутри папки удалённых. Папки создаются автоматически, если их нет."
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:452
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:454
 #, elixir-autogen
 msgid "Manage your Google connections in"
 msgstr "Управляйте подключениями Google в"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:453
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:455
 #, elixir-autogen
 msgid "Settings → Integrations"
 msgstr "Настройки → Интеграции"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:659
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:669
 #, elixir-autogen
 msgid "No subfolders"
 msgstr "Нет подпапок"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:289
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:291
 #, elixir-autogen
 msgid "My Drive"
 msgstr "Мой диск"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:476
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:507
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:532
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:557
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:478
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:509
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:534
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:559
 #, elixir-autogen
 msgid "Browse Google Drive — root"
 msgstr "Просмотреть Google Drive — корень"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:476
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:507
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:532
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:557
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:478
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:509
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:534
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:559
 #, elixir-autogen
 msgid "Browse Google Drive — %{path}"
 msgstr "Просмотреть Google Drive — %{path}"
@@ -186,7 +186,7 @@ msgstr "Название документа"
 #: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:152
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1556
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1692
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:679
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:689
 #: lib/phoenix_kit_document_creator/web/preset_form_live.ex:361
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:254
 #, elixir-autogen
@@ -230,12 +230,12 @@ msgstr "Восстановить"
 msgid "Delete"
 msgstr "Удалить"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:582
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:584
 #, elixir-autogen
 msgid "Save Folder Settings"
 msgstr "Сохранить настройки папок"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:681
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:691
 #, elixir-autogen
 msgid "Select Current Folder"
 msgstr "Выбрать текущую папку"
@@ -285,17 +285,17 @@ msgstr "Открытие…"
 msgid "Working…"
 msgstr "Выполняется…"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:474
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:505
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:530
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:555
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:476
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:507
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:532
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:557
 #, elixir-autogen
 msgid "Loading…"
 msgstr "Загрузка…"
 
 #: lib/phoenix_kit_document_creator/web/category_form_live.ex:209
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:580
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:626
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:582
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:636
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:259
 #, elixir-autogen
 msgid "Saving…"
@@ -350,23 +350,23 @@ msgstr "Статус"
 
 #: lib/phoenix_kit_document_creator.ex:220
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:2016
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:549
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:551
 #, elixir-autogen
 msgid "Deleted"
 msgstr "Удалённые"
 
 ## Placeholders
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:517
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:519
 #, elixir-autogen
 msgid "templates"
 msgstr "шаблоны"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:542
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:544
 #, elixir-autogen
 msgid "documents"
 msgstr "документы"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:567
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:569
 #, elixir-autogen
 msgid "deleted"
 msgstr "удалённые"
@@ -464,12 +464,12 @@ msgstr "Текущее расположение сохранено"
 msgid "Updated"
 msgstr "Обновлено"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:208
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:210
 #, elixir-autogen
 msgid "Connection updated"
 msgstr "Подключение обновлено"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:751
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:761
 #, elixir-autogen
 msgid "Folder settings saved"
 msgstr "Настройки папок сохранены"
@@ -676,7 +676,7 @@ msgstr "Не удалось получить эскиз"
 msgid "Failed to read the thumbnail link from Drive"
 msgstr "Не удалось получить ссылку на эскиз из Drive"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:492
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:494
 #, elixir-autogen, elixir-format
 msgid "All folders will be created inside this directory."
 msgstr "Все папки будут созданы внутри этого каталога."
@@ -734,7 +734,7 @@ msgstr "Выбрать изображение"
 msgid "Choose images"
 msgstr "Выбрать изображения"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:273
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:275
 #, elixir-autogen, elixir-format
 msgid "Could not create root folder \"%{name}\""
 msgstr "Не удалось создать корневую папку \"%{name}\""
@@ -813,7 +813,7 @@ msgstr "Редактировать категорию"
 msgid "Edit Type"
 msgstr "Редактировать тип"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:421
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:423
 #, elixir-autogen, elixir-format
 msgid "Existing folders found at their current location."
 msgstr "Существующие папки найдены по текущему расположению."
@@ -834,7 +834,7 @@ msgstr "Не удалось сохранить конфигурацию пере
 msgid "File exists in Drive but is outside the configured Document Creator folders"
 msgstr "Файл существует на Диске, но находится за пределами настроенных папок конструктора документов"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:767
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:777
 #, elixir-autogen, elixir-format
 msgid "Folders moved to \"%{name}\""
 msgstr "Папки перемещены в \"%{name}\""
@@ -859,22 +859,22 @@ msgstr "Тег-заполнитель изображения не найден �
 msgid "Max images (blank = unlimited)"
 msgstr "Максимум изображений (пусто = без ограничений)"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:776
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:786
 #, elixir-autogen, elixir-format
 msgid "Migration failed for: %{folders}"
 msgstr "Миграция завершилась ошибкой для: %{folders}"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:431
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:433
 #, elixir-autogen, elixir-format
 msgid "Move folders"
 msgstr "Переместить папки"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:422
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:424
 #, elixir-autogen, elixir-format
 msgid "Move templates, documents, and deleted into \"%{name}\"?"
 msgstr "Переместить шаблоны, документы и удалённые в \"%{name}\"?"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:429
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:431
 #, elixir-autogen, elixir-format
 msgid "Moving…"
 msgstr "Перемещение…"
@@ -953,20 +953,20 @@ msgstr "Окончательное удаление категории такж�
 msgid "Permanently deleting a type removes it from all templates and documents (FK set to NULL)."
 msgstr "Окончательное удаление типа удаляет его из всех шаблонов и документов (FK устанавливается в NULL)."
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:589
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:591
 #, elixir-autogen, elixir-format
 msgid "Remember to grant access."
 msgstr "Не забудьте предоставить доступ."
 
 #: lib/phoenix_kit_document_creator.ex:217
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:468
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:470
 #, elixir-autogen, elixir-format
 msgid "Root folder"
 msgstr "Корневая папка"
 
 #: lib/phoenix_kit_document_creator/web/category_form_live.ex:211
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:1700
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:628
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:638
 #: lib/phoenix_kit_document_creator/web/preset_form_live.ex:359
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:261
 #, elixir-autogen, elixir-format
@@ -988,12 +988,12 @@ msgstr "Выберите категорию, чтобы увидеть её ти
 msgid "Separator"
 msgstr "Разделитель"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:590
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:592
 #, elixir-autogen, elixir-format
 msgid "Share the \"%{name}\" folder in Google Drive with the users who need access to project documents."
 msgstr "Поделитесь папкой \"%{name}\" на Google Диске с пользователями, которым нужен доступ к документам проекта."
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:425
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:427
 #, elixir-autogen, elixir-format
 msgid "Skip"
 msgstr "Пропустить"
@@ -1481,43 +1481,38 @@ msgstr "Новая категория"
 msgid "New type"
 msgstr "Новый тип"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:96
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:97
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr "Настройки"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:166
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:168
 #, elixir-autogen, elixir-format
 msgid "You do not have permission to change Document Creator settings."
 msgstr "У вас нет прав на изменение настроек создания документов."
 
 #: lib/phoenix_kit_document_creator.ex:224
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:602
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:605
 #, elixir-autogen, elixir-format
 msgid "Temporary files"
 msgstr "Временные файлы"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:604
-#, elixir-autogen, elixir-format
-msgid "Images uploaded to Drive for a document go to the folder \"%{folder}\", where anyone with the link can open them. Once the document is made, these files are not needed."
-msgstr "Изображения, загруженные в Drive для документа, попадают в папку «%{folder}», где их может открыть любой, у кого есть ссылка. Когда документ готов, эти файлы больше не нужны."
-
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:612
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:622
 #, elixir-autogen, elixir-format
 msgid "Delete after, days"
 msgstr "Удалять через, дней"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:615
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:625
 #, elixir-autogen, elixir-format
 msgid "A nightly job deletes older files for good. Leave the field empty to keep them."
 msgstr "Ночное задание удаляет более старые файлы безвозвратно. Чтобы хранить их, оставьте поле пустым."
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:616
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:626
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Никогда"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:784
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:794
 #, elixir-autogen, elixir-format
 msgid "Temporary files are kept."
 msgstr "Временные файлы не удаляются."
@@ -1532,10 +1527,20 @@ msgstr "Введите целое число дней от 1 до %{max} или 
 msgid "Failed to mark the Drive file as temporary"
 msgstr "Не удалось пометить файл Drive как временный"
 
-#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:787
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:797
 #, elixir-autogen, elixir-format
 msgid "Temporary files are deleted after %{count} day."
 msgid_plural "Temporary files are deleted after %{count} days."
 msgstr[0] "Временные файлы удаляются через %{count} день."
 msgstr[1] "Временные файлы удаляются через %{count} дня."
 msgstr[2] "Временные файлы удаляются через %{count} дней."
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:607
+#, elixir-autogen, elixir-format
+msgid "Images that this site's own code uploads to Drive for a document go to the folder \"%{folder}\", where anyone with the link can open them. Once the document is made, these files are not needed. Documents made in Document Creator take images by their web address and put nothing in this folder."
+msgstr "Изображения, которые собственный код этого сайта загружает в Drive для документа, попадают в папку «%{folder}», где их может открыть любой, у кого есть ссылка. Когда документ готов, эти файлы больше не нужны. Документы, созданные в Document Creator, берут изображения по их веб-адресу и ничего не кладут в эту папку."
+
+#: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:613
+#, elixir-autogen, elixir-format
+msgid "The nightly clean-up is not in this site's Oban crontab, so nothing is deleted whatever the period. Run mix phoenix_kit.update to add it."
+msgstr "Ночной очистки нет в crontab Oban этого сайта, поэтому ничего не удаляется, какой бы срок ни был задан. Чтобы добавить её, выполните mix phoenix_kit.update."
