@@ -334,6 +334,8 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
 
   describe "root folder" do
     test "save_folders persists root folder path and name", %{conn: conn} do
+      # The temporary-files card, which names the folder, needs a connection.
+      seed_connected_google_integration!()
       conn = put_test_scope(conn, settings_scope())
       {:ok, view, _html} = live(conn, "/en/admin/settings/document-creator")
 
@@ -463,6 +465,13 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
     defp save_days(view, days),
       do: view |> element("#temporary-files-form") |> render_submit(%{"days" => days})
 
+    # The nightly job skips a site with no connected account; the card is
+    # shown only where a period would do something.
+    setup do
+      seed_connected_google_integration!()
+      :ok
+    end
+
     test "the field is empty while nothing is deleted, and names the folder", %{conn: conn} do
       {:ok, view, _html} = conn |> put_test_scope(settings_scope()) |> live(@temporary_path)
 
@@ -508,6 +517,55 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
       assert has_element?(view, "#temporary-files-days[value='0']")
       assert TemporaryFiles.days() == 7
       refute_activity_logged("settings.temporary_files_changed")
+    end
+  end
+
+  describe "temporary files without a connected account" do
+    test "the card is not shown: the nightly job would skip the site", %{conn: conn} do
+      {:ok, view, _html} =
+        conn
+        |> put_test_scope(settings_scope())
+        |> live("/en/admin/settings/document-creator")
+
+      refute has_element?(view, "#temporary-files")
+    end
+  end
+
+  describe "temporary files and the crontab" do
+    setup do
+      seed_connected_google_integration!()
+      :ok
+    end
+
+    test "says so when the nightly job is not in the running Oban's crontab", %{conn: conn} do
+      start_supervised!(
+        {Oban,
+         name: Oban,
+         repo: PhoenixKitDocumentCreator.Test.Repo,
+         testing: :disabled,
+         queues: [],
+         plugins: [],
+         peer: false,
+         notifier: Oban.Notifiers.Isolated,
+         stager: false}
+      )
+
+      {:ok, view, _html} =
+        conn
+        |> put_test_scope(settings_scope())
+        |> live("/en/admin/settings/document-creator")
+
+      assert has_element?(view, "#temporary-files-not-scheduled", "mix phoenix_kit.update")
+    end
+
+    test "says nothing when Oban's state cannot be told", %{conn: conn} do
+      {:ok, view, _html} =
+        conn
+        |> put_test_scope(settings_scope())
+        |> live("/en/admin/settings/document-creator")
+
+      assert has_element?(view, "#temporary-files")
+      refute has_element?(view, "#temporary-files-not-scheduled")
     end
   end
 
