@@ -341,6 +341,12 @@ defmodule PhoenixKitDocumentCreator.Integration.TemporaryFilesTest do
       assert TemporaryFiles.cleanup_schedule(oban_config(plugins: [])) == :missing
     end
 
+    test "unknown on a node that leaves the crontab to another one" do
+      for opts <- [[plugins: false, queues: false], [peer: false, plugins: []]] do
+        assert TemporaryFiles.cleanup_schedule(oban_config(opts)) == :unknown
+      end
+    end
+
     test "unknown in a testing mode, or with no Oban running" do
       assert TemporaryFiles.cleanup_schedule(oban_config(testing: :manual)) == :unknown
       assert TemporaryFiles.cleanup_schedule(:no_such_oban) == :unknown

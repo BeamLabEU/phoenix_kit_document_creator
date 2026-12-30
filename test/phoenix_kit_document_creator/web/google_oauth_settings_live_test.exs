@@ -545,7 +545,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
          testing: :disabled,
          queues: [],
          plugins: [],
-         peer: false,
+         peer: Oban.Peers.Isolated,
          notifier: Oban.Notifiers.Isolated,
          stager: false}
       )

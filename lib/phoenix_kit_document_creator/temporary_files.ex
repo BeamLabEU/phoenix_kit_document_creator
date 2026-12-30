@@ -107,7 +107,9 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
   @doc """
   Whether the nightly clean-up is in the crontab of the running Oban (`oban`,
   default `Oban`): `:scheduled`, `:missing`, or `:unknown` when that cannot be
-  told (Oban not running, or in a testing mode, which runs no plugins).
+  told: Oban is not running, is in a testing mode, which runs no plugins, or
+  leaves the crontab to another node (`plugins: false` or `peer: false`, as on
+  a web-only node).
 
   `mix phoenix_kit.update` writes the entry (`PhoenixKitDocumentCreator.oban_crons/0`);
   a host that never ran it, or took the entry out, deletes nothing whatever the
@@ -116,8 +118,12 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
   @spec cleanup_schedule(Oban.name() | Oban.Config.t()) :: :scheduled | :missing | :unknown
   def cleanup_schedule(oban \\ Oban)
 
-  def cleanup_schedule(%Oban.Config{testing: :disabled, plugins: plugins}) do
-    if Enum.any?(plugins, &cleanup_in_crontab?/1), do: :scheduled, else: :missing
+  def cleanup_schedule(%Oban.Config{testing: :disabled, plugins: plugins, peer: peer}) do
+    cond do
+      Enum.any?(plugins, &cleanup_in_crontab?/1) -> :scheduled
+      never_leads?(peer) -> :unknown
+      true -> :missing
+    end
   end
 
   def cleanup_schedule(%Oban.Config{}), do: :unknown
@@ -129,6 +135,11 @@ defmodule PhoenixKitDocumentCreator.TemporaryFiles do
   catch
     :exit, _ -> :unknown
   end
+
+  # Only the leader inserts cron jobs. Oban turns both `plugins: false` and
+  # `peer: false` into a peer that never leads.
+  defp never_leads?({_peer, opts}) when is_list(opts), do: opts[:leader?] == false
+  defp never_leads?(_peer), do: false
 
   defp cleanup_in_crontab?({_plugin, opts}) when is_list(opts) do
     opts
