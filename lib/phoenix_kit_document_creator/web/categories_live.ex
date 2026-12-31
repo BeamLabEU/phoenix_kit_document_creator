@@ -14,6 +14,9 @@ defmodule PhoenixKitDocumentCreator.Web.CategoriesLive do
   use Phoenix.LiveView
   use Gettext, backend: PhoenixKitDocumentCreator.Gettext
 
+  import PhoenixKitWeb.Components.Core.DraggableList, only: [draggable_list: 1]
+  import PhoenixKitWeb.Components.Core.TableDefault, only: [drag_handle: 1]
+
   require Logger
 
   alias PhoenixKit.Utils.Routes
@@ -334,35 +337,24 @@ defmodule PhoenixKitDocumentCreator.Web.CategoriesLive do
             />
 
             <%!-- Category list --%>
-            <ul
+            <.draggable_list
               id={"categories-sortable-#{@categories_status_mode}"}
-              class="flex flex-col gap-1"
-              phx-hook={@categories_status_mode == "active" && "SortableGrid"}
-              data-sortable={@categories_status_mode == "active" && "true"}
-              data-sortable-event="reorder_categories"
-              data-sortable-items=".sortable-item"
-              data-sortable-handle=".pk-drag-handle"
-              data-sortable-hide-source="false"
+              items={@categories}
+              item_id={& &1.uuid}
+              layout={:list}
+              gap="gap-1"
+              draggable={@categories_status_mode == "active"}
+              on_reorder="reorder_categories"
+              sortable_handle=".pk-drag-handle"
             >
-              <%= if @categories == [] do %>
-                <li class="text-sm text-base-content/50 py-4 text-center">
-                  {if @categories_status_mode == "trashed",
-                    do: gettext("No trashed categories."),
-                    else: gettext("No categories yet.")}
-                </li>
-              <% end %>
-              <%= for cat <- @categories do %>
-                <li
-                  class={"sortable-item flex items-center gap-1 px-2 py-1.5 rounded cursor-pointer hover:bg-base-200 #{if @selected && @selected.uuid == cat.uuid, do: "bg-base-200"}"}
-                  data-id={cat.uuid}
-                >
-                  <span
-                    :if={@categories_status_mode == "active"}
-                    class="pk-drag-handle cursor-grab active:cursor-grabbing text-base-content/30 hover:text-base-content/60 shrink-0"
-                    title={gettext("Drag to reorder")}
-                  >
-                    <span class="hero-bars-3 w-4 h-4" />
-                  </span>
+              <:item :let={cat}>
+                <%!-- The selected row's tint needs the row's own element:
+                     `item_class` is shared by every row. --%>
+                <div class={[
+                  "flex items-center gap-1 px-2 py-1.5 rounded cursor-pointer hover:bg-base-200",
+                  @selected && @selected.uuid == cat.uuid && "bg-base-200"
+                ]}>
+                  <.drag_handle :if={@categories_status_mode == "active"} />
                   <button
                     type="button"
                     phx-click="select_category"
@@ -371,10 +363,20 @@ defmodule PhoenixKitDocumentCreator.Web.CategoriesLive do
                   >
                     {Taxonomy.localized_name(cat, @locale)}
                   </button>
-                  <.category_row_menu category={cat} trash_view={@categories_status_mode == "trashed"} />
-                </li>
-              <% end %>
-            </ul>
+                  <.category_row_menu
+                    category={cat}
+                    trash_view={@categories_status_mode == "trashed"}
+                  />
+                </div>
+              </:item>
+              <:empty>
+                <p class="text-sm text-base-content/50 py-4 text-center">
+                  {if @categories_status_mode == "trashed",
+                    do: gettext("No trashed categories."),
+                    else: gettext("No categories yet.")}
+                </p>
+              </:empty>
+            </.draggable_list>
           </div>
         </div>
 
@@ -421,52 +423,42 @@ defmodule PhoenixKitDocumentCreator.Web.CategoriesLive do
                 trashed_count={@trashed_types_count}
               />
 
-              <ul
+              <.draggable_list
                 id={"types-sortable-#{@types_status_mode}"}
-                class="flex flex-col gap-1"
-                phx-hook={@types_status_mode == "active" && "SortableGrid"}
-                data-sortable={@types_status_mode == "active" && "true"}
-                data-sortable-event="reorder_types"
-                data-sortable-items=".sortable-item"
-                data-sortable-handle=".pk-drag-handle"
-                data-sortable-hide-source="false"
+                items={@types}
+                item_id={& &1.uuid}
+                layout={:list}
+                gap="gap-1"
+                draggable={@types_status_mode == "active"}
+                on_reorder="reorder_types"
+                sortable_handle=".pk-drag-handle"
+                item_class="flex items-center gap-1 px-2 py-1.5 rounded hover:bg-base-200"
               >
-                <%= if @types == [] do %>
-                  <li class="text-sm text-base-content/50 py-4 text-center">
+                <:item :let={type}>
+                  <.drag_handle :if={@types_status_mode == "active"} />
+                  <span class="flex-1 flex items-center gap-2">
+                    <span class="text-sm font-medium">{Taxonomy.localized_name(type, @locale)}</span>
+                    <span
+                      :if={@types_status_mode == "active"}
+                      id={"type-template-count-#{type.uuid}"}
+                      class="badge badge-ghost badge-sm shrink-0"
+                      title={template_count_label(@type_template_counts, type)}
+                      role="img"
+                      aria-label={template_count_label(@type_template_counts, type)}
+                    >
+                      {template_count(@type_template_counts, type)}
+                    </span>
+                  </span>
+                  <.type_row_menu type={type} trash_view={@types_status_mode == "trashed"} />
+                </:item>
+                <:empty>
+                  <p class="text-sm text-base-content/50 py-4 text-center">
                     {if @types_status_mode == "trashed",
                       do: gettext("No trashed types."),
                       else: gettext("No types yet.")}
-                  </li>
-                <% end %>
-                <%= for type <- @types do %>
-                  <li
-                    class="sortable-item flex items-center gap-1 px-2 py-1.5 rounded hover:bg-base-200"
-                    data-id={type.uuid}
-                  >
-                    <span
-                      :if={@types_status_mode == "active"}
-                      class="pk-drag-handle cursor-grab active:cursor-grabbing text-base-content/30 hover:text-base-content/60 shrink-0"
-                      title={gettext("Drag to reorder")}
-                    >
-                      <span class="hero-bars-3 w-4 h-4" />
-                    </span>
-                    <span class="flex-1 flex items-center gap-2">
-                      <span class="text-sm font-medium">{Taxonomy.localized_name(type, @locale)}</span>
-                      <span
-                        :if={@types_status_mode == "active"}
-                        id={"type-template-count-#{type.uuid}"}
-                        class="badge badge-ghost badge-sm shrink-0"
-                        title={template_count_label(@type_template_counts, type)}
-                        role="img"
-                        aria-label={template_count_label(@type_template_counts, type)}
-                      >
-                        {template_count(@type_template_counts, type)}
-                      </span>
-                    </span>
-                    <.type_row_menu type={type} trash_view={@types_status_mode == "trashed"} />
-                  </li>
-                <% end %>
-              </ul>
+                  </p>
+                </:empty>
+              </.draggable_list>
             <% else %>
               <p class="text-sm text-base-content/50 py-4 text-center">
                 {gettext("Select a category to see its types.")}

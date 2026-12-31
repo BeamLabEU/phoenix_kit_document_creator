@@ -12,12 +12,15 @@ defmodule PhoenixKitDocumentCreator.Web.PresetFormLive do
   use Phoenix.LiveView
   use Gettext, backend: PhoenixKitDocumentCreator.Gettext
 
+  import PhoenixKitWeb.Components.Core.DraggableList, only: [draggable_list: 1]
   import PhoenixKitWeb.Components.Core.Input, only: [input: 1]
   import PhoenixKitWeb.Components.Core.Select, only: [select: 1]
+  import PhoenixKitWeb.Components.Core.TableDefault, only: [drag_handle: 1]
   import PhoenixKitWeb.Components.Core.Textarea, only: [textarea: 1]
 
   require Logger
 
+  alias PhoenixKit.Utils.Values
   alias PhoenixKitDocumentCreator.Documents
   alias PhoenixKitDocumentCreator.Paths
   alias PhoenixKitDocumentCreator.Schemas.TemplatePreset
@@ -170,7 +173,7 @@ defmodule PhoenixKitDocumentCreator.Web.PresetFormLive do
 
   # Forces the scoping + actor fields the form must not control directly.
   defp build_params(params, socket) do
-    type_uuid = blank_to_nil(params["scope_type"])
+    type_uuid = Values.blank_to_nil(params["scope_type"])
     sections = collect_sections(params["section"], socket.assigns.sections)
 
     params
@@ -184,9 +187,6 @@ defmodule PhoenixKitDocumentCreator.Web.PresetFormLive do
     )
   end
 
-  defp blank_to_nil(""), do: nil
-  defp blank_to_nil(value), do: value
-
   # Merges submitted per-section attrs with socket section state,
   # assigning position by current order.
   defp collect_sections(nil, _state), do: []
@@ -197,7 +197,7 @@ defmodule PhoenixKitDocumentCreator.Web.PresetFormLive do
     |> Enum.with_index()
     |> Enum.map(fn {{_index, attrs}, position} ->
       %{
-        "template_uuid" => blank_to_nil(attrs["template_uuid"]),
+        "template_uuid" => Values.blank_to_nil(attrs["template_uuid"]),
         "position" => position,
         "variable_values" => attrs["variable_values"] || %{},
         "image_params" => attrs["image_params"] || %{}
@@ -277,29 +277,21 @@ defmodule PhoenixKitDocumentCreator.Web.PresetFormLive do
             </button>
           </div>
 
-          <ul
+          <.draggable_list
             id="preset-sections-sortable"
-            class="flex flex-col gap-2 mt-2"
-            phx-hook="SortableGrid"
-            data-sortable="true"
-            data-sortable-event="reorder_sections"
-            data-sortable-items=".sortable-item"
-            data-sortable-handle=".pk-drag-handle"
-            data-sortable-hide-source="false"
+            items={Enum.with_index(@sections)}
+            item_id={fn {_section, index} -> index end}
+            layout={:list}
+            class="mt-2"
+            on_reorder="reorder_sections"
+            sortable_handle=".pk-drag-handle"
+            item_class="flex flex-col gap-2 p-2 border border-base-200 rounded"
           >
-            <%= for {section, index} <- Enum.with_index(@sections) do %>
-              <li
-                class="sortable-item flex flex-col gap-2 p-2 border border-base-200 rounded"
-                data-id={index}
-              >
-                <div class="flex items-center gap-2 w-full">
-                  <span class="pk-drag-handle cursor-grab text-base-content/30">
-                    <span class="hero-bars-3 w-4 h-4" />
-                  </span>
-                  <select
-                    name={"section[#{index}][template_uuid]"}
-                    class="select select-sm flex-1"
-                  >
+            <:item :let={{section, index}}>
+              <div class="flex items-center gap-2 w-full">
+                <.drag_handle />
+                <label class="select select-sm flex-1">
+                  <select name={"section[#{index}][template_uuid]"}>
                     <option value="">{gettext("— pick a template —")}</option>
                     <%= for tmpl <- @templates do %>
                       <option value={tmpl.uuid} selected={section["template_uuid"] == tmpl.uuid}>
@@ -317,42 +309,42 @@ defmodule PhoenixKitDocumentCreator.Web.PresetFormLive do
                       {gettext("(missing or trashed template)")}
                     </option>
                   </select>
-                  <span
-                    :if={
-                      section["template_uuid"] &&
-                        !Enum.any?(@templates, &(&1.uuid == section["template_uuid"]))
-                    }
-                    class="text-warning text-xs"
-                    title={gettext("Template missing or trashed")}
-                  >
-                    <span class="hero-exclamation-triangle w-4 h-4" />
-                  </span>
-                  <button
-                    type="button"
-                    phx-click="remove_section"
-                    phx-value-index={index}
-                    class="btn btn-ghost btn-xs text-error"
-                  >
-                    <span class="hero-x-mark w-4 h-4" />
-                  </button>
-                </div>
-                <div class="flex flex-col gap-1 w-full">
-                  <%= for var <- section_variables(section, @templates) do %>
-                    <% vname = var["name"] || var[:name] %>
-                    <label class="text-xs flex flex-col gap-0.5">
-                      <span class="text-base-content/60">{vname}</span>
-                      <input
-                        type="text"
-                        name={"section[#{index}][variable_values][#{vname}]"}
-                        value={Map.get(section["variable_values"] || %{}, vname, "")}
-                        class="input input-xs"
-                      />
-                    </label>
-                  <% end %>
-                </div>
-              </li>
-            <% end %>
-          </ul>
+                </label>
+                <span
+                  :if={
+                    section["template_uuid"] &&
+                      !Enum.any?(@templates, &(&1.uuid == section["template_uuid"]))
+                  }
+                  class="text-warning text-xs"
+                  title={gettext("Template missing or trashed")}
+                >
+                  <span class="hero-exclamation-triangle w-4 h-4" />
+                </span>
+                <button
+                  type="button"
+                  phx-click="remove_section"
+                  phx-value-index={index}
+                  class="btn btn-ghost btn-xs text-error"
+                >
+                  <span class="hero-x-mark w-4 h-4" />
+                </button>
+              </div>
+              <div class="flex flex-col gap-1 w-full">
+                <%= for var <- section_variables(section, @templates) do %>
+                  <% vname = var["name"] || var[:name] %>
+                  <label class="text-xs flex flex-col gap-0.5">
+                    <span class="text-base-content/60">{vname}</span>
+                    <input
+                      type="text"
+                      name={"section[#{index}][variable_values][#{vname}]"}
+                      value={Map.get(section["variable_values"] || %{}, vname, "")}
+                      class="input input-xs"
+                    />
+                  </label>
+                <% end %>
+              </div>
+            </:item>
+          </.draggable_list>
         </div>
 
         <div class="flex gap-2">

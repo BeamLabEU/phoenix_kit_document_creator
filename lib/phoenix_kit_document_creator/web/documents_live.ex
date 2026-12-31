@@ -17,6 +17,7 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
   import PhoenixKitWeb.Components.Core.TableRowMenu
 
   alias PhoenixKit.Users.Auth
+  alias PhoenixKit.Utils.Values
   alias PhoenixKitDocumentCreator.Attachments
   alias PhoenixKitDocumentCreator.Documents
   alias PhoenixKitDocumentCreator.Errors
@@ -518,7 +519,7 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
         %{"google_doc_id" => gid, "kind" => "document"} = params,
         socket
       ) do
-    category_uuid = blank_to_nil(params["value"])
+    category_uuid = Values.blank_to_nil(params["value"])
     taxonomy = %{category_uuid: category_uuid, type_uuid: nil}
     result = Documents.update_document_taxonomy(gid, taxonomy)
 
@@ -532,7 +533,7 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
         %{"google_doc_id" => gid, "kind" => "document"} = params,
         socket
       ) do
-    type_uuid = blank_to_nil(params["value"])
+    type_uuid = Values.blank_to_nil(params["value"])
     taxonomy = %{type_uuid: type_uuid}
     result = Documents.update_document_taxonomy(gid, taxonomy)
 
@@ -853,7 +854,7 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
         %{"category_uuid" => category_uuid} = params,
         socket
       ) do
-    type_uuid = blank_to_nil(params["value"])
+    type_uuid = Values.blank_to_nil(params["value"])
 
     updated =
       set_group_for_category(socket.assigns.template_modal_categories, category_uuid, type_uuid)
@@ -862,7 +863,7 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
   end
 
   def handle_event("template_modal_set_language", params, socket) do
-    language = blank_to_nil(Map.get(params, "language", ""))
+    language = Values.blank_to_nil(Map.get(params, "language", ""))
     {:noreply, assign(socket, template_modal_language: language)}
   end
 
@@ -1364,44 +1365,48 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
                 placeholder={gettext("Search by name…")}
               />
             </label>
-            <select name="category" class="select select-sm grow min-w-32 sm:grow-0">
-              <option value="">{gettext("All Categories")}</option>
-              <%= for {uuid, name} <- cat_options do %>
-                <option value={uuid} selected={@filters["category"] == uuid}>{name}</option>
-              <% end %>
-            </select>
-            <select name="type" class="select select-sm grow min-w-32 sm:grow-0">
-              <option value="">{gettext("All Types")}</option>
-              <%= for {uuid, name} <- filter_types do %>
-                <option value={uuid} selected={@filters["type"] == uuid}>{name}</option>
-              <% end %>
-            </select>
-            <%= if @live_action == :templates and @enabled_languages != [] do %>
-              <select name="lang" class="select select-sm grow min-w-32 sm:grow-0">
-                <option value="">{gettext("All Languages")}</option>
-                <%= for lang <- @enabled_languages do %>
-                  <option value={lang.code} selected={@filters["lang"] == lang.code}>
-                    {lang.name}
-                  </option>
+            <label class="select select-sm grow min-w-32 sm:grow-0">
+              <select name="category">
+                <option value="">{gettext("All Categories")}</option>
+                <%= for {uuid, name} <- cat_options do %>
+                  <option value={uuid} selected={@filters["category"] == uuid}>{name}</option>
                 <% end %>
               </select>
+            </label>
+            <label class="select select-sm grow min-w-32 sm:grow-0">
+              <select name="type">
+                <option value="">{gettext("All Types")}</option>
+                <%= for {uuid, name} <- filter_types do %>
+                  <option value={uuid} selected={@filters["type"] == uuid}>{name}</option>
+                <% end %>
+              </select>
+            </label>
+            <%= if @live_action == :templates and @enabled_languages != [] do %>
+              <label class="select select-sm grow min-w-32 sm:grow-0">
+                <select name="lang">
+                  <option value="">{gettext("All Languages")}</option>
+                  <%= for lang <- @enabled_languages do %>
+                    <option value={lang.code} selected={@filters["lang"] == lang.code}>
+                      {lang.name}
+                    </option>
+                  <% end %>
+                </select>
+              </label>
             <% end %>
-            <select
-              :if={@status_mode != "trashed"}
-              name="sub_status"
-              class="select select-sm grow min-w-32 sm:grow-0"
-            >
-              <option value="">{gettext("All Statuses")}</option>
-              <option value="published" selected={@filters["sub_status"] == "published"}>
-                {gettext("Published")}
-              </option>
-              <option value="lost" selected={@filters["sub_status"] == "lost"}>
-                {gettext("Lost")}
-              </option>
-              <option value="unfiled" selected={@filters["sub_status"] == "unfiled"}>
-                {gettext("Unfiled")}
-              </option>
-            </select>
+            <label :if={@status_mode != "trashed"} class="select select-sm grow min-w-32 sm:grow-0">
+              <select name="sub_status">
+                <option value="">{gettext("All Statuses")}</option>
+                <option value="published" selected={@filters["sub_status"] == "published"}>
+                  {gettext("Published")}
+                </option>
+                <option value="lost" selected={@filters["sub_status"] == "lost"}>
+                  {gettext("Lost")}
+                </option>
+                <option value="unfiled" selected={@filters["sub_status"] == "unfiled"}>
+                  {gettext("Unfiled")}
+                </option>
+              </select>
+            </label>
           </form>
         </div>
 
@@ -1614,27 +1619,29 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
             {gettext("Language")}
           </span>
           <form id="template-modal-language" phx-change="template_modal_set_language" class="mt-1">
-            <select name="language" class="select select-sm w-full">
-              <option value="" selected={is_nil(@template_modal_language)}>
-                {gettext("No language")}
-              </option>
-              <option
-                :if={
-                  @template_modal_language &&
-                    not Enum.any?(@enabled_languages, &(&1.code == @template_modal_language))
-                }
-                value={@template_modal_language}
-                selected
-                disabled
-              >
-                {@template_modal_language}
-              </option>
-              <%= for lang <- @enabled_languages do %>
-                <option value={lang.code} selected={@template_modal_language == lang.code}>
-                  {lang.name} ({String.upcase(lang.code)})
+            <label class="select select-sm w-full">
+              <select name="language">
+                <option value="" selected={is_nil(@template_modal_language)}>
+                  {gettext("No language")}
                 </option>
-              <% end %>
-            </select>
+                <option
+                  :if={
+                    @template_modal_language &&
+                      not Enum.any?(@enabled_languages, &(&1.code == @template_modal_language))
+                  }
+                  value={@template_modal_language}
+                  selected
+                  disabled
+                >
+                  {@template_modal_language}
+                </option>
+                <%= for lang <- @enabled_languages do %>
+                  <option value={lang.code} selected={@template_modal_language == lang.code}>
+                    {lang.name} ({String.upcase(lang.code)})
+                  </option>
+                <% end %>
+              </select>
+            </label>
           </form>
         </div>
 
@@ -1672,14 +1679,16 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
                   phx-value-category_uuid={cat_uuid}
                   class="pl-6 mt-1"
                 >
-                  <select name="value" class="select select-xs w-full" title={gettext("Group")}>
-                    <option value="">{gettext("No group")}</option>
-                    <%= for {type_uuid, type_name} <- Map.get(@template_modal_types_by_category, cat_uuid, []) do %>
-                      <option value={type_uuid} selected={member.type_uuid == type_uuid}>
-                        {type_name}
-                      </option>
-                    <% end %>
-                  </select>
+                  <label class="select select-xs w-full">
+                    <select name="value" title={gettext("Group")}>
+                      <option value="">{gettext("No group")}</option>
+                      <%= for {type_uuid, type_name} <- Map.get(@template_modal_types_by_category, cat_uuid, []) do %>
+                        <option value={type_uuid} selected={member.type_uuid == type_uuid}>
+                          {type_name}
+                        </option>
+                      <% end %>
+                    </select>
+                  </label>
                 </form>
               </div>
             <% end %>
@@ -2320,27 +2329,25 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
           phx-value-google_doc_id={@file["id"]}
           phx-value-kind="document"
         >
-          <select
-            name="value"
-            class={[
+          <label class={[
               "select select-xs",
               @card? && "w-full"
-            ]}
-            title={gettext("Category")}
-          >
-            <option value="">{gettext("No category")}</option>
-            <%!-- Stored category_uuid isn't among the active options (trashed
-                 or deleted) — show it as a disabled placeholder instead of
-                 letting the browser fall back to "No category" looking
-                 selected, which would misrepresent (and on any future
-                 full-form submit, silently clear) the stored assignment. --%>
-            <option :if={@cat_stale?} value={@file["category_uuid"]} selected disabled>
-              {gettext("— deleted category —")}
-            </option>
-            <%= for {uuid, name} <- @cat_options do %>
-              <option value={uuid} selected={@file["category_uuid"] == uuid}>{name}</option>
-            <% end %>
-          </select>
+            ]}>
+            <select name="value" title={gettext("Category")}>
+              <option value="">{gettext("No category")}</option>
+              <%!-- Stored category_uuid isn't among the active options (trashed
+                   or deleted) — show it as a disabled placeholder instead of
+                   letting the browser fall back to "No category" looking
+                   selected, which would misrepresent (and on any future
+                   full-form submit, silently clear) the stored assignment. --%>
+              <option :if={@cat_stale?} value={@file["category_uuid"]} selected disabled>
+                {gettext("— deleted category —")}
+              </option>
+              <%= for {uuid, name} <- @cat_options do %>
+                <option value={uuid} selected={@file["category_uuid"] == uuid}>{name}</option>
+              <% end %>
+            </select>
+          </label>
         </form>
         <%!-- Type select — only shown when a category is chosen --%>
         <form
@@ -2351,25 +2358,23 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
           phx-value-google_doc_id={@file["id"]}
           phx-value-kind="document"
         >
-          <select
-            name="value"
-            class={[
+          <label class={[
               "select select-xs",
               @card? && "w-full"
-            ]}
-            title={gettext("Type")}
-          >
-            <option value="">{gettext("No type")}</option>
-            <%!-- Stored type_uuid isn't among the active options for this
-                 category (trashed or deleted) — same placeholder pattern as
-                 the category select above. --%>
-            <option :if={@type_stale?} value={@file["type_uuid"]} selected disabled>
-              {gettext("(deleted type)")}
-            </option>
-            <%= for {uuid, name} <- @type_options do %>
-              <option value={uuid} selected={@file["type_uuid"] == uuid}>{name}</option>
-            <% end %>
-          </select>
+            ]}>
+            <select name="value" title={gettext("Type")}>
+              <option value="">{gettext("No type")}</option>
+              <%!-- Stored type_uuid isn't among the active options for this
+                   category (trashed or deleted) — same placeholder pattern as
+                   the category select above. --%>
+              <option :if={@type_stale?} value={@file["type_uuid"]} selected disabled>
+                {gettext("(deleted type)")}
+              </option>
+              <%= for {uuid, name} <- @type_options do %>
+                <option value={uuid} selected={@file["type_uuid"] == uuid}>{name}</option>
+              <% end %>
+            </select>
+          </label>
         </form>
       <% end %>
     </div>
@@ -2635,17 +2640,9 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
   # naming for a uniform file-map shape (see `Documents.list_templates_from_db/0`
   # → `schema_to_file_map/1`). So this is our own display of our own data,
   # not a foreign string — owner: format it per locale, not verbatim.
-  # `Calendar.strftime/2`'s `%b` is locale-blind and always English; the
-  # month abbreviation reuses PhoenixKit core's own translated table
-  # (`PhoenixKit.Utils.Date.short_month/1`) instead of duplicating a
-  # 12-entry translation this module would then have to keep in sync. Day/
-  # year/time and the day-month-year order are ours — kept identical across
-  # locales so this doesn't need per-locale date-order logic.
-  defp format_datetime(dt) do
-    "#{pad2(dt.day)} #{PhoenixKit.Utils.Date.short_month(dt.month)} #{dt.year}, #{pad2(dt.hour)}:#{pad2(dt.minute)}"
-  end
-
-  defp pad2(n), do: n |> to_string() |> String.pad_leading(2, "0")
+  # Core's localized `strftime/2` translates the month abbreviation; the
+  # day-month-year order and the time are ours, the same in every locale.
+  defp format_datetime(dt), do: PhoenixKit.Utils.Date.strftime(dt, "%d %b %Y, %H:%M")
 
   # Formats the "Deleted" display: "<date> · <display_name>" or "—" when
   # no deletion metadata is present.
@@ -2716,9 +2713,6 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
       apply_template_language_write(socket, file["id"], new_language)
     end
   end
-
-  defp blank_to_nil(""), do: nil
-  defp blank_to_nil(v), do: v
 
   defp apply_taxonomy_result(socket, {:ok, file_map}, _field) do
     patch_file_in_assigns(socket, file_map)

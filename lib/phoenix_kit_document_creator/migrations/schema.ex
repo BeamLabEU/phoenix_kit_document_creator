@@ -47,8 +47,13 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
 
   use Ecto.Migration
 
+  alias PhoenixKit.Migrations.ModuleChain
+
   @current_version 3
   @marker_prefix "dcr_schema:"
+  @version_table "phoenix_kit_doc_documents"
+  # A namespaced marker; a table without one (or with a foreign comment) reads 0.
+  @marker [marker_prefix: @marker_prefix]
 
   @spec current_version() :: pos_integer()
   def current_version, do: @current_version
@@ -60,44 +65,16 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
   foreign-comment table reads as `0` (core-baseline shape — unlike the
   projects chain there is no pre-chain content to defend, V1 is purely
   additive).
+
+  Read through core's `PhoenixKit.Migrations.ModuleChain`: a catalog that
+  cannot be read raises, never answers `0`.
   """
-  def migrated_version_runtime(opts \\ []) do
-    prefix =
-      case opts do
-        opts when is_list(opts) -> Keyword.get(opts, :prefix) || "public"
-        %{prefix: prefix} when is_binary(prefix) -> prefix
-        _ -> "public"
-      end
-
-    # classoid anchors the description join to pg_class (the projects
-    # chain's ZAI panel find R1-4).
-    query = """
-    SELECT d.description
-    FROM pg_class c
-    JOIN pg_namespace n ON n.oid = c.relnamespace
-    LEFT JOIN pg_description d
-      ON d.objoid = c.oid AND d.objsubid = 0 AND d.classoid = 'pg_class'::regclass
-    WHERE n.nspname = $1 AND c.relname = 'phoenix_kit_doc_documents' AND c.relkind = 'r'
-    """
-
-    case PhoenixKit.RepoHelper.repo().query(query, [prefix]) do
-      {:ok, %{rows: [[@marker_prefix <> n]]}} -> parse_version(n)
-      _ -> 0
-    end
-  rescue
-    _ -> 0
-  end
-
-  defp parse_version(n) do
-    case Integer.parse(n) do
-      {v, ""} when v >= 0 -> v
-      _ -> 0
-    end
-  end
+  def migrated_version_runtime(opts \\ []),
+    do: ModuleChain.migrated_version_runtime(@version_table, opts, @marker)
 
   @doc "Applies every chain version up to `current_version/0` (idempotent)."
   def up(opts \\ []) do
-    prefix = validated_prefix(opts)
+    prefix = ModuleChain.prefix!(opts)
     p = prefix_str(prefix)
 
     adopt_core_tables(p, prefix)
@@ -127,7 +104,7 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
   single mirror column.
   """
   def down(opts \\ []) do
-    prefix = validated_prefix(opts)
+    prefix = ModuleChain.prefix!(opts)
     p = prefix_str(prefix)
     target = Keyword.get(opts, :version, 0)
 
@@ -298,103 +275,103 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
 
   defp adoption_constraints(p, prefix) do
     [
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_categories",
         "phoenix_kit_doc_categories_pkey",
         "ALTER TABLE #{p}phoenix_kit_doc_categories ADD CONSTRAINT phoenix_kit_doc_categories_pkey PRIMARY KEY (uuid)"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_document_sections",
         "phoenix_kit_doc_document_sections_pkey",
         "ALTER TABLE #{p}phoenix_kit_doc_document_sections ADD CONSTRAINT phoenix_kit_doc_document_sections_pkey PRIMARY KEY (uuid)"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_documents",
         "phoenix_kit_doc_documents_pkey",
         "ALTER TABLE #{p}phoenix_kit_doc_documents ADD CONSTRAINT phoenix_kit_doc_documents_pkey PRIMARY KEY (uuid)"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_headers_footers",
         "phoenix_kit_doc_headers_footers_pkey",
         "ALTER TABLE #{p}phoenix_kit_doc_headers_footers ADD CONSTRAINT phoenix_kit_doc_headers_footers_pkey PRIMARY KEY (uuid)"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_template_presets",
         "phoenix_kit_doc_template_presets_pkey",
         "ALTER TABLE #{p}phoenix_kit_doc_template_presets ADD CONSTRAINT phoenix_kit_doc_template_presets_pkey PRIMARY KEY (uuid)"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_templates",
         "phoenix_kit_doc_templates_pkey",
         "ALTER TABLE #{p}phoenix_kit_doc_templates ADD CONSTRAINT phoenix_kit_doc_templates_pkey PRIMARY KEY (uuid)"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_types",
         "phoenix_kit_doc_types_pkey",
         "ALTER TABLE #{p}phoenix_kit_doc_types ADD CONSTRAINT phoenix_kit_doc_types_pkey PRIMARY KEY (uuid)"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_document_sections",
         "phoenix_kit_doc_document_sections_document_uuid_fkey",
         "ALTER TABLE #{p}phoenix_kit_doc_document_sections ADD CONSTRAINT phoenix_kit_doc_document_sections_document_uuid_fkey FOREIGN KEY (document_uuid) REFERENCES #{p}phoenix_kit_doc_documents(uuid) ON DELETE CASCADE"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_document_sections",
         "phoenix_kit_doc_document_sections_template_uuid_fkey",
         "ALTER TABLE #{p}phoenix_kit_doc_document_sections ADD CONSTRAINT phoenix_kit_doc_document_sections_template_uuid_fkey FOREIGN KEY (template_uuid) REFERENCES #{p}phoenix_kit_doc_templates(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_documents",
         "phoenix_kit_doc_documents_category_uuid_fkey",
         "ALTER TABLE #{p}phoenix_kit_doc_documents ADD CONSTRAINT phoenix_kit_doc_documents_category_uuid_fkey FOREIGN KEY (category_uuid) REFERENCES #{p}phoenix_kit_doc_categories(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_documents",
         "phoenix_kit_doc_documents_template_uuid_fkey",
         "ALTER TABLE #{p}phoenix_kit_doc_documents ADD CONSTRAINT phoenix_kit_doc_documents_template_uuid_fkey FOREIGN KEY (template_uuid) REFERENCES #{p}phoenix_kit_doc_templates(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_documents",
         "phoenix_kit_doc_documents_type_uuid_fkey",
         "ALTER TABLE #{p}phoenix_kit_doc_documents ADD CONSTRAINT phoenix_kit_doc_documents_type_uuid_fkey FOREIGN KEY (type_uuid) REFERENCES #{p}phoenix_kit_doc_types(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_templates",
         "phoenix_kit_doc_templates_category_uuid_fkey",
         "ALTER TABLE #{p}phoenix_kit_doc_templates ADD CONSTRAINT phoenix_kit_doc_templates_category_uuid_fkey FOREIGN KEY (category_uuid) REFERENCES #{p}phoenix_kit_doc_categories(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_templates",
         "phoenix_kit_doc_templates_footer_uuid_fkey",
         "ALTER TABLE #{p}phoenix_kit_doc_templates ADD CONSTRAINT phoenix_kit_doc_templates_footer_uuid_fkey FOREIGN KEY (footer_uuid) REFERENCES #{p}phoenix_kit_doc_headers_footers(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_templates",
         "phoenix_kit_doc_templates_header_uuid_fkey",
         "ALTER TABLE #{p}phoenix_kit_doc_templates ADD CONSTRAINT phoenix_kit_doc_templates_header_uuid_fkey FOREIGN KEY (header_uuid) REFERENCES #{p}phoenix_kit_doc_headers_footers(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_templates",
         "phoenix_kit_doc_templates_type_uuid_fkey",
         "ALTER TABLE #{p}phoenix_kit_doc_templates ADD CONSTRAINT phoenix_kit_doc_templates_type_uuid_fkey FOREIGN KEY (type_uuid) REFERENCES #{p}phoenix_kit_doc_types(uuid) ON DELETE SET NULL"
       ),
-      guarded_constraint(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_doc_types",
         "phoenix_kit_doc_types_category_uuid_fkey",
@@ -424,26 +401,6 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
       "CREATE INDEX IF NOT EXISTS phoenix_kit_doc_types_category_uuid_position_index ON #{p}phoenix_kit_doc_types USING btree (category_uuid, \"position\")",
       "CREATE INDEX IF NOT EXISTS phoenix_kit_doc_types_status_index ON #{p}phoenix_kit_doc_types USING btree (status)"
     ]
-  end
-
-  defp guarded_constraint(prefix, table, constraint_name, add_sql) do
-    """
-    DO $$
-    BEGIN
-      IF NOT EXISTS (
-        SELECT 1
-        FROM pg_constraint c
-        JOIN pg_class t ON t.oid = c.conrelid
-        JOIN pg_namespace n ON n.oid = t.relnamespace
-        WHERE c.conname = '#{constraint_name}'
-          AND t.relname = '#{table}'
-          AND n.nspname = '#{prefix}'
-      ) THEN
-        #{add_sql};
-      END IF;
-    END
-    $$
-    """
   end
 
   defp v1_project_link(p) do
@@ -545,22 +502,6 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
     execute("COMMENT ON COLUMN #{p}phoenix_kit_doc_templates.category_uuid IS '#{note}'")
 
     execute("COMMENT ON COLUMN #{p}phoenix_kit_doc_templates.type_uuid IS '#{note}'")
-  end
-
-  defp validated_prefix(opts) do
-    prefix =
-      case opts do
-        opts when is_list(opts) -> Keyword.get(opts, :prefix) || "public"
-        %{prefix: prefix} when is_binary(prefix) -> prefix
-        _ -> "public"
-      end
-
-    # Interpolated into DDL — same guard the projects chain uses.
-    unless prefix =~ ~r/^[a-zA-Z_][a-zA-Z0-9_]*$/ do
-      raise ArgumentError, "invalid schema prefix: #{inspect(prefix)}"
-    end
-
-    prefix
   end
 
   defp prefix_str(prefix), do: "#{prefix}."
