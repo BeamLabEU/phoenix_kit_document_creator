@@ -140,6 +140,12 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLiveTest do
       state = :sys.get_state(view.pid).socket.assigns
       assert state.browser_open == true
       assert state.browser_field == "templates_path"
+
+      assert has_element?(
+               view,
+               ~s(dialog#folder-browser-modal[data-show="true"][data-close-event="browser_close"])
+             )
+
       # `browser_loading` flips true on click then false when the
       # spawned `:load_drive_folders` task completes. Asserting
       # `loading == true` is racy because the spawned task can

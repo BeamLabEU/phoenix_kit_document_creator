@@ -122,4 +122,13 @@ defmodule PhoenixKitDocumentCreator.Web.ProjectDocumentsLiveTest do
     render_click(view, "detach", %{"document_uuid" => "not-a-uuid"})
     assert render(view) =~ "Documents"
   end
+
+  test "the attach picker is named by its own label, not a label inside a label", %{conn: conn} do
+    doc_fixture()
+    view = mount_tab(conn, project_fixture())
+
+    assert has_element?(view, "label[for=project-documents-attach]", "Attach an existing")
+    assert has_element?(view, "select#project-documents-attach[name=document_uuid]")
+    refute has_element?(view, "label label")
+  end
 end

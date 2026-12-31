@@ -140,14 +140,16 @@ defmodule PhoenixKitDocumentCreator.Web.ProjectDocumentsLive do
         phx-submit="attach"
         class="flex items-end gap-2"
       >
-        <label class="fieldset flex-1 max-w-md">
-          <span class="fieldset-legend text-xs opacity-70 mb-1">Attach an existing document</span>
+        <div class="fieldset flex-1 max-w-md">
+          <label for="project-documents-attach" class="fieldset-legend text-xs opacity-70 mb-1">
+            Attach an existing document
+          </label>
           <label class="select select-sm">
-            <select name="document_uuid">
+            <select id="project-documents-attach" name="document_uuid">
               <option :for={doc <- @unlinked} value={doc["uuid"]}>{doc["name"]}</option>
             </select>
           </label>
-        </label>
+        </div>
         <button type="submit" class="btn btn-primary btn-sm">Attach</button>
       </form>
     </div>

@@ -14,7 +14,7 @@ msgid "Document Creator"
 msgstr "Создание документов"
 
 #: lib/phoenix_kit_document_creator.ex:219
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1209
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1213
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:527
 #, elixir-autogen
 msgid "Documents"
@@ -22,7 +22,7 @@ msgstr "Документы"
 
 #: lib/phoenix_kit_document_creator.ex:218
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:120
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1209
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1213
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:502
 #, elixir-autogen
 msgid "Templates"
@@ -34,7 +34,7 @@ msgid "Document Creator Settings"
 msgstr "Настройки создания документов"
 
 ## Section headings
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1170
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1174
 #, elixir-autogen
 msgid "Google Account Not Connected"
 msgstr "Аккаунт Google не подключён"
@@ -56,23 +56,23 @@ msgstr "Папки Drive"
 msgid "Select Folder"
 msgstr "Выбрать папку"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1546
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1550
 #, elixir-autogen
 msgid "Resolve Unfiled Item"
 msgstr "Обработать неразложенный файл"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:49
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:50
 #, elixir-autogen
 msgid "Create New Document"
 msgstr "Создать новый документ"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:105
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:106
 #, elixir-autogen
 msgid "Fill Template Variables"
 msgstr "Заполнить переменные шаблона"
 
 ## Help & descriptive text
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:50
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:51
 #, elixir-autogen
 msgid "Start blank or choose a template."
 msgstr "Начните с пустого документа или выберите шаблон."
@@ -129,63 +129,63 @@ msgstr "Просмотреть Google Drive — корень"
 msgid "Browse Google Drive — %{path}"
 msgstr "Просмотреть Google Drive — %{path}"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1550
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1554
 #, elixir-autogen
 msgid "Choose how %{name} should be handled."
 msgstr "Выберите, как обработать %{name}."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1554
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1558
 #, elixir-autogen
 msgid "Saved location:"
 msgstr "Сохранённое расположение:"
 
 ## Action buttons
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1187
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1191
 #, elixir-autogen
 msgid "Go to Settings"
 msgstr "Перейти в настройки"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1230
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1259
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1234
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1263
 #, elixir-autogen
 msgid "Open Folder"
 msgstr "Открыть папку"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1201
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1205
 #, elixir-autogen
 msgid "New Template"
 msgstr "Новый шаблон"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1201
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1205
 #, elixir-autogen
 msgid "New Document"
 msgstr "Новый документ"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:165
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:166
 #, elixir-autogen
 msgid "Create Document"
 msgstr "Создать документ"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:60
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:61
 #, elixir-autogen
 msgid "Blank Document"
 msgstr "Пустой документ"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:64
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:65
 #, elixir-autogen
 msgid "or from template"
 msgstr "или из шаблона"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:119
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:120
 #, elixir-autogen
 msgid "Document Name"
 msgstr "Название документа"
 
 #: lib/phoenix_kit_document_creator/web/category_form_live.ex:204
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:93
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:157
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1561
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1701
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:94
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:158
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1565
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1705
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:688
 #: lib/phoenix_kit_document_creator/web/preset_form_live.ex:353
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:254
@@ -193,8 +193,8 @@ msgstr "Название документа"
 msgid "Cancel"
 msgstr "Отмена"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1967
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2113
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1971
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2117
 #, elixir-autogen
 msgid "View"
 msgstr "Просмотр"
@@ -202,30 +202,30 @@ msgstr "Просмотр"
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:570
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:605
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:645
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1975
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2121
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2316
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1979
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2125
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2320
 #, elixir-autogen
 msgid "Edit"
 msgstr "Редактировать"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1984
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2130
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1988
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2134
 #, elixir-autogen
 msgid "Export PDF"
 msgstr "Экспорт PDF"
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:581
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:616
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2000
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2146
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2004
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2150
 #, elixir-autogen
 msgid "Restore"
 msgstr "Восстановить"
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:656
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2009
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2155
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2013
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2159
 #, elixir-autogen
 msgid "Delete"
 msgstr "Удалить"
@@ -240,47 +240,47 @@ msgstr "Сохранить настройки папок"
 msgid "Select Current Folder"
 msgstr "Выбрать текущую папку"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1571
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1575
 #, elixir-autogen
 msgid "Set This As Correct Location"
 msgstr "Назначить это правильным расположением"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1581
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1585
 #, elixir-autogen
 msgid "Move To Documents"
 msgstr "Переместить в документы"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1591
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1595
 #, elixir-autogen
 msgid "Move To Templates"
 msgstr "Переместить в шаблоны"
 
 ## Loading / progress states
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1218
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1252
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1989
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2135
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1222
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1256
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1993
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2139
 #, elixir-autogen
 msgid "Refreshing…"
 msgstr "Обновление…"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:57
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:162
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:165
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1204
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:58
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:163
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:166
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1208
 #, elixir-autogen
 msgid "Creating…"
 msgstr "Создание…"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1204
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1208
 #, elixir-autogen
 msgid "Opening…"
 msgstr "Открытие…"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1569
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1579
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1589
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1707
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1573
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1583
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1593
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1711
 #, elixir-autogen
 msgid "Working…"
 msgstr "Выполняется…"
@@ -301,55 +301,55 @@ msgstr "Загрузка…"
 msgid "Saving…"
 msgstr "Сохранение…"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1982
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2128
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1986
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2132
 #, elixir-autogen
 msgid "Exporting…"
 msgstr "Экспорт…"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1998
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2144
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2002
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2148
 #, elixir-autogen
 msgid "Restoring…"
 msgstr "Восстановление…"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2007
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2153
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2011
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2157
 #, elixir-autogen
 msgid "Deleting…"
 msgstr "Удаление…"
 
 ## Table headers / form labels
 #: lib/phoenix_kit_document_creator/web/category_form_live.ex:182
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1455
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2019
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1459
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2023
 #: lib/phoenix_kit_document_creator/web/preset_form_live.ex:251
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:216
 #, elixir-autogen
 msgid "Name"
 msgstr "Название"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1456
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2031
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1460
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2035
 #, elixir-autogen
 msgid "Modified"
 msgstr "Изменён"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1457
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1960
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2034
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2106
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1461
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1964
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2038
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2110
 #, elixir-autogen
 msgid "Actions"
 msgstr "Действия"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2022
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2026
 #, elixir-autogen
 msgid "Status"
 msgstr "Статус"
 
 #: lib/phoenix_kit_document_creator.ex:220
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2025
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2029
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:552
 #, elixir-autogen
 msgid "Deleted"
@@ -373,7 +373,7 @@ msgstr "удалённые"
 
 ## Status badges
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:545
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1281
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1285
 #, elixir-autogen
 msgid "Active"
 msgstr "Активные"
@@ -381,40 +381,40 @@ msgstr "Активные"
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:554
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:575
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:610
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1282
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1286
 #, elixir-autogen
 msgid "Trash"
 msgstr "Корзина"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1911
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2074
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1915
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2078
 #, elixir-autogen
 msgid "lost"
 msgstr "потерян"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1925
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2090
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1929
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2094
 #, elixir-autogen
 msgid "unfiled"
 msgstr "не разложен"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2168
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2169
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2172
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2173
 #, elixir-autogen
 msgid "root"
 msgstr "корень"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1839
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1843
 #, elixir-autogen
 msgid "Trash is empty"
 msgstr "Корзина пуста"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1842
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1846
 #, elixir-autogen
 msgid "No files yet"
 msgstr "Файлов пока нет"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1909
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1913
 #, elixir-autogen
 msgid "File not found in Google Drive"
 msgstr "Файл не найден в Google Drive"
@@ -426,40 +426,40 @@ msgid "Untitled Template"
 msgstr "Шаблон без названия"
 
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:546
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:659
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:663
 #, elixir-autogen
 msgid "Untitled Document"
 msgstr "Документ без названия"
 
 ## Flash messages
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1106
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1117
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1110
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1121
 #, elixir-autogen
 msgid "Moved to deleted folder"
 msgstr "Перемещено в папку удалённых"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1128
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1139
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1132
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1143
 #, elixir-autogen
 msgid "Restored"
 msgstr "Восстановлено"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2172
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2176
 #, elixir-autogen
 msgid "Moved to templates"
 msgstr "Перемещено в шаблоны"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2173
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2177
 #, elixir-autogen
 msgid "Moved to documents"
 msgstr "Перемещено в документы"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2174
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2178
 #, elixir-autogen
 msgid "Saved current location"
 msgstr "Текущее расположение сохранено"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2175
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2179
 #, elixir-autogen
 msgid "Updated"
 msgstr "Обновлено"
@@ -480,37 +480,37 @@ msgstr "Настройки папок сохранены"
 msgid "Failed to create template. Please try again."
 msgstr "Не удалось создать шаблон. Попробуйте ещё раз."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2702
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2706
 #, elixir-autogen
 msgid "Failed to update template language."
 msgstr "Не удалось обновить язык шаблона."
 
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:553
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:674
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:714
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1072
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:678
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:718
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1076
 #, elixir-autogen
 msgid "Failed to create document. Please try again."
 msgstr "Не удалось создать документ. Попробуйте ещё раз."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:780
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:784
 #, elixir-autogen
 msgid "Action failed. Please try again."
 msgstr "Не удалось выполнить действие. Попробуйте ещё раз."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:949
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:953
 #, elixir-autogen
 msgid "PDF export failed. Please try again."
 msgstr "Не удалось экспортировать PDF. Попробуйте ещё раз."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1107
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1118
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1111
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1122
 #, elixir-autogen
 msgid "Delete failed. Please try again."
 msgstr "Не удалось удалить. Попробуйте ещё раз."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1129
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1140
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1133
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1144
 #, elixir-autogen
 msgid "Restore failed. Please try again."
 msgstr "Не удалось восстановить. Попробуйте ещё раз."
@@ -695,8 +695,8 @@ msgstr "Вы уверены? Это действие нельзя отменит
 msgid "Categories"
 msgstr "Категории"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2249
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2336
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2253
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2340
 #: lib/phoenix_kit_document_creator/web/preset_form_live.ex:243
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:239
 #, elixir-autogen, elixir-format
@@ -724,12 +724,12 @@ msgstr "Категория сохранена."
 msgid "Category trashed. Its types and templates have also been moved to trash."
 msgstr "Категория перемещена в корзину. Её типы и шаблоны также перемещены в корзину."
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:190
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:191
 #, elixir-autogen, elixir-format
 msgid "Choose image"
 msgstr "Выбрать изображение"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:216
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:217
 #, elixir-autogen, elixir-format
 msgid "Choose images"
 msgstr "Выбрать изображения"
@@ -771,7 +771,7 @@ msgstr "Не удалось переместить категорию в кор�
 msgid "Could not trash type."
 msgstr "Не удалось переместить тип в корзину."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2722
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2726
 #, elixir-autogen, elixir-format
 msgid "Could not update category"
 msgstr "Не удалось обновить категорию"
@@ -823,13 +823,13 @@ msgstr "Существующие папки найдены по текущему
 msgid "Failed to insert images into document"
 msgstr "Не удалось вставить изображения в документ"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:650
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:654
 #, elixir-autogen, elixir-format
 msgid "Failed to save variable configuration. Please try again."
 msgstr "Не удалось сохранить конфигурацию переменных. Попробуйте ещё раз."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1922
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2085
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1926
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2089
 #, elixir-autogen, elixir-format
 msgid "File exists in Drive but is outside the configured Document Creator folders"
 msgstr "Файл существует на Диске, но находится за пределами настроенных папок конструктора документов"
@@ -906,7 +906,7 @@ msgid "No categories yet."
 msgstr "Категорий пока нет."
 
 #: lib/phoenix_kit_document_creator/taxonomy.ex:1133
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2337
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2341
 #, elixir-autogen, elixir-format
 msgid "No category"
 msgstr "Без категории"
@@ -923,7 +923,7 @@ msgstr "Нет типов в корзине."
 
 #: lib/phoenix_kit_document_creator/taxonomy.ex:1148
 #: lib/phoenix_kit_document_creator/taxonomy.ex:1155
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2366
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2370
 #, elixir-autogen, elixir-format
 msgid "No type"
 msgstr "Без типа"
@@ -938,7 +938,7 @@ msgstr "Типов пока нет."
 msgid "None"
 msgstr "Нет"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:936
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:940
 #, elixir-autogen, elixir-format
 msgid "PDF is too large to download directly. Please export from Google Docs instead."
 msgstr "PDF слишком большой для прямой загрузки. Пожалуйста, экспортируйте из Google Docs."
@@ -965,7 +965,7 @@ msgid "Root folder"
 msgstr "Корневая папка"
 
 #: lib/phoenix_kit_document_creator/web/category_form_live.ex:211
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1709
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1713
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:639
 #: lib/phoenix_kit_document_creator/web/preset_form_live.ex:351
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:261
@@ -1003,13 +1003,13 @@ msgstr "Пропустить"
 msgid "Space"
 msgstr "Пробел"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1172
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1176
 #, elixir-autogen, elixir-format
 msgid "The Document Creator uses Google Docs for editing and Google Drive for storage. Connect a Google account in Settings to get started."
 msgstr "Конструктор документов использует Google Docs для редактирования и Google Диск для хранения. Подключите аккаунт Google в Настройках для начала работы."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2263
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2365
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2267
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2369
 #, elixir-autogen, elixir-format
 msgid "Type"
 msgstr "Тип"
@@ -1040,7 +1040,7 @@ msgstr "Тип перемещён в корзину. Его шаблоны та�
 msgid "Types"
 msgstr "Типы"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:192
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:193
 #, elixir-autogen, elixir-format
 msgid "selected"
 msgstr "выбрано"
@@ -1055,7 +1055,7 @@ msgstr "Не удалось изменить порядок категорий."
 msgid "Could not reorder types."
 msgstr "Не удалось изменить порядок типов."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2726
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2730
 #, elixir-autogen, elixir-format
 msgid "Could not update type"
 msgstr "Не удалось обновить тип"
@@ -1181,7 +1181,7 @@ msgid "Reset"
 msgstr "Сбросить"
 
 #: lib/phoenix_kit_document_creator/web/components/image_picker.ex:163
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1365
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1369
 #, elixir-autogen, elixir-format
 msgid "Search by name…"
 msgstr "Поиск по имени…"
@@ -1230,7 +1230,7 @@ msgstr[0] "%{count} файл"
 msgstr[1] "%{count} файла"
 msgstr[2] "%{count} файлов"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2371
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2375
 #, elixir-autogen, elixir-format
 msgid "(deleted type)"
 msgstr "(удалённый тип)"
@@ -1240,27 +1240,27 @@ msgstr "(удалённый тип)"
 msgid "(missing or trashed template)"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1370
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1374
 #, elixir-autogen, elixir-format
 msgid "All Categories"
 msgstr "Все категории"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1387
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1391
 #, elixir-autogen, elixir-format
 msgid "All Languages"
 msgstr "Все языки"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1398
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1402
 #, elixir-autogen, elixir-format
 msgid "All Statuses"
 msgstr "Все статусы"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1378
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1382
 #, elixir-autogen, elixir-format
 msgid "All Types"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1650
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1654
 #, elixir-autogen, elixir-format
 msgid "Categories & groups"
 msgstr "Категории и группы"
@@ -1275,7 +1275,7 @@ msgstr ""
 msgid "Could not add the standard groups."
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2777
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2781
 #, elixir-autogen, elixir-format
 msgid "Could not update template categories"
 msgstr "Не удалось обновить категории шаблона"
@@ -1285,22 +1285,22 @@ msgstr "Не удалось обновить категории шаблона"
 msgid "Create the standard groups (Hinnapakkumine … Hooldusjuhend) in this category, in order? Existing groups with these names are only repositioned."
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2028
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2032
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr "Создан"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1952
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1956
 #, elixir-autogen, elixir-format
 msgid "Created:"
 msgstr "Создан:"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1611
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1615
 #, elixir-autogen, elixir-format
 msgid "Edit template"
 msgstr "Редактировать шаблон"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2314
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2318
 #, elixir-autogen, elixir-format
 msgid "Edit template (categories, groups, language)"
 msgstr "Редактировать шаблон (категории, группы, язык)"
@@ -1315,17 +1315,17 @@ msgstr "Не удалось прочитать Google-документ"
 msgid "Failed to refresh the thumbnail. Please try again."
 msgstr "Не удалось обновить эскиз. Попробуйте ещё раз."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1329
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1333
 #, elixir-autogen, elixir-format
 msgid "Filters"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1683
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1687
 #, elixir-autogen, elixir-format
 msgid "Group"
 msgstr "Группа"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1329
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1333
 #, elixir-autogen, elixir-format
 msgid "Hide Filters"
 msgstr ""
@@ -1335,50 +1335,50 @@ msgstr ""
 msgid "Include annotations"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1619
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1623
 #, elixir-autogen, elixir-format
 msgid "Language"
 msgstr "Язык"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1403
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1407
 #, elixir-autogen, elixir-format
 msgid "Lost"
 msgstr "Потерян"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1653
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1657
 #, elixir-autogen, elixir-format
 msgid "No categories yet"
 msgstr "Категорий пока нет"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1684
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1688
 #, elixir-autogen, elixir-format
 msgid "No group"
 msgstr "Без группы"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1625
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2299
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1629
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2303
 #, elixir-autogen, elixir-format
 msgid "No language"
 msgstr "Без языка"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2398
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2402
 #, elixir-autogen, elixir-format
 msgid "Not categorized"
 msgstr "Без категорий"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1400
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1404
 #, elixir-autogen, elixir-format
 msgid "Published"
 msgstr ""
 
 ## Loading / progress states
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1254
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1258
 #, elixir-autogen, elixir-format
 msgid "Refresh"
 msgstr "Обновить"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1991
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2137
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1995
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2141
 #, elixir-autogen, elixir-format
 msgid "Refresh thumbnail"
 msgstr "Обновить эскиз"
@@ -1398,43 +1398,43 @@ msgstr ""
 msgid "Standard groups added in order."
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2256
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2260
 #, elixir-autogen, elixir-format
 msgid "This category was deleted"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2270
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2274
 #, elixir-autogen, elixir-format
 msgid "This type was deleted"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1406
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1410
 #, elixir-autogen, elixir-format
 msgid "Unfiled"
 msgstr "Не разложен"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1949
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1953
 #, elixir-autogen, elixir-format
 msgid "Updated:"
 msgstr "Изменён:"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2258
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2403
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2262
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2407
 #, elixir-autogen, elixir-format
 msgid "deleted category"
 msgstr "удалённая категория"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2272
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2276
 #, elixir-autogen, elixir-format
 msgid "deleted type"
 msgstr "удалённый тип"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2653
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2657
 #, elixir-autogen, elixir-format
 msgid "unknown"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2344
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2348
 #, elixir-autogen, elixir-format
 msgid "— deleted category —"
 msgstr "— удалённая категория —"

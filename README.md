@@ -70,7 +70,7 @@ alias PhoenixKitDocumentCreator.TemporaryFiles
 ### Prerequisites
 
 - **Google Cloud project** — with Docs API and Drive API enabled
-- **PhoenixKit >= 3.14.1, < 4.0.0** — provides the Module behaviour, Settings API, Integrations, and admin layout
+- **PhoenixKit >= 3.15.0, < 4.0.0** — provides the Module behaviour, Settings API, Integrations, and admin layout
 
 ## Architecture
 

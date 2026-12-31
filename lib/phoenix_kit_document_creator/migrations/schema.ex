@@ -50,10 +50,9 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
   alias PhoenixKit.Migrations.ModuleChain
 
   @current_version 3
-  @marker_prefix "dcr_schema:"
   @version_table "phoenix_kit_doc_documents"
   # A namespaced marker; a table without one (or with a foreign comment) reads 0.
-  @marker [marker_prefix: @marker_prefix]
+  @marker [marker_prefix: "dcr_schema:"]
 
   @spec current_version() :: pos_integer()
   def current_version, do: @current_version
@@ -69,6 +68,7 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
   Read through core's `PhoenixKit.Migrations.ModuleChain`: a catalog that
   cannot be read raises, never answers `0`.
   """
+  @spec migrated_version_runtime(keyword() | map()) :: non_neg_integer()
   def migrated_version_runtime(opts \\ []),
     do: ModuleChain.migrated_version_runtime(@version_table, opts, @marker)
 
@@ -82,9 +82,7 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
     v2_template_taxonomy(p)
     v2_deprecate_legacy_template_columns(p)
 
-    execute(
-      "COMMENT ON TABLE #{p}phoenix_kit_doc_documents IS '#{@marker_prefix}#{@current_version}'"
-    )
+    record_version(prefix, @current_version)
   end
 
   @doc """
@@ -96,7 +94,7 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
   untouched. The `DROP TABLE` runs first so a failure never strands a
   "marker present, table gone" state.
 
-  ⚠️ **Rolling back past V2 destroys all multi-category data.** `down(target: 1)`
+  ⚠️ **Rolling back past V2 destroys all multi-category data.** `down(version: 1)`
   drops `phoenix_kit_doc_template_taxonomy` — the source of truth for template
   memberships. Only the V1 legacy mirror (`templates.category_uuid`/`type_uuid`,
   a single binding per template) survives; every membership a template held
@@ -124,7 +122,7 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
     end
 
     if target > 0 do
-      execute("COMMENT ON TABLE #{p}phoenix_kit_doc_documents IS '#{@marker_prefix}#{target}'")
+      record_version(prefix, target)
     else
       execute("COMMENT ON TABLE #{p}phoenix_kit_doc_documents IS NULL")
     end
@@ -502,6 +500,11 @@ defmodule PhoenixKitDocumentCreator.Migrations.Schema do
     execute("COMMENT ON COLUMN #{p}phoenix_kit_doc_templates.category_uuid IS '#{note}'")
 
     execute("COMMENT ON COLUMN #{p}phoenix_kit_doc_templates.type_uuid IS '#{note}'")
+  end
+
+  # The statement `migrated_version_runtime/1` reads back, in the same format.
+  defp record_version(prefix, version) do
+    execute(ModuleChain.version_comment(@version_table, version, [prefix: prefix] ++ @marker))
   end
 
   defp prefix_str(prefix), do: "#{prefix}."

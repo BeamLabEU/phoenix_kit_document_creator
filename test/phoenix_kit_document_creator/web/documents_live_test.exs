@@ -247,6 +247,8 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLiveTest do
       render_click(view, "modal_back")
       state = :sys.get_state(view.pid).socket.assigns
       assert state.modal_step == "choose"
+      # What was typed is gone, so the dialog's close guard forgets it.
+      assert_push_event(view, "pk:dialog-saved", %{id: "create-document-modal"})
 
       render_click(view, "modal_close")
       assert :sys.get_state(view.pid).socket.assigns.modal_open == false

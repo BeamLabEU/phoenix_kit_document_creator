@@ -8,7 +8,7 @@ defmodule PhoenixKitDocumentCreator do
 
   ## Installation
 
-  Add the Hex dependency to a host running PhoenixKit 3.14.1 or later
+  Add the Hex dependency to a host running PhoenixKit 3.15.0 or later
   in the 3.x series.
 
       {:phoenix_kit_document_creator, "~> 0.12"}

@@ -54,7 +54,30 @@ defmodule PhoenixKitDocumentCreator.Web.Components.CreateDocumentModalTest do
           step: "choose"
         )
 
-      refute html =~ "modal-open"
+      refute html =~ "<dialog"
+      refute html =~ "modal_create_blank"
+    end
+  end
+
+  describe "the dialog" do
+    for step <- ["choose", "variables"] do
+      test "closes with modal_close and is named by the heading of the #{step} step" do
+        dialog =
+          (&CreateDocumentModal.modal/1)
+          |> render_component(
+            open: true,
+            templates: [],
+            step: unquote(step),
+            selected_template: %{"id" => "tpl-1", "name" => "T"},
+            variables: []
+          )
+          |> LazyHTML.from_fragment()
+          |> LazyHTML.query("dialog#create-document-modal")
+
+        assert LazyHTML.attribute(dialog, "data-close-event") == ["modal_close"]
+        assert [title_id] = LazyHTML.attribute(dialog, "aria-labelledby")
+        assert dialog |> LazyHTML.query("h3##{title_id}") |> Enum.count() == 1
+      end
     end
   end
 

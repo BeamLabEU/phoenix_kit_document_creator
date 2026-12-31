@@ -88,12 +88,12 @@ defmodule PhoenixKitDocumentCreator.MixProject do
     [
       # PhoenixKit provides the Module behaviour and Settings API — and, since
       # the `put_slug/3` adoption, the slug changeset glue as well.
-      # Floor 3.14.1, the core this module is built and tested against.
-      # `Languages.display_name/2` (the template language menus) and
-      # `PhoenixKitWeb.PageHeading` (the edit pages' header), both called
-      # directly, are there since 3.12.0. Ceiling open through every core
-      # 3.x (see test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.14.1 and < 4.0.0"),
+      # Floor 3.15.0, the first core with `PhoenixKit.Migrations.ModuleChain`
+      # (the migration chain), `PhoenixKit.Utils.Date.strftime/2`,
+      # `<.drag_handle>` and `<.draggable_list>`'s `:empty` slot, all used
+      # directly. Ceiling open through every core 3.x (see
+      # test/core_pin_conformance_test.exs).
+      pk_dep(:phoenix_kit, ">= 3.15.0 and < 4.0.0"),
 
       # Test-only: the project link's foreign key and the tests that link a
       # document to a project need Projects' tables, which its own chain

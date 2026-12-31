@@ -14,7 +14,7 @@ msgid "Document Creator"
 msgstr "Dokumentide loomine"
 
 #: lib/phoenix_kit_document_creator.ex:219
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1209
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1213
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:527
 #, elixir-autogen
 msgid "Documents"
@@ -22,7 +22,7 @@ msgstr "Dokumendid"
 
 #: lib/phoenix_kit_document_creator.ex:218
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:120
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1209
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1213
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:502
 #, elixir-autogen
 msgid "Templates"
@@ -34,7 +34,7 @@ msgid "Document Creator Settings"
 msgstr "Dokumentide loomise seaded"
 
 ## Section headings
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1170
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1174
 #, elixir-autogen
 msgid "Google Account Not Connected"
 msgstr "Google'i konto pole ühendatud"
@@ -56,23 +56,23 @@ msgstr "Drive'i kaustad"
 msgid "Select Folder"
 msgstr "Vali kaust"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1546
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1550
 #, elixir-autogen
 msgid "Resolve Unfiled Item"
 msgstr "Lahenda paigutamata fail"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:49
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:50
 #, elixir-autogen
 msgid "Create New Document"
 msgstr "Loo uus dokument"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:105
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:106
 #, elixir-autogen
 msgid "Fill Template Variables"
 msgstr "Täida malli muutujad"
 
 ## Help & descriptive text
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:50
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:51
 #, elixir-autogen
 msgid "Start blank or choose a template."
 msgstr "Alusta tühjalt või vali mall."
@@ -129,63 +129,63 @@ msgstr "Sirvi Google Drive'i — juur"
 msgid "Browse Google Drive — %{path}"
 msgstr "Sirvi Google Drive'i — %{path}"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1550
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1554
 #, elixir-autogen
 msgid "Choose how %{name} should be handled."
 msgstr "Vali, kuidas käsitleda elementi %{name}."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1554
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1558
 #, elixir-autogen
 msgid "Saved location:"
 msgstr "Salvestatud asukoht:"
 
 ## Action buttons
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1187
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1191
 #, elixir-autogen
 msgid "Go to Settings"
 msgstr "Mine seadetesse"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1230
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1259
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1234
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1263
 #, elixir-autogen
 msgid "Open Folder"
 msgstr "Ava kaust"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1201
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1205
 #, elixir-autogen
 msgid "New Template"
 msgstr "Uus mall"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1201
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1205
 #, elixir-autogen
 msgid "New Document"
 msgstr "Uus dokument"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:165
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:166
 #, elixir-autogen
 msgid "Create Document"
 msgstr "Loo dokument"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:60
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:61
 #, elixir-autogen
 msgid "Blank Document"
 msgstr "Tühi dokument"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:64
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:65
 #, elixir-autogen
 msgid "or from template"
 msgstr "või mallist"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:119
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:120
 #, elixir-autogen
 msgid "Document Name"
 msgstr "Dokumendi nimi"
 
 #: lib/phoenix_kit_document_creator/web/category_form_live.ex:204
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:93
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:157
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1561
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1701
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:94
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:158
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1565
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1705
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:688
 #: lib/phoenix_kit_document_creator/web/preset_form_live.ex:353
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:254
@@ -193,8 +193,8 @@ msgstr "Dokumendi nimi"
 msgid "Cancel"
 msgstr "Tühista"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1967
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2113
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1971
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2117
 #, elixir-autogen
 msgid "View"
 msgstr "Vaata"
@@ -202,30 +202,30 @@ msgstr "Vaata"
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:570
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:605
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:645
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1975
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2121
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2316
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1979
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2125
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2320
 #, elixir-autogen
 msgid "Edit"
 msgstr "Muuda"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1984
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2130
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1988
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2134
 #, elixir-autogen
 msgid "Export PDF"
 msgstr "Ekspordi PDF"
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:581
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:616
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2000
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2146
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2004
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2150
 #, elixir-autogen
 msgid "Restore"
 msgstr "Taasta"
 
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:656
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2009
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2155
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2013
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2159
 #, elixir-autogen
 msgid "Delete"
 msgstr "Kustuta"
@@ -240,47 +240,47 @@ msgstr "Salvesta kaustade seaded"
 msgid "Select Current Folder"
 msgstr "Vali praegune kaust"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1571
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1575
 #, elixir-autogen
 msgid "Set This As Correct Location"
 msgstr "Määra see õigeks asukohaks"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1581
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1585
 #, elixir-autogen
 msgid "Move To Documents"
 msgstr "Liiguta dokumentidesse"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1591
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1595
 #, elixir-autogen
 msgid "Move To Templates"
 msgstr "Liiguta mallidesse"
 
 ## Loading / progress states
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1218
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1252
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1989
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2135
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1222
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1256
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1993
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2139
 #, elixir-autogen
 msgid "Refreshing…"
 msgstr "Värskendamine…"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:57
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:162
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:165
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1204
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:58
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:163
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:166
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1208
 #, elixir-autogen
 msgid "Creating…"
 msgstr "Loomine…"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1204
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1208
 #, elixir-autogen
 msgid "Opening…"
 msgstr "Avamine…"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1569
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1579
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1589
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1707
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1573
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1583
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1593
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1711
 #, elixir-autogen
 msgid "Working…"
 msgstr "Töötlen…"
@@ -301,55 +301,55 @@ msgstr "Laadimine…"
 msgid "Saving…"
 msgstr "Salvestamine…"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1982
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2128
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1986
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2132
 #, elixir-autogen
 msgid "Exporting…"
 msgstr "Eksportimine…"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1998
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2144
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2002
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2148
 #, elixir-autogen
 msgid "Restoring…"
 msgstr "Taastamine…"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2007
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2153
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2011
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2157
 #, elixir-autogen
 msgid "Deleting…"
 msgstr "Kustutamine…"
 
 ## Table headers / form labels
 #: lib/phoenix_kit_document_creator/web/category_form_live.ex:182
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1455
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2019
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1459
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2023
 #: lib/phoenix_kit_document_creator/web/preset_form_live.ex:251
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:216
 #, elixir-autogen
 msgid "Name"
 msgstr "Nimi"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1456
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2031
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1460
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2035
 #, elixir-autogen
 msgid "Modified"
 msgstr "Muudetud"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1457
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1960
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2034
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2106
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1461
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1964
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2038
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2110
 #, elixir-autogen
 msgid "Actions"
 msgstr "Toimingud"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2022
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2026
 #, elixir-autogen
 msgid "Status"
 msgstr "Olek"
 
 #: lib/phoenix_kit_document_creator.ex:220
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2025
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2029
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:552
 #, elixir-autogen
 msgid "Deleted"
@@ -373,7 +373,7 @@ msgstr "kustutatud"
 
 ## Status badges
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:545
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1281
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1285
 #, elixir-autogen
 msgid "Active"
 msgstr "Aktiivsed"
@@ -381,40 +381,40 @@ msgstr "Aktiivsed"
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:554
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:575
 #: lib/phoenix_kit_document_creator/web/categories_live.ex:610
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1282
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1286
 #, elixir-autogen
 msgid "Trash"
 msgstr "Prügikast"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1911
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2074
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1915
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2078
 #, elixir-autogen
 msgid "lost"
 msgstr "kadunud"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1925
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2090
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1929
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2094
 #, elixir-autogen
 msgid "unfiled"
 msgstr "paigutamata"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2168
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2169
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2172
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2173
 #, elixir-autogen
 msgid "root"
 msgstr "juur"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1839
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1843
 #, elixir-autogen
 msgid "Trash is empty"
 msgstr "Prügikast on tühi"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1842
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1846
 #, elixir-autogen
 msgid "No files yet"
 msgstr "Faile veel pole"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1909
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1913
 #, elixir-autogen
 msgid "File not found in Google Drive"
 msgstr "Faili ei leitud Google Drive'is"
@@ -426,40 +426,40 @@ msgid "Untitled Template"
 msgstr "Nimetu mall"
 
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:546
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:659
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:663
 #, elixir-autogen
 msgid "Untitled Document"
 msgstr "Nimetu dokument"
 
 ## Flash messages
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1106
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1117
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1110
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1121
 #, elixir-autogen
 msgid "Moved to deleted folder"
 msgstr "Liigutatud kustutatud kausta"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1128
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1139
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1132
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1143
 #, elixir-autogen
 msgid "Restored"
 msgstr "Taastatud"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2172
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2176
 #, elixir-autogen
 msgid "Moved to templates"
 msgstr "Liigutatud mallidesse"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2173
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2177
 #, elixir-autogen
 msgid "Moved to documents"
 msgstr "Liigutatud dokumentidesse"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2174
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2178
 #, elixir-autogen
 msgid "Saved current location"
 msgstr "Praegune asukoht salvestatud"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2175
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2179
 #, elixir-autogen
 msgid "Updated"
 msgstr "Uuendatud"
@@ -480,37 +480,37 @@ msgstr "Kaustade seaded salvestatud"
 msgid "Failed to create template. Please try again."
 msgstr "Malli loomine ebaõnnestus. Palun proovi uuesti."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2702
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2706
 #, elixir-autogen
 msgid "Failed to update template language."
 msgstr "Malli keele uuendamine ebaõnnestus."
 
 #: lib/phoenix_kit_document_creator/web/documents_live.ex:553
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:674
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:714
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1072
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:678
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:718
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1076
 #, elixir-autogen
 msgid "Failed to create document. Please try again."
 msgstr "Dokumendi loomine ebaõnnestus. Palun proovi uuesti."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:780
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:784
 #, elixir-autogen
 msgid "Action failed. Please try again."
 msgstr "Toiming ebaõnnestus. Palun proovi uuesti."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:949
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:953
 #, elixir-autogen
 msgid "PDF export failed. Please try again."
 msgstr "PDF-i eksport ebaõnnestus. Palun proovi uuesti."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1107
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1118
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1111
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1122
 #, elixir-autogen
 msgid "Delete failed. Please try again."
 msgstr "Kustutamine ebaõnnestus. Palun proovi uuesti."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1129
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1140
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1133
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1144
 #, elixir-autogen
 msgid "Restore failed. Please try again."
 msgstr "Taastamine ebaõnnestus. Palun proovi uuesti."
@@ -695,8 +695,8 @@ msgstr "Oled kindel? Seda ei saa tagasi võtta."
 msgid "Categories"
 msgstr "Kategooriad"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2249
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2336
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2253
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2340
 #: lib/phoenix_kit_document_creator/web/preset_form_live.ex:243
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:239
 #, elixir-autogen, elixir-format
@@ -724,12 +724,12 @@ msgstr "Kategooria salvestati."
 msgid "Category trashed. Its types and templates have also been moved to trash."
 msgstr "Kategooria liigutati prügikasti. Selle tüübid ja mallid liigutati samuti prügikasti."
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:190
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:191
 #, elixir-autogen, elixir-format
 msgid "Choose image"
 msgstr "Vali pilt"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:216
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:217
 #, elixir-autogen, elixir-format
 msgid "Choose images"
 msgstr "Vali pildid"
@@ -771,7 +771,7 @@ msgstr "Kategooria prügikasti liigutamine ebaõnnestus."
 msgid "Could not trash type."
 msgstr "Tüübi prügikasti liigutamine ebaõnnestus."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2722
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2726
 #, elixir-autogen, elixir-format
 msgid "Could not update category"
 msgstr "Kategooria uuendamine ebaõnnestus"
@@ -823,13 +823,13 @@ msgstr "Olemasolevad kaustad leiti nende praegusest asukohast."
 msgid "Failed to insert images into document"
 msgstr "Piltide lisamine dokumenti ebaõnnestus"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:650
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:654
 #, elixir-autogen, elixir-format
 msgid "Failed to save variable configuration. Please try again."
 msgstr "Muutuja konfiguratsiooni salvestamine ebaõnnestus. Palun proovi uuesti."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1922
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2085
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1926
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2089
 #, elixir-autogen, elixir-format
 msgid "File exists in Drive but is outside the configured Document Creator folders"
 msgstr "Fail on Drive'is olemas, kuid asub väljaspool seadistatud dokumentide loomise kaustu"
@@ -906,7 +906,7 @@ msgid "No categories yet."
 msgstr "Kategooriaid pole veel."
 
 #: lib/phoenix_kit_document_creator/taxonomy.ex:1133
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2337
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2341
 #, elixir-autogen, elixir-format
 msgid "No category"
 msgstr "Kategooria puudub"
@@ -923,7 +923,7 @@ msgstr "Prügikastis tüüpe pole."
 
 #: lib/phoenix_kit_document_creator/taxonomy.ex:1148
 #: lib/phoenix_kit_document_creator/taxonomy.ex:1155
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2366
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2370
 #, elixir-autogen, elixir-format
 msgid "No type"
 msgstr "Tüüp puudub"
@@ -938,7 +938,7 @@ msgstr "Tüüpe pole veel."
 msgid "None"
 msgstr "Puudub"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:936
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:940
 #, elixir-autogen, elixir-format
 msgid "PDF is too large to download directly. Please export from Google Docs instead."
 msgstr "PDF on liiga suur otseseks allalaadimiseks. Palun ekspordi Google Docsist."
@@ -965,7 +965,7 @@ msgid "Root folder"
 msgstr "Juurkaust"
 
 #: lib/phoenix_kit_document_creator/web/category_form_live.ex:211
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1709
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1713
 #: lib/phoenix_kit_document_creator/web/google_oauth_settings_live.ex:639
 #: lib/phoenix_kit_document_creator/web/preset_form_live.ex:351
 #: lib/phoenix_kit_document_creator/web/type_form_live.ex:261
@@ -1003,13 +1003,13 @@ msgstr "Jäta vahele"
 msgid "Space"
 msgstr "Tühik"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1172
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1176
 #, elixir-autogen, elixir-format
 msgid "The Document Creator uses Google Docs for editing and Google Drive for storage. Connect a Google account in Settings to get started."
 msgstr "Dokumentide looja kasutab redigeerimiseks Google Docsi ja salvestamiseks Google Drive'i. Alustamiseks ühenda Google'i konto Seadetes."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2263
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2365
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2267
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2369
 #, elixir-autogen, elixir-format
 msgid "Type"
 msgstr "Tüüp"
@@ -1040,7 +1040,7 @@ msgstr "Tüüp liigutati prügikasti. Selle mallid liigutati samuti prügikasti.
 msgid "Types"
 msgstr "Tüübid"
 
-#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:192
+#: lib/phoenix_kit_document_creator/web/components/create_document_modal.ex:193
 #, elixir-autogen, elixir-format
 msgid "selected"
 msgstr "valitud"
@@ -1055,7 +1055,7 @@ msgstr "Kategooriate ümberjärjestamine ebaõnnestus."
 msgid "Could not reorder types."
 msgstr "Tüüpide ümberjärjestamine ebaõnnestus."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2726
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2730
 #, elixir-autogen, elixir-format
 msgid "Could not update type"
 msgstr "Tüüpi ei õnnestunud uuendada"
@@ -1178,7 +1178,7 @@ msgid "Reset"
 msgstr "Lähtesta"
 
 #: lib/phoenix_kit_document_creator/web/components/image_picker.ex:163
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1365
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1369
 #, elixir-autogen, elixir-format
 msgid "Search by name…"
 msgstr "Otsi nime järgi…"
@@ -1226,7 +1226,7 @@ msgid_plural "%{count} files"
 msgstr[0] "%{count} fail"
 msgstr[1] "%{count} faili"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2371
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2375
 #, elixir-autogen, elixir-format
 msgid "(deleted type)"
 msgstr "(kustutatud tüüp)"
@@ -1236,27 +1236,27 @@ msgstr "(kustutatud tüüp)"
 msgid "(missing or trashed template)"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1370
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1374
 #, elixir-autogen, elixir-format
 msgid "All Categories"
 msgstr "Kõik kategooriad"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1387
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1391
 #, elixir-autogen, elixir-format
 msgid "All Languages"
 msgstr "Kõik keeled"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1398
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1402
 #, elixir-autogen, elixir-format
 msgid "All Statuses"
 msgstr "Kõik olekud"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1378
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1382
 #, elixir-autogen, elixir-format
 msgid "All Types"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1650
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1654
 #, elixir-autogen, elixir-format
 msgid "Categories & groups"
 msgstr "Kategooriad ja grupid"
@@ -1271,7 +1271,7 @@ msgstr ""
 msgid "Could not add the standard groups."
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2777
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2781
 #, elixir-autogen, elixir-format
 msgid "Could not update template categories"
 msgstr "Malli kategooriate uuendamine ebaõnnestus"
@@ -1281,22 +1281,22 @@ msgstr "Malli kategooriate uuendamine ebaõnnestus"
 msgid "Create the standard groups (Hinnapakkumine … Hooldusjuhend) in this category, in order? Existing groups with these names are only repositioned."
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2028
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2032
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr "Loodud"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1952
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1956
 #, elixir-autogen, elixir-format
 msgid "Created:"
 msgstr "Loodud:"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1611
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1615
 #, elixir-autogen, elixir-format
 msgid "Edit template"
 msgstr "Muuda malli"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2314
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2318
 #, elixir-autogen, elixir-format
 msgid "Edit template (categories, groups, language)"
 msgstr "Muuda malli (kategooriad, grupid, keel)"
@@ -1311,17 +1311,17 @@ msgstr "Google'i dokumendi lugemine ebaõnnestus"
 msgid "Failed to refresh the thumbnail. Please try again."
 msgstr "Pisipildi värskendamine ebaõnnestus. Palun proovi uuesti."
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1329
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1333
 #, elixir-autogen, elixir-format
 msgid "Filters"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1683
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1687
 #, elixir-autogen, elixir-format
 msgid "Group"
 msgstr "Grupp"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1329
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1333
 #, elixir-autogen, elixir-format
 msgid "Hide Filters"
 msgstr ""
@@ -1331,50 +1331,50 @@ msgstr ""
 msgid "Include annotations"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1619
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1623
 #, elixir-autogen, elixir-format
 msgid "Language"
 msgstr "Keel"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1403
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1407
 #, elixir-autogen, elixir-format
 msgid "Lost"
 msgstr "Kadunud"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1653
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1657
 #, elixir-autogen, elixir-format
 msgid "No categories yet"
 msgstr "Kategooriaid pole veel"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1684
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1688
 #, elixir-autogen, elixir-format
 msgid "No group"
 msgstr "Grupp puudub"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1625
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2299
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1629
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2303
 #, elixir-autogen, elixir-format
 msgid "No language"
 msgstr "Keel puudub"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2398
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2402
 #, elixir-autogen, elixir-format
 msgid "Not categorized"
 msgstr "Kategoriseerimata"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1400
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1404
 #, elixir-autogen, elixir-format
 msgid "Published"
 msgstr ""
 
 ## Loading / progress states
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1254
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1258
 #, elixir-autogen, elixir-format
 msgid "Refresh"
 msgstr "Värskenda"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1991
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2137
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1995
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2141
 #, elixir-autogen, elixir-format
 msgid "Refresh thumbnail"
 msgstr "Värskenda pisipilti"
@@ -1394,43 +1394,43 @@ msgstr ""
 msgid "Standard groups added in order."
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2256
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2260
 #, elixir-autogen, elixir-format
 msgid "This category was deleted"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2270
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2274
 #, elixir-autogen, elixir-format
 msgid "This type was deleted"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1406
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1410
 #, elixir-autogen, elixir-format
 msgid "Unfiled"
 msgstr "Paigutamata"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:1949
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:1953
 #, elixir-autogen, elixir-format
 msgid "Updated:"
 msgstr "Muudetud:"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2258
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2403
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2262
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2407
 #, elixir-autogen, elixir-format
 msgid "deleted category"
 msgstr "kustutatud kategooria"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2272
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2276
 #, elixir-autogen, elixir-format
 msgid "deleted type"
 msgstr "kustutatud tüüp"
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2653
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2657
 #, elixir-autogen, elixir-format
 msgid "unknown"
 msgstr ""
 
-#: lib/phoenix_kit_document_creator/web/documents_live.ex:2344
+#: lib/phoenix_kit_document_creator/web/documents_live.ex:2348
 #, elixir-autogen, elixir-format
 msgid "— deleted category —"
 msgstr "— kustutatud kategooria —"

@@ -573,13 +573,17 @@ defmodule PhoenixKitDocumentCreator.Web.DocumentsLive do
   end
 
   def handle_event("modal_back", _params, socket) do
+    # Going back drops what was typed, so the dialog's close guard must not
+    # refuse the next Esc or backdrop click because of it.
     {:noreply,
-     assign(socket,
+     socket
+     |> assign(
        modal_step: "choose",
        modal_selected_template: nil,
        modal_variables: [],
        modal_image_values: %{}
-     )}
+     )
+     |> push_event("pk:dialog-saved", %{id: "create-document-modal"})}
   end
 
   def handle_event("open_media_picker", %{"name" => var_name, "mode" => mode}, socket) do

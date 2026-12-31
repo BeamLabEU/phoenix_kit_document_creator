@@ -325,4 +325,44 @@ defmodule PhoenixKitDocumentCreator.Web.CategoriesLiveTest do
       refute has_element?(view, "#type-template-count-#{acts.uuid}")
     end
   end
+
+  describe "the sortable lists" do
+    test "active lists drag by the handle, trashed ones do not drag", %{conn: conn} do
+      conn = put_test_scope(conn, fake_scope())
+      {:ok, cat} = Taxonomy.create_category(%{name: "Contracts"})
+      {:ok, type} = Taxonomy.create_type(%{name: "Acts", category_uuid: cat.uuid})
+
+      {:ok, view, _html} =
+        live(conn, "/en/admin/document-creator/categories?category=#{cat.uuid}")
+
+      for {list, event, uuid} <- [
+            {"#categories-sortable-active", "reorder_categories", cat.uuid},
+            {"#types-sortable-active", "reorder_types", type.uuid}
+          ] do
+        assert has_element?(
+                 view,
+                 ~s(#{list}[phx-hook="SortableGrid"][data-sortable-event="#{event}"][data-sortable-handle=".pk-drag-handle"])
+               )
+
+        assert has_element?(view, ~s(#{list} .sortable-item[data-id="#{uuid}"] .pk-drag-handle))
+      end
+
+      {:ok, _} = Taxonomy.trash_type(type)
+      render_click(view, "switch_status", %{"target" => "types", "mode" => "trashed"})
+
+      assert has_element?(view, ~s(#types-sortable-trashed [data-id="#{type.uuid}"]))
+      refute has_element?(view, "#types-sortable-trashed[phx-hook]")
+      refute has_element?(view, "#types-sortable-trashed .pk-drag-handle")
+    end
+
+    test "an empty list says so", %{conn: conn} do
+      conn = put_test_scope(conn, fake_scope())
+      {:ok, cat} = Taxonomy.create_category(%{name: "Contracts"})
+
+      {:ok, view, _html} =
+        live(conn, "/en/admin/document-creator/categories?category=#{cat.uuid}")
+
+      assert has_element?(view, "#types-sortable-active .sortable-ignore", "No types yet.")
+    end
+  end
 end

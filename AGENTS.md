@@ -13,9 +13,10 @@ uses the Drive export endpoint. Templates are organised by a Category → Type
 taxonomy with per-category presets, and documents can be composed from several
 template sections.
 
-- **Depends on:** `phoenix_kit` `>= 3.14.1 and < 4.0.0` (Hex) — Module behaviour, Settings,
+- **Depends on:** `phoenix_kit` `>= 3.15.0 and < 4.0.0` (Hex) — Module behaviour, Settings,
   Integrations, Activity, PubSubHelper, `Utils.Routes`, `Utils.Slug`,
-  `Utils.Multilang`, `SchemaPrefix`, `Modules.Storage`, `Modules.Languages`,
+  `Utils.Multilang`, `Utils.Date`, `Utils.Values`, `Migrations.ModuleChain`,
+  `SchemaPrefix`, `Modules.Storage`, `Modules.Languages`,
   core web components. Plus `phoenix_live_view ~> 1.2`, `req ~> 0.5`,
   `gettext ~> 1.0`, and `rustler` (optional, only for a source build of
   `mdex_native` pulled in transitively by core). No sibling `phoenix_kit_*`
@@ -427,8 +428,13 @@ Rules for the chain:
 - **Rolling back past V2 destroys multi-category data.** `down(version: 1)`
   drops the join table; only the single-binding legacy mirror survives, and a
   later `up` re-backfills from that one column alone.
-- The schema prefix is interpolated into raw DDL, so it goes through
-  `validated_prefix/1` (`^[a-zA-Z_][a-zA-Z0-9_]*$`) first.
+- The version marker, the prefix check and the constraint guard are core's
+  `PhoenixKit.Migrations.ModuleChain`; don't write a local copy. The schema
+  prefix is interpolated into raw DDL, so every entry point takes it from
+  `ModuleChain.prefix!/1` first. A marker that cannot be read raises
+  `ModuleChain.UnreadableError`; never rescue it into `0`, which means "not
+  installed" and makes `mix phoenix_kit.update` write a migration whose rollback
+  drops the taxonomy table and the project links.
 - A new column or table, or a shape change, is a new version in this chain — bump `@current_version` in the same commit.
 
 ## Testing
@@ -476,10 +482,10 @@ rejected credentials up front instead of letting the pool time out later.
 
 Two conformance tests are load-bearing and should not be relaxed:
 `core_pin_conformance_test.exs` (the `:phoenix_kit` requirement keeps the
-compound `>= 3.14.1 and < 4.0.0` form — floor 3.14.1, the core this module
-is built and tested against; `Languages.display_name/2` and
-`PhoenixKitWeb.PageHeading`, both called directly, are there since 3.12.0. A
-three-segment `~> 3.14.1` would pin a single minor and break
+compound `>= 3.15.0 and < 4.0.0` form — floor 3.15.0, the first core with
+`PhoenixKit.Migrations.ModuleChain`, `Utils.Date.strftime/2`, `<.drag_handle>`
+and `<.draggable_list>`'s `:empty` slot, all used directly. A
+three-segment `~> 3.15.0` would pin a single minor and break
 consumers, never this repo) and
 `schema_prefix_conformance_test.exs` (every table-backed schema must
 `use PhoenixKit.SchemaPrefix`).
@@ -544,12 +550,6 @@ publish has succeeded.
   populated from the Drive `modifiedTime` field on list responses, sorted on and
   exposed as `"modifiedTime"`; then the `inserted_at` sort can revert. Trigger:
   the first complaint that "modified" dates or ordering look wrong.
-- **Replace `Web.Components.CreateDocumentModal` with
-  `PhoenixKitWeb.Components.Core.Modal`.** The core modal already handles
-  Escape dismissal, backdrop click, slot-based title/actions and width presets;
-  the bespoke markup duplicates daisyUI classes and diverges from every other
-  module's modal UX. `DocumentsLive` already uses the core modal elsewhere, so
-  this is the last holdout.
 - **Serve PDF exports from a signed download endpoint, not the LiveView
   socket.** `DocumentsLive`'s `export_pdf` event calls `Documents.export_pdf/1`,
   base64-encodes the binary and pushes it as a `phx:download-pdf` event, which

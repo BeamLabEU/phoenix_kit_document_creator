@@ -11,7 +11,6 @@ defmodule PhoenixKitDocumentCreator.Migrations.VersionTest do
   alias PhoenixKitDocumentCreator.Test.Repo, as: VersionRepo
 
   @moduletag :integration
-  @moduletag :needs_unreleased_core
 
   @prefix "pk_mc_version_test"
   @table "phoenix_kit_doc_documents"
@@ -55,5 +54,20 @@ defmodule PhoenixKitDocumentCreator.Migrations.VersionTest do
 
   test "an invalid prefix raises instead of reading 0" do
     assert_raise ArgumentError, fn -> Chain.migrated_version_runtime(prefix: "bad prefix") end
+  end
+
+  defmodule UnreadableRepo do
+    @moduledoc false
+    def query(_sql, _params, _opts), do: {:error, %DBConnection.ConnectionError{message: "down"}}
+  end
+
+  test "a catalog that cannot be read raises instead of reading 0" do
+    previous = Application.get_env(:phoenix_kit, :repo)
+    on_exit(fn -> Application.put_env(:phoenix_kit, :repo, previous) end)
+    Application.put_env(:phoenix_kit, :repo, UnreadableRepo)
+
+    assert_raise PhoenixKit.Migrations.ModuleChain.UnreadableError, fn ->
+      Chain.migrated_version_runtime()
+    end
   end
 end

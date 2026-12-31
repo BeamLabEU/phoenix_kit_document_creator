@@ -25,7 +25,8 @@ defmodule PhoenixKitDocumentCreator.Web.Components.CreateDocumentModal do
     ~H"""
     <%!-- Core's dialog: Esc, the backdrop and the close guard all send
          `modal_close`, as the backdrop did. The steps keep their own
-         headings and action rows, which differ per step. --%>
+         headings and action rows, which differ per step; each heading
+         carries the id the dialog's `aria-labelledby` points at. --%>
     <PhoenixKitWeb.Components.Core.Modal.modal
       id="create-document-modal"
       show={@open}
@@ -46,7 +47,7 @@ defmodule PhoenixKitDocumentCreator.Web.Components.CreateDocumentModal do
 
   defp render_choose(assigns) do
     ~H"""
-    <h3 class="font-bold text-lg">{gettext("Create New Document")}</h3>
+    <h3 id="create-document-modal-title" class="font-bold text-lg">{gettext("Create New Document")}</h3>
     <p class="text-sm text-base-content/60 mt-1">{gettext("Start blank or choose a template.")}</p>
 
     <div class="mt-4 space-y-3">
@@ -102,7 +103,7 @@ defmodule PhoenixKitDocumentCreator.Web.Components.CreateDocumentModal do
         <span class="hero-arrow-left w-4 h-4" />
       </button>
       <div>
-        <h3 class="font-bold text-lg">{gettext("Fill Template Variables")}</h3>
+        <h3 id="create-document-modal-title" class="font-bold text-lg">{gettext("Fill Template Variables")}</h3>
         <p class="text-sm text-base-content/60">{@selected_template["name"]}</p>
       </div>
     </div>
