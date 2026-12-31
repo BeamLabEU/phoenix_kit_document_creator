@@ -19,6 +19,7 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
 
   import PhoenixKitWeb.Components.Core.Input, only: [input: 1]
   import PhoenixKitWeb.Components.Core.IntegrationPicker
+  import PhoenixKitWeb.Components.Core.Modal, only: [modal: 1]
 
   alias PhoenixKit.Integrations
   alias PhoenixKit.Settings
@@ -643,57 +644,53 @@ defmodule PhoenixKitDocumentCreator.Web.GoogleOAuthSettingsLive do
     </div>
 
     <%!-- Folder browser modal --%>
-    <div :if={@browser_open} class="modal modal-open">
-      <div class="modal-box max-w-md">
-        <h3 class="font-bold text-lg">{gettext("Select Folder")}</h3>
+    <.modal id="folder-browser-modal" show={@browser_open} on_close="browser_close" max_width="md">
+      <:title>{gettext("Select Folder")}</:title>
 
-        <%!-- Breadcrumb --%>
-        <div class="flex items-center gap-1 mt-3 text-sm flex-wrap">
-          <button
-            :for={{crumb, idx} <- Enum.with_index(@browser_path)}
-            class={"link link-hover #{if idx == length(@browser_path) - 1, do: "font-semibold", else: "text-base-content/60"}"}
-            phx-click="browser_back"
-            phx-value-index={idx}
-          >
-            <span :if={idx > 0} class="text-base-content/30 mr-1">/</span>
-            {crumb.name}
-          </button>
-        </div>
-
-        <%!-- Folder list --%>
-        <div class="mt-3 border border-base-300 rounded-lg overflow-hidden" style="min-height: 200px; max-height: 400px; overflow-y: auto;">
-          <div :if={@browser_loading} class="flex justify-center py-8">
-            <span class="loading loading-spinner loading-md" />
-          </div>
-          <div :if={not @browser_loading and @browser_folders == []} class="flex justify-center py-8 text-base-content/40 text-sm">
-            {gettext("No subfolders")}
-          </div>
-          <ul :if={not @browser_loading and @browser_folders != []} class="menu menu-sm p-0">
-            <li :for={folder <- @browser_folders}>
-              <button
-                class="flex items-center gap-2 rounded-none"
-                phx-click="browser_navigate"
-                phx-value-id={folder["id"]}
-                phx-value-name={folder["name"]}
-              >
-                <span class="hero-folder w-4 h-4 text-base-content/50" />
-                <span class="truncate">{folder["name"]}</span>
-                <span class="hero-chevron-right w-3 h-3 ml-auto text-base-content/30" />
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        <%!-- Actions --%>
-        <div class="modal-action">
-          <button class="btn btn-ghost btn-sm" phx-click="browser_close">{gettext("Cancel")}</button>
-          <button class="btn btn-primary btn-sm" phx-click="browser_select">
-            {gettext("Select Current Folder")}
-          </button>
-        </div>
+      <%!-- Breadcrumb --%>
+      <div class="flex items-center gap-1 text-sm flex-wrap">
+        <button
+          :for={{crumb, idx} <- Enum.with_index(@browser_path)}
+          class={"link link-hover #{if idx == length(@browser_path) - 1, do: "font-semibold", else: "text-base-content/60"}"}
+          phx-click="browser_back"
+          phx-value-index={idx}
+        >
+          <span :if={idx > 0} class="text-base-content/30 mr-1">/</span>
+          {crumb.name}
+        </button>
       </div>
-      <div class="modal-backdrop" phx-click="browser_close"></div>
-    </div>
+
+      <%!-- Folder list --%>
+      <div class="mt-3 border border-base-300 rounded-lg overflow-hidden" style="min-height: 200px; max-height: 400px; overflow-y: auto;">
+        <div :if={@browser_loading} class="flex justify-center py-8">
+          <span class="loading loading-spinner loading-md" />
+        </div>
+        <div :if={not @browser_loading and @browser_folders == []} class="flex justify-center py-8 text-base-content/40 text-sm">
+          {gettext("No subfolders")}
+        </div>
+        <ul :if={not @browser_loading and @browser_folders != []} class="menu menu-sm p-0">
+          <li :for={folder <- @browser_folders}>
+            <button
+              class="flex items-center gap-2 rounded-none"
+              phx-click="browser_navigate"
+              phx-value-id={folder["id"]}
+              phx-value-name={folder["name"]}
+            >
+              <span class="hero-folder w-4 h-4 text-base-content/50" />
+              <span class="truncate">{folder["name"]}</span>
+              <span class="hero-chevron-right w-3 h-3 ml-auto text-base-content/30" />
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <:actions>
+        <button class="btn btn-ghost btn-sm" phx-click="browser_close">{gettext("Cancel")}</button>
+        <button class="btn btn-primary btn-sm" phx-click="browser_select">
+          {gettext("Select Current Folder")}
+        </button>
+      </:actions>
+    </.modal>
     """
   end
 

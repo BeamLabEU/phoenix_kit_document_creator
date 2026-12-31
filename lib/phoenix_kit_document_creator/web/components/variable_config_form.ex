@@ -74,43 +74,46 @@ defmodule PhoenixKitDocumentCreator.Web.Components.VariableConfigForm do
         <label class="label py-1">
           <span class="fieldset-legend text-sm">{gettext("Separator")}</span>
         </label>
-        <select
-          name={"variables[#{@variable.name}][config][separator]"}
-          class="select select-sm w-full"
-          phx-debounce="500"
-        >
-          <option value="newline" selected={@current_separator == "newline"}>{gettext("New line")}</option>
-          <option value="space" selected={@current_separator == "space"}>{gettext("Space")}</option>
-          <option value="none" selected={@current_separator == "none"}>{gettext("None")}</option>
-        </select>
+        <label class="select select-sm w-full">
+          <select
+            name={"variables[#{@variable.name}][config][separator]"}
+            phx-debounce="500"
+          >
+            <option value="newline" selected={@current_separator == "newline"}>{gettext("New line")}</option>
+            <option value="space" selected={@current_separator == "space"}>{gettext("Space")}</option>
+            <option value="none" selected={@current_separator == "none"}>{gettext("None")}</option>
+          </select>
+        </label>
       </div>
       <div class="fieldset">
         <label class="label py-1">
           <span class="fieldset-legend text-sm">{gettext("Columns")}</span>
         </label>
-        <select
-          name={"variables[#{@variable.name}][config][columns]"}
-          class="select select-sm w-full"
-          phx-debounce="500"
-        >
-          <option value="1" selected={@current_columns == "1"}>1</option>
-          <option value="2" selected={@current_columns == "2"}>2</option>
-          <option value="3" selected={@current_columns == "3"}>3</option>
-          <option value="4" selected={@current_columns == "4"}>4</option>
-        </select>
+        <label class="select select-sm w-full">
+          <select
+            name={"variables[#{@variable.name}][config][columns]"}
+            phx-debounce="500"
+          >
+            <option value="1" selected={@current_columns == "1"}>1</option>
+            <option value="2" selected={@current_columns == "2"}>2</option>
+            <option value="3" selected={@current_columns == "3"}>3</option>
+            <option value="4" selected={@current_columns == "4"}>4</option>
+          </select>
+        </label>
       </div>
       <div class="fieldset">
         <label class="label py-1">
           <span class="fieldset-legend text-sm">{gettext("Image size")}</span>
         </label>
-        <select
-          name={"variables[#{@variable.name}][config][fit]"}
-          class="select select-sm w-full"
-          phx-debounce="500"
-        >
-          <option value="width" selected={@current_fit == "width"}>{gettext("Fit width")}</option>
-          <option value="page" selected={@current_fit == "page"}>{gettext("Fit page")}</option>
-        </select>
+        <label class="select select-sm w-full">
+          <select
+            name={"variables[#{@variable.name}][config][fit]"}
+            phx-debounce="500"
+          >
+            <option value="width" selected={@current_fit == "width"}>{gettext("Fit width")}</option>
+            <option value="page" selected={@current_fit == "page"}>{gettext("Fit page")}</option>
+          </select>
+        </label>
       </div>
       <div class="fieldset">
         <label class="label py-1">

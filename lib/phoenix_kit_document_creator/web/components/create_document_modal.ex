@@ -23,19 +23,24 @@ defmodule PhoenixKitDocumentCreator.Web.Components.CreateDocumentModal do
 
   def modal(assigns) do
     ~H"""
-    <div :if={@open} class="modal modal-open">
-      <div class="modal-box max-w-lg">
-        <%= case @step do %>
-          <% "choose" -> %>
-            {render_choose(assigns)}
-          <% "variables" -> %>
-            {render_variables(assigns)}
-          <% _ -> %>
-            {render_choose(assigns)}
-        <% end %>
-      </div>
-      <div class="modal-backdrop" phx-click="modal_close"></div>
-    </div>
+    <%!-- Core's dialog: Esc, the backdrop and the close guard all send
+         `modal_close`, as the backdrop did. The steps keep their own
+         headings and action rows, which differ per step. --%>
+    <PhoenixKitWeb.Components.Core.Modal.modal
+      id="create-document-modal"
+      show={@open}
+      on_close="modal_close"
+      max_width="lg"
+    >
+      <%= case @step do %>
+        <% "choose" -> %>
+          {render_choose(assigns)}
+        <% "variables" -> %>
+          {render_variables(assigns)}
+        <% _ -> %>
+          {render_choose(assigns)}
+      <% end %>
+    </PhoenixKitWeb.Components.Core.Modal.modal>
     """
   end
 
