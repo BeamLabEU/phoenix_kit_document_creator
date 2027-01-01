@@ -1,3 +1,23 @@
+## 0.14.0 - 2027-01-01
+
+No migration.
+
+### Added
+
+- `TemporaryFiles.cleanup_schedule/1` tells whether the nightly clean-up is in the running Oban's crontab: `:scheduled`, `:missing`, or `:unknown` when this node cannot tell (#70).
+
+### Changed
+
+- **Requires `phoenix_kit >= 3.15.0 and < 4.0.0`** (was `>= 3.14.1`). Update core together with this release (`mix deps.update phoenix_kit`); a host on an older core stays on the previous version.
+- Selects, dialogs, and the draggable lists of categories, types and preset sections are core's components (#72).
+
+### Fixed
+
+- **The Temporary files card warns when the clean-up is not scheduled** (#70). On a host that never ran `mix phoenix_kit.update` after 0.13.0, a saved period deleted nothing and nobody was told.
+- The card is shown only when a Google account is connected, and says what the folder holds: images the site's own code uploads, not those of documents made in Document Creator (#70).
+- **`mix phoenix_kit.update` no longer takes an unreadable database for a missing installation.** The migration version is read through core's `ModuleChain`, which raises when it cannot read it. A failed read used to count as "not installed", which could produce a migration whose rollback drops the module's tables. (#72)
+- The create dialog no longer keeps asking about unsaved changes after going back a step, and its title is announced by screen readers again.
+
 ## 0.13.0 - 2026-12-28
 
 ### Changed
